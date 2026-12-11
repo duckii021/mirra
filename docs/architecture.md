@@ -17,24 +17,31 @@ chạy worker; CLI gọi `run_cli()` của mode được chọn.
 CustomTkinter, OpenCV hoặc MediaPipe. Các entry point nạp engine/view theo nhu cầu.
 UI chung không được import module trong `mirra/modes/reaction`.
 
-Shell tạo workspace của một mode khi được chọn lần đầu, sau đó giữ lại instance.
-Sidebar chỉ liệt kê các mode. Chỉ trang đang chọn được đưa vào `grid`;
-các trang khác dùng `grid_remove()` để không tham gia bố cục khi resize. Viewport
-nội dung co giãn theo cửa sổ, còn Logs giữ chiều cao mode yêu cầu. Tránh đổi chiều
-cao Logs giữa các tab con hoặc gọi `configure()` lại khi kích thước không đổi.
+## Giao diện Qt mặc định
 
-Trong Reaction, hai tab dùng chung chiều cao Logs. Browser biểu cảm được chuẩn bị
-một lần khi view chưa hiện, giữ nguyên các thẻ và thumbnail khi chuyển tab/lọc;
-chỉ nút Làm mới ảnh mới đọc lại tài nguyên. Cửa sổ chính hiện sau khi dựng xong
-workspace ban đầu để tránh lộ quá trình tạo từng control.
+`mirra/ui/qt/app.py` tạo `QGuiApplication` và nạp `qml/Main.qml`.
+`bridge.py` cung cấp state, cấu hình webcam, điều khiển driver và worker qua
+`QProcess`; mọi camera action vẫn chạy trong tiến trình Python riêng. Chỉ một
+worker được chạy tại một thời điểm. Dừng gửi lệnh stdin, chờ ba giây rồi terminate
+và thêm một giây trước khi kill nếu worker không phản hồi.
 
-Hướng dẫn nằm trực tiếp trong Bảng điều khiển của Reaction, dưới ba thẻ thao tác;
-nội dung cuộn trong workspace, không có trang hướng dẫn riêng trên sidebar.
-`mirra/modes/reaction/guide.py` sở hữu nội dung này và gọi dịch vụ driver qua controller.
-Dashboard dùng một `tkinter.Text` chỉ đọc làm viewport cuộn, định dạng tiêu đề bằng
-text tags và nhúng các thẻ/nút thao tác. Để Text tự xuống dòng và cuộn nội dung;
-không bọc tài liệu dài này trong một `CTkScrollableFrame` khác. Chỉ cập nhật kích
-thước hàng thẻ qua một callback `after_idle` khi chiều rộng hoặc DPI thay đổi.
+`ModeSpec.load_qt_content` là callback lazy trả về dict với ba danh sách:
+
+- `actions`: `actionId` (`calibrate`, `preview`, `vcam`), `tag`, `title`,
+  `description`, `buttonText`, `accent`.
+- `guide`: `title`, `body` cho các đoạn hướng dẫn trong Dashboard.
+- `poses`: `poseId`, `title`, `category`, `key`, `howTo`, `imageUrl` cho trình duyệt.
+
+Reaction sở hữu nội dung trong `mirra/modes/reaction/qt.py`; shell không import
+trực tiếp mode. Không có callback, shell cung cấp các thao tác camera mặc định.
+Registry và callback đọc metadata hiệu chỉnh không được nạp Qt, Tk, OpenCV hoặc
+MediaPipe. `reaction/baseline.py` đọc/lưu JSON và tính baseline; phần hiệu chỉnh
+trực tiếp vẫn nằm trong `calibration.py`. Nhấn Tìm Cam mới dò thiết bị ở luồng nền.
+
+QML dùng `ScrollView` và `StackLayout`; hướng dẫn nằm ngay trong Dashboard của
+mode, không có trang Hướng dẫn riêng trên sidebar. Thumbnails có cache; Làm mới
+ảnh cập nhật URL theo thời gian sửa file. Tài liệu đo trước khi chuyển mặc định
+nằm trong [qt-preview.md](qt-ui.md) và [resource-comparison.md](resource-comparison.md).
 
 Tài nguyên nằm ngoài package: `assets/<mode_id>/`, `models/`, `driver/` và
 `build_assets/`. Dùng các hàm trong `mirra.core.paths`, không ghép đường dẫn từ cwd.
@@ -51,7 +58,7 @@ mirra/modes/focus/
   __init__.py
   mode.py
   engine.py
-  view.py        # tùy chọn
+  qt.py          # tùy chọn: nội dung cho shell Qt qua load_qt_content
 assets/focus/    # nếu mode có tài nguyên riêng
 tests/modes/focus/
 ```
@@ -91,36 +98,7 @@ thêm cờ như `--camera 0` hoặc `--no-vcam`.
 `--calibrate`. Có thể tham khảo vòng lặp và cleanup của Reaction; shell vẫn giới
 hạn một worker hoạt động tại một thời điểm.
 
-## Giao diện riêng
-
-Kế thừa `mirra.ui.views.ModeView`, tạo widget trong `__init__(parent, controller)`
-và thực hiện hai hook:
-
-- `set_running(running: bool, action: str | None)`: cập nhật trạng thái nút.
-- `set_status(text: str, color: str)`: cập nhật trạng thái phiên.
-
-`log_height` mặc định là `160`; đặt `120` hoặc dùng property khi workspace cần
-thêm chiều cao. Khi thay đổi layout, gọi `controller.sync_layout()`.
-
-`controller` tuân theo `mirra.modes.base.ModeController`:
-
-```python
-controller.start_mode("focus", "preview")  # hoặc "vcam", "calibrate"
-controller.send_worker_command("stop")    # hoặc lệnh riêng do engine hỗ trợ
-controller.stop_worker()                  # dừng có timeout rồi terminate
-controller.open_mode_assets("focus")
-controller.install_virtual_camera_driver()
-controller.uninstall_virtual_camera_driver()
-controller.sync_layout()
-```
-
-Thêm factory lazy import vào `mode.py` và truyền nó vào `ModeSpec.create_view`:
-
-```python
-def create_view(parent, controller):
-    from .view import FocusView
-    return FocusView(parent, controller)
-```
+## Metadata hiệu chỉnh
 
 Mode hỗ trợ hiệu chỉnh cung cấp `load_calibration_info(app_dir)` trả về dict
 gồm `calibrated`, `made`, `samples`, `path`; khai báo cả `supports_calibration=True`

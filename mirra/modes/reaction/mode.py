@@ -10,16 +10,16 @@ def run_cli(argv: list[str] | None = None) -> None:
     main(argv)
 
 
-def create_view(parent, controller):
-    from .view import ReactionView
-
-    return ReactionView(parent, controller)
-
-
 def load_calibration_info(app_dir: str) -> dict:
-    from .calibration import load_calibration_info as load
+    from .baseline import load_calibration_info as load
 
     return load(app_dir)
+
+
+def load_qt_content() -> dict:
+    from .qt import content
+
+    return content()
 
 
 MODE = ModeSpec(
@@ -30,6 +30,6 @@ MODE = ModeSpec(
     calibration_file=CALIB_FILE,
     assets_subdir="reaction",
     run_cli=run_cli,
-    create_view=create_view,
     load_calibration_info=load_calibration_info,
+    load_qt_content=load_qt_content,
 )

@@ -1,19 +1,23 @@
 # -*- mode: python ; coding: utf-8 -*-
-from PyInstaller.utils.hooks import collect_data_files, collect_submodules
+from PyInstaller.utils.hooks import collect_data_files, collect_submodules, copy_metadata
 
 datas = []
 datas += collect_data_files("mediapipe")
-datas += collect_data_files("customtkinter")
+datas += copy_metadata("PySide6-Essentials") + copy_metadata("shiboken6")
 datas += [
     ("build_assets/app.ico", "build_assets"),
     ("build_assets/logo.png", "build_assets"),
+    ("mirra/ui/qt/qml", "mirra/ui/qt/qml"),
 ]
 
-hiddenimports = ["PIL._tkinter_finder"]
+hiddenimports = []
 hiddenimports += collect_submodules("pyvirtualcam")
 hiddenimports += collect_submodules("mirra.modes")
 
 excludes = [
+    "customtkinter",
+    "tkinter",
+    "_tkinter",
     "scipy",
     "jax",
     "jaxlib",
@@ -25,7 +29,9 @@ excludes = [
     "PyQt5",
     "PyQt6",
     "PySide2",
-    "PySide6",
+    "PySide6.QtWidgets",
+    "PySide6.QtWebEngineCore",
+    "PySide6.QtWebEngineWidgets",
 ]
 
 a = Analysis(
@@ -34,7 +40,7 @@ a = Analysis(
     binaries=[],
     datas=datas,
     hiddenimports=hiddenimports,
-    hookspath=[],
+    hookspath=["build_assets/qt_hooks"],
     hooksconfig={},
     runtime_hooks=[],
     excludes=excludes,

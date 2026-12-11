@@ -11,6 +11,7 @@ def main(argv: list[str] | None = None) -> None:
 
     pre = argparse.ArgumentParser(add_help=False)
     pre.add_argument("--mode", default=DEFAULT_MODE_ID)
+    pre.add_argument("--ui", choices=("qt",), default="qt")
     known, rest = pre.parse_known_args(args)
 
     cli_flags = {"--worker", "--calibrate", "--no-vcam", "--no-calibration", "--skip-check", "-h", "--help"}
@@ -23,7 +24,7 @@ def main(argv: list[str] | None = None) -> None:
         mode.run_cli(rest)
         return
 
-    from mirra.ui.app import run_gui
+    from mirra.ui.qt.app import run_gui
 
     run_gui(initial_mode=known.mode if known.mode else DEFAULT_MODE_ID)
 

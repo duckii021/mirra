@@ -1,6 +1,9 @@
 # Mirra
 
-Phiên bản **0.1.1** — [Tải bản Windows portable](https://github.com/duckii021/mirra/releases/tag/v0.1.1) · [Changelog](CHANGELOG.md).
+Phiên bản **0.1.2** — [Tải bản Windows portable](https://github.com/duckii021/mirra/releases/tag/v0.1.2) · [Changelog](CHANGELOG.md).
+
+Từ v0.1.2, Mirra dùng **PySide6 + Qt Quick** cho toàn bộ giao diện, thay thế Tk.
+Xem [giao diện Qt và cách kiểm tra](docs/qt-ui.md).
 
 **Mirra** là ứng dụng desktop Windows (hỗ trợ đóng gói portable `--onedir`) biến đổi luồng hình ảnh từ webcam theo thời gian thực và phát qua **Virtual Camera** cho Zoom, Google Meet, Microsoft Teams, Discord hoặc OBS.
 
@@ -16,7 +19,8 @@ mirra/
   app.py                    Điều phối GUI / CLI / worker
   core/                     Camera, đường dẫn, tải model, IPC và đồng hồ
   platform/windows.py       Phát hiện và cài driver camera ảo Windows
-  ui/                       Shell, theme, panel chung và quản lý worker
+  ui/qt/                    Shell Qt Quick, QML và adapter QProcess
+  ui/worker.py              Lệnh và giao thức worker dùng chung
   modes/
     base.py                 ModeSpec và giao tiếp giữa view với shell
     registry.py             Danh sách mode, nạp CLI / view theo nhu cầu
@@ -25,15 +29,16 @@ mirra/
       settings.py           Ngưỡng nhận diện và model cần dùng
       engine.py             Vòng lặp xử lý và quyết định biểu cảm
       tracking.py           Đặc trưng mặt / tay / dáng và detector
-      calibration.py        Hiệu chỉnh và lưu baseline
+      baseline.py           Đọc/lưu baseline, không nạp thư viện camera
+      calibration.py        Quy trình hiệu chỉnh trực tiếp
       assets.py             Đọc ảnh / GIF và ghép lên frame
       catalog.py            Thông tin 14 biểu cảm và phím tắt
-      view.py               Dashboard và trình duyệt biểu cảm
+      qt.py                 Nội dung Dashboard/biểu cảm cho Qt
 assets/reaction/            Meme & GIF cho Reaction
 models/                     Model MediaPipe (.task)
 driver/                     DLL UnityCapture và script cài / gỡ
 tests/                      Test chia theo core, platform, mode, UI, integration
-tools/benchmark_ui.py        Đo phản hồi UI khi chưa bật camera
+tools/benchmark_qt.py        Đo phản hồi Qt khi chưa bật camera
 docs/                       Kiến trúc và hướng dẫn phát triển
 ```
 
@@ -42,7 +47,7 @@ docs/                       Kiến trúc và hướng dẫn phát triển
 1. Tạo thư mục riêng trong `mirra/modes/<mode_id>/` với `mode.py` khai báo `ModeSpec` và entry point CLI.
 2. Đăng ký mode trong `MODE_REGISTRY` tại `mirra/modes/registry.py`.
 3. Đặt tài nguyên riêng (nếu có) vào `assets/<mode_id>/`.
-4. Nếu cần giao diện riêng, thêm `view.py` và cung cấp `create_view`; nếu không, ứng dụng dùng giao diện Preview / Camera ảo mặc định.
+4. Cung cấp callback `load_qt_content` trong `ModeSpec` để thêm thẻ thao tác, hướng dẫn và biểu cảm cho Qt. Không có callback, ứng dụng dùng các thao tác camera mặc định.
 
 Xem [kiến trúc và ví dụ thêm mode](docs/architecture.md). Mỗi mode tự quản lý logic, giao diện và hiệu chỉnh; shell chung không import code riêng của Reaction.
 
@@ -59,7 +64,7 @@ py -3.14 -m venv .venv
 
 Môi trường mục tiêu: **Windows x64, Python 3.14.10** (khai báo trong `.python-version`). `requirements.txt` chứa thư viện chạy ứng dụng; `requirements-dev.txt` bổ sung pytest và PyInstaller. Nếu chỉ chạy ứng dụng, cài `requirements.txt`.
 
-Bộ thư viện được ghim gồm MediaPipe 1.3.0, NumPy 2.5.5, OpenCV contrib 5.1.0.95 và CustomTkinter 6.0.0. Chỉ cài `opencv-contrib-python` vì gói này đã chứa API `cv2`; không cài thêm `opencv-python` vào cùng môi trường.
+Bộ thư viện được ghim gồm MediaPipe 1.3.0, NumPy 2.5.5, OpenCV contrib 5.1.0.95 và PySide6-Essentials 6.12.1. Chỉ cài `opencv-contrib-python` vì gói này đã chứa API `cv2`; không cài thêm `opencv-python` vào cùng môi trường.
 
 Khi chuyển máy, hãy tạo lại `.venv` bằng các lệnh trên. Không sao chép `.venv` từ máy cũ vì môi trường lưu đường dẫn tuyệt đối đến Python đã tạo nó.
 
@@ -71,7 +76,7 @@ Hiện ứng dụng mở vào **Reaction** và có thanh bên để chọn các 
 Reaction là mode duy nhất đang có; 14 biểu cảm là các hiệu ứng bên trong mode này.
 
 ```powershell
-# Mở giao diện Mirra Desktop
+# Mở giao diện Qt Quick mặc định
 .\.venv\Scripts\python.exe app.py
 
 # Hoặc chạy trực tiếp chế độ Reaction qua CLI
@@ -151,15 +156,15 @@ nhân trong bản portable đang sử dụng.
 
 Hướng dẫn đóng góp: [AGENTS.md](AGENTS.md). Tóm tắt dự án: [docs/context.md](docs/context.md).
 
-Đo phản hồi UI khi chưa bật camera (mở cửa sổ, phóng to/thu lại và chuyển tab):
+Đo phản hồi Qt khi chưa bật camera:
 
 ```powershell
-.\.venv\Scripts\python.exe tools\benchmark_ui.py --output .pytest_cache\ui.json
+.\.venv\Scripts\python.exe tools\benchmark_qt.py --output .pytest_cache\qt.json
 ```
 
-Công cụ ghi thời gian của từng thao tác, gồm cả lần đầu mở tab biểu cảm. So sánh
-trên cùng máy và mức DPI; kết quả không phải số đo FPS hay hiệu năng camera.
-Xem [kết quả và giới hạn phép đo](docs/ui-performance.md).
+Công cụ chờ hai frame được trình bày sau resize/cuộn. Xem [phép đo Qt](docs/qt-ui.md).
+Các [phép đo Tk](docs/ui-performance.md) và [so sánh RAM/CPU](docs/resource-comparison.md)
+được giữ làm lịch sử; hai phương pháp đo độ trễ không so sánh trực tiếp.
 
 ## Nội dung repository
 

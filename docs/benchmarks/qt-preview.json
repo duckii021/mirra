@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-11",
+  "screen": [
+    3840,
+    2400
+  ],
+  "scope": "Source Qt Quick preview, no camera. Wheel events have increasing timestamps and wait for previous movement to settle.",
+  "samples": {
+    "250": {
+      "renderer": "Direct3D11",
+      "device_pixel_ratio": 2.5,
+      "logical_window": [
+        1160,
+        790
+      ],
+      "method": "Wall time until two frameSwapped signals; includes presentation and event pumping, no cProfile. Not directly comparable to Tk quiet-layout timings.",
+      "maximize_ms": [
+        25.31,
+        12.37,
+        14.4
+      ],
+      "restore_ms": [
+        98.76,
+        85.65,
+        83.02
+      ],
+      "wheel_ms": [
+        27.72,
+        29.4,
+        32.33,
+        33.71,
+        33.68,
+        36.09,
+        31.12,
+        34.63,
+        31.5,
+        33.05,
+        33.97,
+        36.37,
+        33.46,
+        35.88,
+        33.54,
+        34.91,
+        30.99,
+        33.69,
+        31.65,
+        31.97,
+        32.49,
+        34.09,
+        34.27,
+        35.66
+      ],
+      "medians": {
+        "maximize_ms": 14.4,
+        "restore_ms": 85.65,
+        "wheel_ms": 33.61
+      }
+    },
+    "125": {
+      "renderer": "Direct3D11",
+      "device_pixel_ratio": 1.25,
+      "logical_window": [
+        1160,
+        790
+      ],
+      "method": "Wall time until two frameSwapped signals; includes presentation and event pumping, no cProfile. Not directly comparable to Tk quiet-layout timings.",
+      "maximize_ms": [
+        29.63,
+        13.39,
+        11.11
+      ],
+      "restore_ms": [
+        66.92,
+        68.11,
+        55.19
+      ],
+      "wheel_ms": [
+        32.68,
+        31.77,
+        33.09,
+        28.81,
+        32.15,
+        31.65,
+        32.12,
+        30.3,
+        32.43,
+        32.38,
+        32.67,
+        31.7,
+        35.27,
+        32.01,
+        32.79,
+        32.48,
+        30.71,
+        33.04,
+        32.96,
+        31.12,
+        34.82,
+        34.36,
+        29.91,
+        31.96
+      ],
+      "medians": {
+        "maximize_ms": 13.39,
+        "restore_ms": 66.92,
+        "wheel_ms": 32.27
+      }
+    }
+  }
+}

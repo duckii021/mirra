@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.2 - 2026-12-11
+
+- Style Qt dropdowns, search and mirror toggle with consistent dark surfaces, keyboard focus, clearable search and explicit on/off colors.
+- Make PySide6 + Qt Quick the sole desktop UI; remove Tk and its dependencies. The published v0.1.1 release remains unchanged.
+- Move QML and its QProcess bridge to `mirra/ui/qt/`; supply mode content through the lightweight `ModeSpec.load_qt_content` callback.
+- Add asynchronous webcam discovery, asset refresh, calibration prompts, worker error dialogs, and a timed Stop fallback.
+- Read calibration metadata without loading OpenCV or MediaPipe into the UI at startup; preserve existing calibration files and camera processing.
+- Package Qt resources in the standard portable build; remove obsolete Tk modules, tests and Qt trial launchers. Rename the current benchmark to `tools/benchmark_qt.py`.
+
+### Validation
+
+- 29 automated tests cover registry isolation, calibration, camera processing, worker events, Qt controls/navigation and portable publishing.
+- Portable startup, resize/close, invalid-camera events, QML resources and archive integrity checked on Windows. Historical RAM/CPU and UI measurements retain their original scope in `docs/`.
+- Preview and UnityCapture were checked through the Qt bridge and frozen worker during migration; receiving video in a meeting application was not tested.
+
 ## 0.1.1 - 2026-12-11
 
 ### Improved

@@ -46,6 +46,8 @@ if (-not (Test-Path $venvPy)) {
 
 & $venvPy -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 14) and sys.maxsize > 2**32 else 1)"
 if ($LASTEXITCODE -ne 0) { throw "Can tao lai .venv bang Python 3.14 x64 va cai requirements-dev.txt" }
+& $venvPy -c "import PySide6; assert PySide6.__version__ == '6.12.1'"
+if ($LASTEXITCODE -ne 0) { throw "Can cai lai requirements-dev.txt (bao gom PySide6-Essentials)" }
 
 $previousTemp = $env:TEMP
 $previousTmp = $env:TMP
@@ -89,7 +91,7 @@ MIRRA PORTABLE - HUONG DAN NHANH
    - Luu y: Khong di chuyen hoac xoa thu muc sau khi cai driver neu chua chay "uninstall_driver.bat".
 
 2. CHAY UNG DUNG:
-   - Nhap dup "Mirra.exe".
+   - Nhap dup "Mirra.exe" de mo giao dien Qt Quick.
    - Chon che do o thanh ben trai (hien co: Reaction).
    - Trong Reaction:
      * Buoc 1: Hieu chinh khuon mat (nhin thang webcam 7 giay, giu mat binh thuong).
@@ -98,11 +100,32 @@ MIRRA PORTABLE - HUONG DAN NHANH
 
 3. TUY BIEN MEME (Che do Reaction):
    - Thay anh/GIF cung ten vao thu muc "assets\reaction" (ho tro .png, .jpg, .jpeg, .gif).
+   - Bam "Lam moi anh" trong app sau khi thay file.
+
+Qt/PySide6 va shiboken6 la thanh phan ben thu ba, co giay phep rieng:
+https://doc.qt.io/qtforpython-6/licenses.html
+https://code.qt.io/pyside/pyside-setup.git/
 "@
     Set-Content -Path (Join-Path $stagedPortable "HUONG_DAN.txt") -Value $readmeText -Encoding UTF8
 
     Write-Host "Cap nhat ban portable (giu nguyen file khong doi, bao gom DLL driver dang dung)..."
     Copy-PortableTree -Source $stagedPortable -Destination $distDir
+    # Drop obsolete bundled dependencies (for example Tk); keep personal files outside _internal.
+    $installedInternal = Join-Path $distDir "_internal"
+    if (Test-Path -LiteralPath $installedInternal) {
+        foreach ($installedFile in Get-ChildItem -LiteralPath $installedInternal -Recurse -File -Force) {
+            $relativeFile = $installedFile.FullName.Substring($distDir.Length + 1)
+            $stagedFile = Join-Path $stagedPortable $relativeFile
+            if (-not (Test-Path -LiteralPath $stagedFile -PathType Leaf)) {
+                Remove-Item -LiteralPath $installedFile.FullName -Force
+            }
+        }
+        foreach ($installedFolder in Get-ChildItem -LiteralPath $installedInternal -Recurse -Directory -Force | Sort-Object { $_.FullName.Length } -Descending) {
+            if (-not (Get-ChildItem -LiteralPath $installedFolder.FullName -Force | Select-Object -First 1)) {
+                Remove-Item -LiteralPath $installedFolder.FullName -Force
+            }
+        }
+    }
     # These generated release documents are no longer part of the portable package.
     foreach ($obsoleteDoc in @("CHANGELOG.md", "VERSION.txt")) {
         $obsoletePath = Join-Path $distDir $obsoleteDoc

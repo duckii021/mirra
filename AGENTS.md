@@ -7,11 +7,11 @@ Mirra is a Windows desktop virtual-camera application targeting Python 3.14.10 x
 - `app.py` is the stable launcher; `mirra/app.py` routes GUI, CLI, and worker execution.
 - `mirra/core/` contains camera I/O, resource paths, model downloads, timing, and IPC.
 - `mirra/platform/windows.py` handles virtual-camera driver integration.
-- `mirra/ui/` owns the shared shell, panels, theme, and worker helpers.
+- `mirra/ui/qt/` owns the default Qt Quick shell, QML, and QProcess bridge. `mirra/ui/worker.py` holds shared worker helpers; Tk is no longer supported.
 - `mirra/modes/<mode_id>/` owns each mode's metadata, processing, calibration, and optional view. Register modes in `mirra/modes/registry.py` using `ModeSpec`.
 - `assets/<mode_id>/`, `models/`, `driver/`, and `build_assets/` contain runtime resources. Tests mirror responsibilities under `tests/`; architecture guidance is in `docs/architecture.md`.
 
-Keep mode-specific imports out of the shared shell. Registry imports must remain lightweight; load engines and views lazily.
+Keep mode-specific imports out of the shared shell. Registry imports must remain lightweight; load engines and views lazily. Provide Qt actions, guides, and expressions through `ModeSpec.load_qt_content`; calibration metadata must not import camera libraries.
 
 ## Build, Test, and Development Commands
 

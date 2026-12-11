@@ -11,7 +11,8 @@ independent mode engines and custom or default workspaces through ModeSpec.
 - app.py: stable launcher; mirra/app.py routes GUI, CLI and worker requests.
 - mirra/core/: source/frozen paths, webcam, downloads, IPC and clock.
 - mirra/platform/windows.py: driver detection and elevated installer helpers.
-- mirra/ui/: shared shell, panels, theme, workspace contract and worker helpers.
+- mirra/ui/qt/: default Qt Quick/QML shell and asynchronous QProcess bridge.
+- mirra/ui/worker.py: shared worker command and pipe helpers. Tk UI has been removed.
 - mirra/modes/registry.py: explicit registration of lazy mode entry points.
 - mirra/modes/reaction/: metadata, settings, tracking, calibration, assets,
   engine, catalog and its dedicated workspace.
@@ -44,6 +45,9 @@ that executable. Contributor and agent instructions are in [AGENTS.md](../AGENTS
 ## Current UI and validation scope
 
 The GUI opens directly into Reaction; registered modes appear in its sidebar.
+Version 0.1.2 uses Qt Quick exclusively; v0.1.1 was the last Tk release.
+ModeSpec.load_qt_content supplies actions, guides and expression cards. Calibration
+metadata uses reaction/baseline.py without importing camera/inference libraries.
 Reaction is currently the only registered mode. Its 14 expressions are effects
 within that mode. A startup mode-picker screen has been discussed but is not
 implemented. Supplying only --mode selects the GUI workspace; CLI execution also
