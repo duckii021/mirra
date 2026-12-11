@@ -48,7 +48,7 @@ The GUI opens directly into Reaction; registered modes appear in its sidebar.
 Version 0.1.2 uses Qt Quick exclusively; v0.1.1 was the last Tk release.
 ModeSpec.load_qt_content supplies actions, guides and expression cards. Calibration
 metadata uses reaction/baseline.py without importing camera/inference libraries.
-Development now includes Reaction and Fog Mirror (not yet released after v0.1.2).
+Version 0.2.0 includes Reaction and Fog Mirror.
 Fog Mirror uses a dedicated QRhi/D3D11 worker and hand tracking only. Each session
 starts clear. Open palms generate fog after a short hold; full fists wipe and
 thumb/index pinches write. Writing/wiping suppresses fog from the other hand.

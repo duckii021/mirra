@@ -1,6 +1,6 @@
 # Fog Mirror
 
-Fog Mirror là mode mới trong code đang phát triển sau v0.1.2. Chọn **Fog Mirror**
+Fog Mirror là mode mới từ v0.2.0. Chọn **Fog Mirror**
 ở sidebar rồi chạy Preview hoặc Camera Ảo. Renderer dùng Qt QRhi / D3D11; không
 nhúng trang web, không cần Rust. Preview mở cửa sổ riêng như Reaction.
 
