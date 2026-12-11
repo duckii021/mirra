@@ -52,10 +52,14 @@ def test_mode_views_are_created_once_on_first_visit():
         window._select_nav("second")
         assert window.mode_views["second"] is second
         assert created == ["first", "second"]
-        window._select_nav("guide")
+        window._select_nav("first")
         window.update()
         assert not second.winfo_ismapped()
-        assert window.mode_views["guide"].winfo_ismapped()
+        assert first.winfo_ismapped()
+        assert set(window.sidebar_buttons) == {"first", "second"}
+        with pytest.raises(KeyError):
+            window._select_nav("guide")
+        assert window.active_nav == "first"
     finally:
         window._on_close()
 
@@ -73,13 +77,13 @@ def test_hidden_reaction_page_stays_unmapped_on_resize(app):
     app.update()
     assert view.reaction_poses_frame.winfo_ismapped()
     assert not view.reaction_dash_frame.winfo_ismapped()
-    app._select_nav("guide")
+    view._switch_reaction_tab(dashboard)
     app.update()
-    assert not view.winfo_ismapped()
-    app._select_nav("reaction")
+    assert not view.reaction_poses_frame.winfo_ismapped()
+    view._switch_reaction_tab(poses)
     app.update()
     assert view.reaction_poses_frame.winfo_ismapped()
-    assert not app.mode_views["guide"].winfo_ismapped()
+    assert not view.reaction_dash_frame.winfo_ismapped()
 
 
 def test_tab_switch_keeps_log_geometry_and_reuses_cards_and_images(app):
@@ -126,6 +130,8 @@ def test_minimum_window_keeps_actions_and_hardware_visible(app):
     page_bottom = view.winfo_rooty() + view.winfo_height()
     for button in (view.btn_calibrate, view.btn_preview, view.btn_vcam):
         assert button.winfo_rooty() + button.winfo_height() <= page_bottom
+        assert button.winfo_rootx() >= view.winfo_rootx()
+        assert button.winfo_rootx() + button.winfo_width() <= view.winfo_rootx() + view.winfo_width()
     assert app.camera_menu.winfo_rooty() + app.camera_menu.winfo_height() <= app.winfo_rooty() + app.winfo_height()
 
 

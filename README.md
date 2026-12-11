@@ -1,6 +1,6 @@
 # Mirra
 
-Phiên bản **0.1.0** — [Tải bản Windows portable](https://github.com/duckii021/mirra/releases/tag/v0.1.0) · [Changelog](CHANGELOG.md).
+Phiên bản **0.1.1** — [Tải bản Windows portable](https://github.com/duckii021/mirra/releases/tag/v0.1.1) · [Changelog](CHANGELOG.md).
 
 **Mirra** là ứng dụng desktop Windows (hỗ trợ đóng gói portable `--onedir`) biến đổi luồng hình ảnh từ webcam theo thời gian thực và phát qua **Virtual Camera** cho Zoom, Google Meet, Microsoft Teams, Discord hoặc OBS.
 

@@ -1,0 +1,355 @@
+{
+  "date": "2026-12-11",
+  "method": {
+    "screen_pixels": [
+      3840,
+      2400
+    ],
+    "logical_window": [
+      1160,
+      790
+    ],
+    "camera_running": false,
+    "cycles_per_scale": 3,
+    "wheel_samples": 24,
+    "wheel_pattern": "Alternating +120/-120 around the same scroll position; every sample must move.",
+    "resize_timer": "cProfile enabled; includes Tk event processing, >=200 ms window-manager wait and >=50 ms without Configure events.",
+    "baseline": "Previous CTkScrollableFrame plus CTkLabel guide renderer reconstructed in the same shell for a controlled comparison.",
+    "scale": "Effective widget/window scale on the same 4K display; Windows display settings unchanged.",
+    "limitations": "Source harness, not an end-to-end recording of frozen executable presentation or motion blur."
+  },
+  "samples": {
+    "250": {
+      "before": {
+        "scale": 2.5,
+        "screen": [
+          3840,
+          2400
+        ],
+        "normal_window_pixels": [
+          2900,
+          1975
+        ],
+        "widgets": 549,
+        "resize_samples": [
+          {
+            "action": "maximize",
+            "ms": 942.74,
+            "configure_events": 115,
+            "wrap_calls": 10
+          },
+          {
+            "action": "restore",
+            "ms": 624.24,
+            "configure_events": 115,
+            "wrap_calls": 10
+          },
+          {
+            "action": "maximize",
+            "ms": 983.93,
+            "configure_events": 115,
+            "wrap_calls": 10
+          },
+          {
+            "action": "restore",
+            "ms": 636.39,
+            "configure_events": 115,
+            "wrap_calls": 10
+          },
+          {
+            "action": "maximize",
+            "ms": 895.41,
+            "configure_events": 115,
+            "wrap_calls": 10
+          },
+          {
+            "action": "restore",
+            "ms": 726.55,
+            "configure_events": 115,
+            "wrap_calls": 10
+          }
+        ],
+        "wheel_event_ms": [
+          27.04,
+          22.78,
+          17.76,
+          17.97,
+          25.1,
+          26.71,
+          19.24,
+          14.99,
+          15.27,
+          15.22,
+          17.65,
+          23.17,
+          21.69,
+          18.49,
+          25.92,
+          26.48,
+          22.05,
+          14.67,
+          21.42,
+          23.23,
+          18.74,
+          22.27,
+          13.51,
+          14.64
+        ],
+        "median_ms": {
+          "maximize": 942.74,
+          "restore": 636.39
+        },
+        "wheel_median_ms": 20.33,
+        "wheel_max_ms": 27.04
+      },
+      "after": {
+        "scale": 2.5,
+        "screen": [
+          3840,
+          2400
+        ],
+        "normal_window_pixels": [
+          2900,
+          1975
+        ],
+        "widgets": 509,
+        "resize_samples": [
+          {
+            "action": "maximize",
+            "ms": 713.52,
+            "configure_events": 83,
+            "wrap_calls": 0
+          },
+          {
+            "action": "restore",
+            "ms": 526.19,
+            "configure_events": 75,
+            "wrap_calls": 0
+          },
+          {
+            "action": "maximize",
+            "ms": 739.41,
+            "configure_events": 75,
+            "wrap_calls": 0
+          },
+          {
+            "action": "restore",
+            "ms": 493.53,
+            "configure_events": 75,
+            "wrap_calls": 0
+          },
+          {
+            "action": "maximize",
+            "ms": 694.47,
+            "configure_events": 75,
+            "wrap_calls": 0
+          },
+          {
+            "action": "restore",
+            "ms": 502.02,
+            "configure_events": 75,
+            "wrap_calls": 0
+          }
+        ],
+        "wheel_event_ms": [
+          4.95,
+          7.6,
+          6.43,
+          7.76,
+          5.86,
+          9.85,
+          7.68,
+          7.05,
+          6.96,
+          6.0,
+          7.36,
+          5.81,
+          7.0,
+          7.7,
+          7.98,
+          5.73,
+          5.87,
+          7.16,
+          6.11,
+          9.11,
+          6.8,
+          9.41,
+          7.64,
+          9.08
+        ],
+        "median_ms": {
+          "maximize": 713.52,
+          "restore": 502.02
+        },
+        "wheel_median_ms": 7.11,
+        "wheel_max_ms": 9.85
+      }
+    },
+    "125": {
+      "before": {
+        "scale": 1.25,
+        "screen": [
+          3840,
+          2400
+        ],
+        "normal_window_pixels": [
+          1450,
+          988
+        ],
+        "widgets": 549,
+        "resize_samples": [
+          {
+            "action": "maximize",
+            "ms": 1084.48,
+            "configure_events": 115,
+            "wrap_calls": 10
+          },
+          {
+            "action": "restore",
+            "ms": 516.62,
+            "configure_events": 115,
+            "wrap_calls": 10
+          },
+          {
+            "action": "maximize",
+            "ms": 1012.63,
+            "configure_events": 115,
+            "wrap_calls": 10
+          },
+          {
+            "action": "restore",
+            "ms": 488.68,
+            "configure_events": 115,
+            "wrap_calls": 10
+          },
+          {
+            "action": "maximize",
+            "ms": 1016.88,
+            "configure_events": 115,
+            "wrap_calls": 10
+          },
+          {
+            "action": "restore",
+            "ms": 431.81,
+            "configure_events": 115,
+            "wrap_calls": 10
+          }
+        ],
+        "wheel_event_ms": [
+          10.03,
+          11.2,
+          11.25,
+          11.54,
+          11.33,
+          9.56,
+          12.57,
+          9.66,
+          11.26,
+          11.67,
+          9.6,
+          14.1,
+          9.41,
+          8.09,
+          8.8,
+          9.54,
+          8.64,
+          10.79,
+          9.72,
+          10.89,
+          6.23,
+          10.17,
+          10.07,
+          6.65
+        ],
+        "median_ms": {
+          "maximize": 1016.88,
+          "restore": 488.68
+        },
+        "wheel_median_ms": 10.05,
+        "wheel_max_ms": 14.1
+      },
+      "after": {
+        "scale": 1.25,
+        "screen": [
+          3840,
+          2400
+        ],
+        "normal_window_pixels": [
+          1450,
+          988
+        ],
+        "widgets": 509,
+        "resize_samples": [
+          {
+            "action": "maximize",
+            "ms": 777.33,
+            "configure_events": 75,
+            "wrap_calls": 0
+          },
+          {
+            "action": "restore",
+            "ms": 467.16,
+            "configure_events": 75,
+            "wrap_calls": 0
+          },
+          {
+            "action": "maximize",
+            "ms": 809.89,
+            "configure_events": 75,
+            "wrap_calls": 0
+          },
+          {
+            "action": "restore",
+            "ms": 420.63,
+            "configure_events": 75,
+            "wrap_calls": 0
+          },
+          {
+            "action": "maximize",
+            "ms": 786.38,
+            "configure_events": 75,
+            "wrap_calls": 0
+          },
+          {
+            "action": "restore",
+            "ms": 455.26,
+            "configure_events": 75,
+            "wrap_calls": 0
+          }
+        ],
+        "wheel_event_ms": [
+          4.49,
+          10.07,
+          6.05,
+          9.94,
+          5.75,
+          8.16,
+          6.23,
+          8.46,
+          9.51,
+          7.0,
+          6.86,
+          7.1,
+          6.11,
+          9.28,
+          5.42,
+          9.57,
+          6.3,
+          6.26,
+          6.08,
+          8.28,
+          5.87,
+          5.58,
+          5.95,
+          7.15
+        ],
+        "median_ms": {
+          "maximize": 786.38,
+          "restore": 455.26
+        },
+        "wheel_median_ms": 6.58,
+        "wheel_max_ms": 10.07
+      }
+    }
+  }
+}

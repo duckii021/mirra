@@ -74,12 +74,7 @@ try {
         Copy-Item -Path $src -Destination $dst -Recurse -Force
     }
 
-    foreach ($releaseDoc in @("LICENSE", "CHANGELOG.md")) {
-        Copy-Item -LiteralPath (Join-Path $root $releaseDoc) -Destination $stagedPortable -Force
-    }
-    $releaseVersion = & $venvPy -c "from mirra import __version__; print(__version__)"
-    if ($LASTEXITCODE -ne 0) { throw "Khong doc duoc phien ban Mirra" }
-    Set-Content -LiteralPath (Join-Path $stagedPortable "VERSION.txt") -Value $releaseVersion.Trim() -Encoding UTF8
+    Copy-Item -LiteralPath (Join-Path $root "LICENSE") -Destination $stagedPortable -Force
 
     # Dam bao khong dinh file calibration mau cua may build
     Get-ChildItem -LiteralPath $stagedPortable -Filter "calibration*.json" -File -ErrorAction SilentlyContinue | Remove-Item -Force
@@ -108,6 +103,13 @@ MIRRA PORTABLE - HUONG DAN NHANH
 
     Write-Host "Cap nhat ban portable (giu nguyen file khong doi, bao gom DLL driver dang dung)..."
     Copy-PortableTree -Source $stagedPortable -Destination $distDir
+    # These generated release documents are no longer part of the portable package.
+    foreach ($obsoleteDoc in @("CHANGELOG.md", "VERSION.txt")) {
+        $obsoletePath = Join-Path $distDir $obsoleteDoc
+        if (Test-Path -LiteralPath $obsoletePath -PathType Leaf) {
+            Remove-Item -LiteralPath $obsoletePath -Force
+        }
+    }
 
     if ($CreateZip) {
         Write-Host "[4/4] Nen file zip portable..."

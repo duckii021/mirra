@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.1 - 2026-12-11
+
+### Improved
+
+- Show the application version from `mirra.__version__` in the sidebar.
+- Move usage guidance into the Reaction dashboard and remove the separate guide navigation item.
+- Increase mouse-wheel scrolling and retain position when switching Reaction tabs.
+- Render the dashboard guidance in one native text viewport with embedded action cards and driver buttons. Text wraps and scrolls in place, with fewer child widgets to redraw during resize.
+- Update the UI benchmark for the current navigation, effective DPI scales and asynchronous Windows resize events.
+- Keep portable ZIPs focused on runtime files, the license and quick-start instructions; omit `CHANGELOG.md` and `VERSION.txt`.
+
+### Validation
+
+- 30 automated tests cover existing behavior plus read-only guidance, scrolling, tab position, resize and DPI changes.
+- Controlled source measurements at Scale 250% reduced median wheel-event processing from 20.33 ms to 7.11 ms and maximize processing from 942.74 ms to 713.52 ms. Resize still has a measurable cost; these are not frozen-app frame-time or motion-blur measurements.
+- Full conditions, Scale 125% results and samples are in [the UI performance report](https://github.com/duckii021/mirra/blob/v0.1.1/docs/ui-performance.md).
+
 ## 0.1.0 - 2026-12-11
 
 ### Added

@@ -2,6 +2,7 @@
 
 from mirra.modes import ModeSpec
 from mirra.modes.reaction.catalog import POSE_CATALOG
+from mirra import __version__
 
 
 def test_gui_smoke_and_worker_cmd():
@@ -13,7 +14,12 @@ def test_gui_smoke_and_worker_cmd():
         view = app.mode_views["reaction"]
         assert app.title() == "Mirra"
         assert "reaction" in app.sidebar_buttons
-        assert "guide" in app.sidebar_buttons
+        assert set(app.sidebar_buttons) == {"reaction"}
+        assert app.version_badge.cget("text").strip() == f"v{__version__}"
+        assert view.reaction_guide is view.dashboard_scroll
+        guide_text = view.reaction_guide.document.get("1.0", "end-1c")
+        assert "Hiệu chỉnh ngay (7s)" in guide_text
+        assert "Phím tắt" in guide_text and "Xử lý sự cố" in guide_text
         view._switch_reaction_tab("14 Biểu cảm")
         assert len(view.pose_thumbnails) == len(POSE_CATALOG)
         assert len(view.pose_test_buttons) == len(POSE_CATALOG)
@@ -71,7 +77,6 @@ def test_custom_mode_and_fallback_do_not_depend_on_reaction():
         assert isinstance(app.mode_views["plain"], GenericModeView)
         assert not app.calib_info["calibrated"]
         assert app.log_box.cget("height") == 160
-        app._select_nav("guide")
         app._select_nav("custom")
         assert app.calib_info["samples"] == 42
     finally:

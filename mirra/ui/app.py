@@ -14,7 +14,7 @@ from mirra.core.paths import get_app_dir, resolve_dir, resolve_mode_assets_dir
 from mirra.platform.windows import DriverStatus, detect_virtual_camera_driver, get_driver_scripts, run_elevated_batch
 from mirra.modes import DEFAULT_MODE_ID, MODE_REGISTRY, ModeSpec
 from .images import _find_build_asset
-from .panels import build_sidebar, build_header, build_shared_bottom_panel, build_guide_view
+from .panels import build_sidebar, build_header, build_shared_bottom_panel
 from .views import ModeView, GenericModeView
 from .worker import build_worker_cmd, read_worker_output
 from mirra.ui.theme import (
@@ -140,14 +140,9 @@ class MirraApp(ctk.CTk):
 
     def _get_or_create_view(self, nav_id: str) -> ctk.CTkFrame:
         if nav_id not in self.mode_views:
-            if nav_id == "guide":
-                self.guide_frame = ctk.CTkFrame(self.views_container, fg_color="transparent")
-                build_guide_view(self)
-                frame = self.guide_frame
-            else:
-                mode = self.get_mode(nav_id)
-                frame = (mode.create_view(self.views_container, self) if mode.create_view
-                         else GenericModeView(self.views_container, self, mode))
+            mode = self.get_mode(nav_id)
+            frame = (mode.create_view(self.views_container, self) if mode.create_view
+                     else GenericModeView(self.views_container, self, mode))
             self.mode_views[nav_id] = frame
             if isinstance(frame, ModeView):
                 frame.set_running(self.worker_proc is not None and self.worker_mode_id == nav_id, self.worker_action)
@@ -155,37 +150,28 @@ class MirraApp(ctk.CTk):
         return self.mode_views[nav_id]
 
     def _select_nav(self, nav_id: str):
-        if nav_id != "guide" and nav_id != self.active_mode_id and self.worker_proc is not None:
+        if nav_id not in self.modes_by_id:
+            raise KeyError(f"Unknown mode: {nav_id}")
+        if nav_id != self.active_mode_id and self.worker_proc is not None:
             self._log("Đang có tiến trình chạy. Hãy bấm Dừng trước khi chuyển sang chế độ khác.", "warn")
             return
         if nav_id == self._shown_view_id:
             return
-        if nav_id != "guide" and nav_id not in self.modes_by_id:
-            raise KeyError(f"Unknown page: {nav_id}")
-
         self.active_nav = nav_id
-        if nav_id in self.modes_by_id:
-            self.active_mode_id = nav_id
+        self.active_mode_id = nav_id
         target = self._get_or_create_view(nav_id)
         if self._shown_view_id is not None:
             self.mode_views[self._shown_view_id].grid_remove()
 
-        if nav_id in self.modes_by_id:
-            mode = self.modes_by_id[nav_id]
-            self._refresh_badges()
-            self.header_title.configure(text=mode.name)
-            self.header_subtitle.configure(text=mode.tagline)
-            self.shared_panel.grid()
-            self._update_assets_button_label(mode)
-            if mode.supports_calibration:
-                if not self.calib_badge.winfo_ismapped():
-                    self.calib_badge.pack(side="left", padx=(0, 8), before=self.driver_badge)
-            else:
-                self.calib_badge.pack_forget()
+        mode = self.modes_by_id[nav_id]
+        self._refresh_badges()
+        self.header_title.configure(text=mode.name)
+        self.header_subtitle.configure(text=mode.tagline)
+        self._update_assets_button_label(mode)
+        if mode.supports_calibration:
+            if not self.calib_badge.winfo_ismapped():
+                self.calib_badge.pack(side="left", padx=(0, 8), before=self.driver_badge)
         else:
-            self.header_title.configure(text="Hướng dẫn sử dụng")
-            self.header_subtitle.configure(text="Cài đặt driver, hiệu chỉnh khuôn mặt, phím tắt và xử lý sự cố")
-            self.shared_panel.grid_remove()
             self.calib_badge.pack_forget()
 
         for item_id, btn in self.sidebar_buttons.items():
@@ -471,6 +457,12 @@ class MirraApp(ctk.CTk):
 
         threading.Thread(target=_wait_or_kill, daemon=True).start()
 
+    def install_virtual_camera_driver(self) -> None:
+        self._install_driver_async()
+
+    def uninstall_virtual_camera_driver(self) -> None:
+        self._uninstall_driver_async()
+
     def _install_driver_async(self, start_vcam_after_mode: Optional[str] = None):
         install_bat, _ = get_driver_scripts(self.app_dir)
         if not os.path.isfile(install_bat):
@@ -582,8 +574,7 @@ class MirraApp(ctk.CTk):
         for widget in (self.camera_menu, self.size_menu, self.mirror_switch, self.probe_cam_btn):
             widget.configure(state=state)
         for mode_id, button in self.sidebar_buttons.items():
-            if mode_id != "guide":
-                button.configure(state="disabled" if running and mode_id != self.worker_mode_id else "normal")
+            button.configure(state="disabled" if running and mode_id != self.worker_mode_id else "normal")
         for mode_id, view in self.mode_views.items():
             if isinstance(view, ModeView):
                 view.set_running(running and mode_id == self.worker_mode_id, self.worker_action)

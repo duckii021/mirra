@@ -1,7 +1,8 @@
-"""Shared sidebar, header, hardware/log panel and guide builders."""
+"""Shared sidebar, header and hardware/log panel builders."""
 
 import customtkinter as ctk
 from PIL import Image
+from mirra import __version__
 from .images import _find_build_asset
 from mirra.ui.theme import (
     ACCENT_INDIGO,
@@ -53,14 +54,15 @@ def build_sidebar(app):
     title_line = ctk.CTkFrame(name_col, fg_color="transparent")
     title_line.pack(anchor="w")
     ctk.CTkLabel(title_line, text="Mirra", font=(FONT_FAMILY, 21, "bold"), text_color=TEXT_PRIMARY).pack(side="left")
-    ctk.CTkLabel(
+    app.version_badge = ctk.CTkLabel(
         title_line,
-        text="  Portable  ",
+        text=f"  v{__version__}  ",
         font=(FONT_FAMILY, 10, "bold"),
         fg_color=BADGE_LIVE_BG,
         text_color=BADGE_LIVE_FG,
         corner_radius=7,
-    ).pack(side="left", padx=(8, 0))
+    )
+    app.version_badge.pack(side="left", padx=(8, 0))
 
     ctk.CTkLabel(
         name_col,
@@ -100,27 +102,12 @@ def build_sidebar(app):
         btn.grid(row=idx, column=0, sticky="ew", pady=(0, 6))
         app.sidebar_buttons[mode.id] = btn
 
-    # Bottom Guide + Footer
+    # Footer
     bottom = ctk.CTkFrame(sidebar, fg_color="transparent")
     bottom.grid(row=5, column=0, sticky="ew", padx=12, pady=(8, 16))
     bottom.grid_columnconfigure(0, weight=1)
 
     ctk.CTkFrame(bottom, fg_color=BORDER, height=1).grid(row=0, column=0, sticky="ew", padx=2, pady=(0, 10))
-
-    guide_btn = ctk.CTkButton(
-        bottom,
-        text="  Hướng dẫn sử dụng",
-        height=38,
-        corner_radius=10,
-        anchor="w",
-        font=(FONT_FAMILY, 13, "bold"),
-        fg_color="transparent",
-        hover_color=BG_CARD_ALT,
-        text_color=TEXT_SECONDARY,
-        command=lambda: app._select_nav("guide"),
-    )
-    guide_btn.grid(row=1, column=0, sticky="ew")
-    app.sidebar_buttons["guide"] = guide_btn
 
     ctk.CTkLabel(
         bottom,
@@ -128,7 +115,7 @@ def build_sidebar(app):
         font=(FONT_FAMILY, 11),
         text_color=TEXT_MUTED,
         anchor="w",
-    ).grid(row=2, column=0, sticky="ew", padx=8, pady=(10, 0))
+    ).grid(row=1, column=0, sticky="ew", padx=8)
 
 
 def build_header(app):
@@ -338,94 +325,3 @@ def build_shared_bottom_panel(app):
     app.log_box.tag_config("err", foreground="#F87171")
     app.log_box.tag_config("dim", foreground="#64748B")
     app.log_box.configure(state="disabled")
-
-
-def build_guide_view(app):
-    scroll = ctk.CTkScrollableFrame(
-        app.guide_frame, fg_color=BG_INPUT, corner_radius=12, border_width=1, border_color=BORDER
-    )
-    scroll.pack(fill="both", expand=True)
-    scroll.grid_columnconfigure(0, weight=1)
-
-    sections = [
-        (
-            "Bước 1 · Cài Driver Camera Ảo (chỉ cần làm 1 lần trên máy mới)",
-            "Để Zoom, Google Meet, Microsoft Teams hoặc Discord nhận diện được luồng hình ảnh từ Mirra, máy Windows cần đăng ký driver UnityCapture (hoặc có sẵn OBS Studio).\n"
-            "• Bạn chỉ cần bấm nút 'Cài Driver ngay' bên dưới (hoặc chạy driver\\install_driver.bat với quyền Administrator).\n"
-            "• Lưu ý quan trọng: Sau khi cài, KHÔNG xoá hoặc di chuyển thư mục chứa Mirra.exe / driver khi chưa chạy 'Gỡ Driver'.\n"
-            "• Nếu máy không có quyền Admin, bạn vẫn dùng được nút 'Preview (Xem trước)' bình thường.",
-            True,
-        ),
-        (
-            "Bước 2 · Hiệu chỉnh khuôn mặt cho chế độ Reaction (7 giây)",
-            "Mỗi người có cấu trúc khuôn mặt nghỉ (resting face) khác nhau. Trong chế độ Reaction, bấm 'Hiệu chỉnh ngay (7s)', ngồi thẳng nhìn webcam với gương mặt bình thường trong 7 giây (chớp mắt thoải mái, không nói hoặc nhăn mặt).\n"
-            "Kết quả sẽ tự lưu vào file calibration_reaction.json ngay cạnh file Mirra.exe để từ lần sau mở lên là bắt biểu cảm chuẩn luôn.",
-            False,
-        ),
-        (
-            "Bước 3 · Dùng thử Preview & Bật Camera Ảo trong Zoom / Google Meet",
-            "• Bấm 'Chạy Preview' để thử trước biểu cảm và vị trí meme trên đầu.\n"
-            "• Khi sẵn sàng họp, bấm 'Bật Camera Ảo' TRƯỚC KHI mở Zoom / Meet / Discord (vì các app họp chỉ quét danh sách thiết bị video lúc khởi động).\n"
-            "• Trong Zoom / Google Meet / Discord: vào Settings → Video → Camera và chọn 'Unity Video Capture' (hoặc 'OBS Virtual Camera').",
-            False,
-        ),
-        (
-            "Phím tắt trên cửa sổ xem trước & cách tự thay ảnh Meme",
-            "• Phím [q] hoặc bấm nút X cửa sổ xem trước: Dừng phiên đang chạy.\n"
-            "• Phím [d]: Bật / tắt lớp thông số kỹ thuật (HUD).\n"
-            "• Phím [c]: Đo hiệu chỉnh lại khuôn mặt.\n"
-            "• Phím [1]–[9], [0], [-], [=], [[], []]: Ép hiện thử từng meme trong 2 giây.\n"
-            "• Thay meme riêng: Mở thư mục assets/reaction/ và thay file trùng tên pose (hỗ trợ .png, .jpg, .jpeg và .gif động).",
-            False,
-        ),
-        (
-            "Xử lý sự cố thường gặp",
-            "• Không mở được webcam: Đổi sang Camera 1 / Camera 2 ở thanh tùy chọn (hoặc bấm 'Tìm Cam'), đóng các app khác đang chiếm webcam, và kiểm tra Windows Settings → Privacy & security → Camera.\n"
-            "• Zoom/Meet không hiện 'Unity Video Capture': Hãy đảm bảo bạn đã cài driver (xem badge góc trên phải màu xanh), bật 'Bật Camera Ảo' rồi mới mở lại Zoom/Meet.",
-            False,
-        ),
-    ]
-
-    for row_idx, (title, body, with_driver_btns) in enumerate(sections):
-        card = ctk.CTkFrame(scroll, fg_color=BG_CARD, corner_radius=12, border_width=1, border_color=BORDER)
-        card.grid(row=row_idx, column=0, sticky="ew", padx=12, pady=8)
-        card.grid_columnconfigure(0, weight=1)
-
-        ctk.CTkLabel(card, text=title, font=(FONT_FAMILY, 15, "bold"), text_color=TEXT_PRIMARY, anchor="w").grid(
-            row=0, column=0, sticky="w", padx=16, pady=(14, 6)
-        )
-        ctk.CTkLabel(
-            card,
-            text=body,
-            font=(FONT_FAMILY, 12),
-            text_color=TEXT_SECONDARY,
-            justify="left",
-            wraplength=760,
-            anchor="w",
-        ).grid(row=1, column=0, sticky="w", padx=16, pady=(0, 12))
-
-        if with_driver_btns:
-            btn_row = ctk.CTkFrame(card, fg_color="transparent")
-            btn_row.grid(row=2, column=0, sticky="w", padx=16, pady=(0, 14))
-            ctk.CTkButton(
-                btn_row,
-                text="Cài Driver ngay",
-                width=136,
-                height=32,
-                corner_radius=8,
-                font=(FONT_FAMILY, 12, "bold"),
-                fg_color=ACCENT_INDIGO,
-                hover_color=ACCENT_INDIGO_HOVER,
-                command=app._install_driver_async,
-            ).pack(side="left", padx=(0, 8))
-            ctk.CTkButton(
-                btn_row,
-                text="Gỡ Driver",
-                width=110,
-                height=32,
-                corner_radius=8,
-                font=(FONT_FAMILY, 12, "bold"),
-                fg_color=BTN_MUTED,
-                hover_color=BTN_MUTED_HOVER,
-                command=app._uninstall_driver_async,
-            ).pack(side="left")

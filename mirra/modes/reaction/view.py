@@ -7,6 +7,7 @@ from mirra.ui.views import ModeView
 from .assets import find_asset_file
 from .catalog import POSE_CATALOG, PoseInfo
 from .settings import MODE_ID
+from .guide import build_reaction_guide
 from mirra.ui.theme import (
     ACCENT_AMBER,
     ACCENT_AMBER_HOVER,
@@ -160,7 +161,7 @@ class ReactionView(ModeView):
 
         self.status_label = ctk.CTkLabel(
             self.status_banner,
-            text="Sẵn sàng — Chọn 1 trong 3 chế độ bên dưới để bắt đầu",
+            text="Sẵn sàng",
             font=(FONT_FAMILY, 13, "bold"),
             text_color=TEXT_PRIMARY,
             anchor="w",
@@ -208,8 +209,11 @@ class ReactionView(ModeView):
         self.stop_btn.pack(side="left")
 
         # Row 1: 3 Primary Action Cards
-        cards_row = ctk.CTkFrame(df, fg_color="transparent")
-        cards_row.grid(row=1, column=0, sticky="ew")
+        df.grid_rowconfigure(1, weight=1)
+        self.dashboard_scroll = build_reaction_guide(df, self.controller)
+        self.dashboard_scroll.grid(row=1, column=0, sticky="nsew")
+        self.dashboard_scroll.grid_columnconfigure(0, weight=1)
+        cards_row = ctk.CTkFrame(self.dashboard_scroll.document, fg_color="transparent")
         for col in range(3):
             cards_row.grid_columnconfigure(col, weight=1, uniform="action_cards")
 
@@ -253,6 +257,9 @@ class ReactionView(ModeView):
             command=lambda: self.controller.start_mode(MODE_ID, "vcam"),
         )
 
+        self.reaction_guide = self.dashboard_scroll
+        self.reaction_guide.set_actions(cards_row)
+
     def _build_action_card(
         self,
         parent,
@@ -273,10 +280,10 @@ class ReactionView(ModeView):
         card.grid_columnconfigure(0, weight=1)
         card.grid_rowconfigure(2, weight=1)
 
-        ctk.CTkLabel(card, text=tag, font=(FONT_FAMILY, 11, "bold"), text_color=fg, anchor="w").grid(
+        ctk.CTkLabel(card, text=tag, font=(FONT_FAMILY, 11, "bold"), text_color=fg, anchor="w", wraplength=195, justify="left").grid(
             row=0, column=0, sticky="w", padx=14, pady=(12, 4)
         )
-        ctk.CTkLabel(card, text=title, font=(FONT_FAMILY, 15, "bold"), text_color=TEXT_PRIMARY, anchor="w").grid(
+        ctk.CTkLabel(card, text=title, font=(FONT_FAMILY, 15, "bold"), text_color=TEXT_PRIMARY, anchor="w", wraplength=195, justify="left").grid(
             row=1, column=0, sticky="w", padx=14, pady=(0, 6)
         )
         ctk.CTkLabel(
@@ -285,7 +292,7 @@ class ReactionView(ModeView):
             font=(FONT_FAMILY, 12),
             text_color=TEXT_SECONDARY,
             justify="left",
-            wraplength=235,
+            wraplength=195,
             anchor="nw",
         ).grid(row=2, column=0, sticky="nsew", padx=14, pady=(0, 12))
 
@@ -368,6 +375,7 @@ class ReactionView(ModeView):
         self.poses_scroll = ctk.CTkScrollableFrame(
             pf, fg_color=BG_INPUT, corner_radius=12, border_width=1, border_color=BORDER
         )
+        self.poses_scroll._parent_canvas.configure(yscrollincrement=2)
         self.poses_scroll.grid(row=1, column=0, sticky="nsew")
         self.poses_scroll.grid_columnconfigure(0, weight=1, uniform="pose_cols")
         self.poses_scroll.grid_columnconfigure(1, weight=1, uniform="pose_cols")
