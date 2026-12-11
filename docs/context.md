@@ -48,8 +48,17 @@ The GUI opens directly into Reaction; registered modes appear in its sidebar.
 Version 0.1.2 uses Qt Quick exclusively; v0.1.1 was the last Tk release.
 ModeSpec.load_qt_content supplies actions, guides and expression cards. Calibration
 metadata uses reaction/baseline.py without importing camera/inference libraries.
-Reaction is currently the only registered mode. Its 14 expressions are effects
-within that mode. A startup mode-picker screen has been discussed but is not
+Development now includes Reaction and Fog Mirror (not yet released after v0.1.2).
+Fog Mirror uses a dedicated QRhi/D3D11 worker and hand tracking only. Each session
+starts clear. Open palms generate fog after a short hold; full fists wipe and
+thumb/index pinches write. Writing/wiping suppresses fog from the other hand.
+Neither face/mouth inference nor microphone input runs. Legacy mouth/audio
+configuration fields remain readable for compatibility but do not activate fog;
+live settings use session/revision ACKs, saving only accepted configuration to
+fog_mirror_config.json. ModeSpec.load_qt_controls/load_config_spec load its UI
+and validation/persistence without shared-shell mode imports. Its PNG action saves
+the composed output without overlays. Reaction's 14 expressions remain effects
+within Reaction. A startup mode-picker screen has been discussed but is not
 implemented. Supplying only --mode selects the GUI workspace; CLI execution also
 requires a flag such as --camera 0, --no-vcam or --calibrate.
 

@@ -60,6 +60,8 @@ try {
     Write-Host "[1/4] Tao icon va logo..."
     & $venvPy (Join-Path $root "build_assets\make_icon.py")
     if ($LASTEXITCODE -ne 0) { throw "Tao icon that bai" }
+    & $venvPy (Join-Path $root "tools\build_fog_shaders.py")
+    if ($LASTEXITCODE -ne 0) { throw "Bien dich shader Fog Mirror that bai" }
 
     Write-Host "[2/4] Dong goi bang PyInstaller (--onedir)..."
     if (Test-Path -LiteralPath $buildDir) { Remove-Item -LiteralPath $buildDir -Recurse -Force }
@@ -92,11 +94,16 @@ MIRRA PORTABLE - HUONG DAN NHANH
 
 2. CHAY UNG DUNG:
    - Nhap dup "Mirra.exe" de mo giao dien Qt Quick.
-   - Chon che do o thanh ben trai (hien co: Reaction).
+   - Chon che do o thanh ben trai: Reaction hoac Fog Mirror.
    - Trong Reaction:
      * Buoc 1: Hieu chinh khuon mat (nhin thang webcam 7 giay, giu mat binh thuong).
      * Buoc 2: Preview (thu truoc tren man hinh).
      * Buoc 3: Bat Camera Ao (chay that -> chon "Unity Video Capture" trong Zoom / Google Meet / Discord).
+   - Trong Fog Mirror: chon do phan giai truoc khi chay Preview / Camera Ao.
+     * Chum ngon cai-tro de viet, nam ca ban tay va di chuyen de lau.
+     * Bat dau voi camera ro. Mo ca long ban tay de tao suong, khong can micro.
+     * Chinh thong so truc tiep, giu nut tao suong, xoa/phu lai va bam Luu PNG trong app.
+     * Cau hinh luu vao fog_mirror_config.json; khong luu net ve hoac ghi am.
 
 3. TUY BIEN MEME (Che do Reaction):
    - Thay anh/GIF cung ten vao thu muc "assets\reaction" (ho tro .png, .jpg, .jpeg, .gif).

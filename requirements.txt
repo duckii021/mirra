@@ -6,3 +6,4 @@ opencv-contrib-python==5.1.0.95
 pyvirtualcam==0.15.0
 pillow==13.0.0
 PySide6-Essentials==6.12.1
+sounddevice==0.5.6

@@ -23,6 +23,7 @@ htmlcov/
 
 # Personal calibration and local configuration
 /calibration*.json
+/fog_mirror_config.json
 .env
 .env.*
 !.env.example

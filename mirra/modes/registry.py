@@ -2,8 +2,9 @@
 
 from .base import ModeSpec
 from .reaction.mode import MODE as REACTION_MODE
+from .fog_mirror.mode import MODE as FOG_MIRROR_MODE
 
-MODE_REGISTRY: tuple[ModeSpec, ...] = (REACTION_MODE,)
+MODE_REGISTRY: tuple[ModeSpec, ...] = (REACTION_MODE, FOG_MIRROR_MODE)
 
 MODES_BY_ID: dict[str, ModeSpec] = {mode.id: mode for mode in MODE_REGISTRY}
 DEFAULT_MODE_ID = MODE_REGISTRY[0].id

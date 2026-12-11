@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Add Fog Mirror mode with D3D11 shader composition, two-hand OK-sign writing/full-fist wiping, and automatic fog from a fully open palm without face inference or microphone input.
+- Start each session with a clear camera; improve hand responsiveness and accept a bent index finger in the OK sign.
+- Add live acknowledged settings, separate saved configuration, manual fog/clear/refill, a palm-fog toggle and a prominent restore-defaults button and PNG capture from the app.
+- Verify camera resolution choices, support custom requests and ask before accepting a different actual size. Keep Preview, virtual output and PNG dimensions consistent.
+- Add bounded camera/inference/PNG workers, command session/revision guards, shader build tooling, tests and a real-worker benchmark. Reaction remains the default mode.
+
 ## 0.1.2 - 2026-12-11
 
 - Style Qt dropdowns, search and mirror toggle with consistent dark surfaces, keyboard focus, clearable search and explicit on/off colors.

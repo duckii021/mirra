@@ -6,7 +6,7 @@ from mirra.modes.reaction.catalog import POSE_BY_ID, POSE_CATALOG
 
 def test_mode_registry_and_reaction_catalog():
     assert DEFAULT_MODE_ID == "reaction"
-    assert [m.id for m in MODE_REGISTRY] == ["reaction"]
+    assert [m.id for m in MODE_REGISTRY] == ["reaction", "fog_mirror"]
     spec = get_mode("reaction")
     assert spec.name == "Reaction"
     assert spec.assets_subdir == "reaction"

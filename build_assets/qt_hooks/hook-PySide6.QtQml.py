@@ -13,7 +13,7 @@ def used_module(entry):
     if parts[0] in ("QtQml", "QtCore"):
         return True
     return parts[0] == "QtQuick" and (len(parts) == 1 or parts[1] in {
-        "Controls", "Templates", "Layouts", "Window", "Effects", "Shapes", "NativeStyle",
+        "Controls", "Templates", "Layouts", "Window", "Effects", "Shapes", "NativeStyle", "Dialogs",
     })
 
 

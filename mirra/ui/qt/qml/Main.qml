@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Dialogs
 import "." as MirraControls
 
 ApplicationWindow {
@@ -25,6 +26,7 @@ ApplicationWindow {
     property int activeTab: 0
     property string search: ""
     property string category: "Tất cả"
+    onActiveChanged: if (!active) bridge.controls.command("fog_hold", {active: false})
     property var visiblePoses: bridge.poses.filter(function(p) {
         return (category === "Tất cả" || p.category === category)
             && (p.title + " " + p.howTo).toLowerCase().indexOf(search.toLowerCase()) >= 0
@@ -42,10 +44,37 @@ ApplicationWindow {
             errorText.text = message
             errorDialog.open()
         }
+        function onSaveFileRequested(nameFilter) {
+            saveDialog.nameFilters = [nameFilter]
+            saveDialog.open()
+        }
+        function onFormatConfirmationRequested(width, height) {
+            formatText.text = "Camera trả về " + width + "×" + height + ". Dùng kích thước thực tế này cho Preview, PNG và Camera Ảo?"
+            formatDialog.open()
+        }
         function onContentChanged() {
             if (bridge.poses.length === 0) window.activeTab = 0
             if (!bridge.poses.some(p => p.category === window.category)) window.category = "Tất cả"
         }
+    }
+    FileDialog {
+        id: saveDialog
+        title: "Lưu ảnh PNG"
+        fileMode: FileDialog.SaveFile
+        defaultSuffix: "png"
+        onAccepted: bridge.completeFileSave(selectedFile.toString())
+        onRejected: bridge.completeFileSave("")
+    }
+    Dialog {
+        id: formatDialog
+        anchors.centerIn: parent
+        title: "Xác nhận độ phân giải camera"
+        width: Math.min(540, window.width - 80)
+        modal: true
+        standardButtons: Dialog.Yes | Dialog.No
+        contentItem: Label { id: formatText; wrapMode: Text.WordWrap }
+        onAccepted: bridge.confirmFormat(true)
+        onRejected: bridge.confirmFormat(false)
     }
     Dialog {
         id: errorDialog
@@ -141,7 +170,7 @@ ApplicationWindow {
                     RowLayout {
                         Label { text: "● " + bridge.status; color: "#34d399"; Layout.fillWidth: true; elide: Text.ElideRight }
                         ActionButton { text: "HUD (d)"; enabled: bridge.streaming; onClicked: bridge.sendCommand("hud") }
-                        ActionButton { text: "Đo lại (c)"; enabled: bridge.streaming; onClicked: bridge.sendCommand("recalibrate") }
+                        ActionButton { text: "Đo lại (c)"; visible: bridge.supportsCalibration; enabled: bridge.streaming; onClicked: bridge.sendCommand("recalibrate") }
                         ActionButton { text: "Dừng"; tone: "#dc2626"; enabled: bridge.running; onClicked: bridge.stop() }
                     }
                     ScrollView {
@@ -168,6 +197,12 @@ ApplicationWindow {
                                         onClicked: window.runAction(modelData.actionId)
                                     }
                                 }
+                            }
+                            Loader {
+                                Layout.fillWidth: true
+                                active: bridge.controlsUrl.length > 0
+                                visible: active
+                                source: bridge.controlsUrl
                             }
                             Repeater {
                                 model: bridge.guide
@@ -243,10 +278,10 @@ ApplicationWindow {
                 StyledComboBox { objectName: "cameraPicker"; Layout.preferredWidth: 125; model: bridge.cameras; textRole: "label"; valueRole: "cameraIndex"; currentIndex: bridge.cameraSelectionIndex; enabled: !bridge.running && !bridge.probeBusy; onActivated: bridge.setCamera(currentValue) }
                 ActionButton { objectName: "probeButton"; Layout.preferredWidth: 82; text: bridge.probeBusy ? "Đang dò…" : "Tìm Cam"; enabled: !bridge.running && !bridge.probeBusy && !bridge.driverBusy; onClicked: bridge.probeCameras() }
                 Label { text: "Độ phân giải:"; color: "#94a3b8" }
-                StyledComboBox { objectName: "sizePicker"; Layout.preferredWidth: 120; model: ["1280x720", "640x480"]; currentIndex: bridge.videoSize === "1280x720" ? 0 : 1; enabled: !bridge.running; onActivated: bridge.setVideoSize(currentText) }
+                StyledComboBox { objectName: "sizePicker"; Layout.preferredWidth: 120; model: bridge.videoSizes; currentIndex: Math.max(0, model.indexOf(bridge.videoSize)); enabled: !bridge.running && !bridge.probeBusy; onActivated: bridge.setVideoSize(currentText) }
                 MirrorSwitch { text: "Lật gương"; checked: bridge.mirror; enabled: !bridge.running; onToggled: bridge.setMirror(checked) }
                 Item { Layout.fillWidth: true }
-                ActionButton { objectName: "assetsButton"; text: "Mở assets"; onClicked: bridge.openAssets() }
+                ActionButton { objectName: "assetsButton"; text: "Mở assets"; visible: bridge.hasAssets; onClicked: bridge.openAssets() }
             }
             Rectangle {
                 color: "#131b2e"; border.color: "#22304d"; radius: 12

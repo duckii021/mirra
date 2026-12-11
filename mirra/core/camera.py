@@ -1,7 +1,36 @@
 """Shared camera helpers for Mirra."""
 import sys
+from dataclasses import dataclass
 
 import cv2
+
+
+@dataclass(frozen=True)
+class CameraFormat:
+    width: int
+    height: int
+
+
+def probe_camera_formats(camera_index: int, candidates: list[CameraFormat]) -> list[CameraFormat]:
+    """Verify requested modes against real frames, never advertise silent substitutions."""
+    found = []
+    for requested in candidates:
+        cap = None
+        try:
+            cap = cv2.VideoCapture(camera_index, cv2.CAP_DSHOW) if sys.platform == 'win32' else cv2.VideoCapture(camera_index)
+            if not cap.isOpened():
+                continue
+            cap.set(cv2.CAP_PROP_FRAME_WIDTH, requested.width)
+            cap.set(cv2.CAP_PROP_FRAME_HEIGHT, requested.height)
+            ok, image = cap.read()
+            if ok and image is not None and image.shape[:2] == (requested.height, requested.width) and requested not in found:
+                found.append(requested)
+        except (RuntimeError, cv2.error):
+            continue
+        finally:
+            if cap is not None:
+                cap.release()
+    return found
 
 
 def open_camera(camera_index: int, size_str: str):

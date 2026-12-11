@@ -53,6 +53,14 @@ def test_camera_probe_preserves_selected_device_id(qt_app, monkeypatch):
     assert command[command.index("--camera") + 1] == "2"
 
 
+def test_camera_change_does_not_display_a_different_size_than_requested(qt_app):
+    from mirra.ui.qt.bridge import QtController
+    controller = QtController()
+    controller.setVideoSize('1920x1080')
+    controller.setCamera(1)
+    assert controller.videoSize in controller.videoSizes
+
+
 def test_stop_terminates_an_unresponsive_worker(qt_app):
     from mirra.ui.qt.bridge import QtController
     controller = QtController()

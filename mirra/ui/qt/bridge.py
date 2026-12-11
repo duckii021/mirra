@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import threading
+import re
 
 from PySide6.QtCore import QObject, Property, QProcess, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QGuiApplication
@@ -12,6 +13,7 @@ from mirra.core.paths import get_app_dir, get_bundle_dir, resolve_mode_assets_di
 from mirra.modes import DEFAULT_MODE_ID, MODE_REGISTRY, ModeSpec
 from mirra.platform.windows import detect_virtual_camera_driver, get_driver_scripts, run_elevated_batch
 from mirra.ui.worker import build_worker_cmd
+from .mode_controls import ModeControls
 
 
 def probe_cameras() -> list[tuple[int, int, int]]:
@@ -29,6 +31,9 @@ class QtController(QObject):
     settingsChanged = Signal()
     calibrationRequested = Signal(str)
     errorRaised = Signal(str)
+    formatsDone = Signal(object, str, int)
+    saveFileRequested = Signal(str)
+    formatConfirmationRequested = Signal(int, int)
 
     def __init__(self, parent=None, *, mode_specs: tuple[ModeSpec, ...] | None = None,
                  initial_mode: str = DEFAULT_MODE_ID):
@@ -39,6 +44,9 @@ class QtController(QObject):
         self._mode = next((mode for mode in self._modes if mode.id == initial_mode), self._modes[0])
         self._camera = 0
         self._size = "1280x720"
+        self._video_sizes = ["1280x720", "640x480"]
+        self._format_request = None
+        self._save_request = None
         self._mirror = True
         self._status = "Sẵn sàng"
         self._logs = []
@@ -62,6 +70,10 @@ class QtController(QObject):
         self.process.errorOccurred.connect(self._process_error)
         self.driverDone.connect(self._driver_finished)
         self.camerasDone.connect(self._cameras_finished)
+        self.formatsDone.connect(self._formats_finished)
+        self._controls = ModeControls(self)
+        self._controls.errorRaised.connect(self.errorRaised)
+        self._controls.set_spec(self._mode.load_config_spec)
         self._stop_timer = QTimer(self)
         self._stop_timer.setSingleShot(True)
         self._stop_timer.setInterval(3000)
@@ -122,6 +134,22 @@ class QtController(QObject):
     @Property(bool, notify=settingsChanged)
     def mirror(self):
         return self._mirror
+
+    @Property('QVariantList', notify=settingsChanged)
+    def videoSizes(self):
+        return self._video_sizes
+
+    @Property(QObject, constant=True)
+    def controls(self):
+        return self._controls
+
+    @Property(str, notify=contentChanged)
+    def controlsUrl(self):
+        return Path(self._mode.load_qt_controls()).as_uri() if self._mode.load_qt_controls else ''
+
+    @Property(bool, notify=contentChanged)
+    def hasAssets(self):
+        return bool(self._mode.assets_subdir)
 
     @Property(bool, notify=stateChanged)
     def probeBusy(self):
@@ -187,6 +215,7 @@ class QtController(QObject):
         if mode is None:
             return
         self._mode = mode
+        self._controls.set_spec(mode.load_config_spec)
         self._content = self._load_content()
         self._calibration = mode.calibration_info(get_app_dir())
         self.contentChanged.emit()
@@ -194,16 +223,77 @@ class QtController(QObject):
 
     @Slot(int)
     def setCamera(self, index):
-        if not self.running and index >= 0:
+        if not self.running and not self._probe_busy and index >= 0:
             self._camera = index
+            self._video_sizes = ["1280x720", "640x480"]
+            if self._size not in self._video_sizes: self._size = self._video_sizes[0]
             if not any(camera["cameraIndex"] == index for camera in self._cameras):
                 self._cameras.append({"cameraIndex": index, "label": str(index)})
             self.settingsChanged.emit()
 
     @Slot(str)
     def setVideoSize(self, size):
-        if not self.running and size in ("1280x720", "640x480"):
-            self._size = size
+        if self.running or self._probe_busy: return
+        if not re.fullmatch(r'[1-9]\d{1,3}x[1-9]\d{1,3}', size):
+            self.errorRaised.emit('Độ phân giải cần có dạng WIDTHxHEIGHT, ví dụ 1920x1080.')
+            return
+        width, height = map(int, size.split('x'))
+        if min(width, height) < 16 or max(width, height) > 8192 or width * height > 33_177_600:
+            self.errorRaised.emit('Kích thước không hợp lệ hoặc vượt giới hạn xử lý an toàn (8192px / 33 MP).')
+            return
+        self._size = size
+        if size not in self._video_sizes: self._video_sizes.append(size)
+        self.settingsChanged.emit()
+
+    @Slot()
+    def probeFormats(self):
+        if self.running or self._probe_busy or self._driver_busy: return
+        index = self._camera
+        self._probe_busy = True
+        self.stateChanged.emit()
+        def probe():
+            try:
+                from mirra.core.camera import CameraFormat, probe_camera_formats
+                candidates = [CameraFormat(w, h) for w, h in [(640, 480), (1280, 720), (1920, 1080), (2560, 1440), (3840, 2160)]]
+                found = [f'{mode.width}x{mode.height}' for mode in probe_camera_formats(index, candidates)]
+                error = ''
+            except Exception as exception:
+                found, error = [], str(exception)
+            if not self._closing: self.formatsDone.emit(found, error, index)
+        threading.Thread(target=probe, daemon=True).start()
+
+    def _formats_finished(self, found, error, index):
+        self._probe_busy = False
+        if index == self._camera and found:
+            self._video_sizes = found
+            if self._size not in found: self._size = found[0]
+            self.settingsChanged.emit()
+            self._log('Độ phân giải camera đã xác minh: ' + ', '.join(found))
+        else:
+            self._log(error or 'Chưa xác minh được độ phân giải. Có thể nhập mức yêu cầu và kiểm tra lúc chạy.')
+        self.stateChanged.emit()
+
+    @Slot(str, str)
+    def requestSaveFile(self, name_filter: str, command: str):
+        if self.running and self._controls.session.session:
+            self._save_request = (self._controls.session.session, command)
+            self.saveFileRequested.emit(name_filter)
+
+    @Slot(str)
+    def completeFileSave(self, url: str):
+        request, self._save_request = self._save_request, None
+        path = QUrl(url).toLocalFile()
+        if request and request[0] == self._controls.session.session and self.running and path:
+            self._controls.command(request[1], {'path': path})
+
+    @Slot(bool)
+    def confirmFormat(self, accepted: bool):
+        if self._format_request is None: return
+        size, self._format_request = self._format_request, None
+        self._controls.command('confirm_format', {'accepted': accepted, 'size': list(size)})
+        if accepted:
+            self._size = f'{size[0]}x{size[1]}'
+            if self._size not in self._video_sizes: self._video_sizes.append(self._size)
             self.settingsChanged.emit()
 
     @Slot(bool)
@@ -284,6 +374,9 @@ class QtController(QObject):
         self._generation += 1
         self._stopping_generation = None
         self._action = action
+        self._save_request = None
+        self._format_request = None
+        self._controls.worker_finished()
         self._status = "Đang khởi động…"
         self.process.setWorkingDirectory(get_app_dir())
         self.process.start(command[0], command[1:])
@@ -299,6 +392,7 @@ class QtController(QObject):
         if not self.running or self._stopping_generation == self._generation:
             return
         self._stopping_generation = self._generation
+        self._controls.flushUpdates()
         self.sendCommand("stop")
         self._status = "Đang dừng…"
         self.stateChanged.emit()
@@ -326,6 +420,15 @@ class QtController(QObject):
                 try:
                     event = json.loads(text[8:])
                     kind = event.get("type")
+                    if self._controls.handle_event(event):
+                        continue
+                    if kind == 'format_confirmation' and event.get('session') == self._controls.session.session:
+                        self._format_request = (int(event['width']), int(event['height']))
+                        self.formatConfirmationRequested.emit(*self._format_request)
+                        continue
+                    if kind == 'save_requested' and event.get('session') == self._controls.session.session:
+                        self.requestSaveFile('Ảnh PNG (*.png)', 'save_png')
+                        continue
                     labels = {"loading_models": "Đang kiểm tra model…", "opening_camera": "Đang mở webcam…",
                               "loading_assets": "Đang nạp ảnh/GIF…", "loading_detectors": "Đang khởi tạo nhận diện…",
                               "running_preview": "Đang chạy Preview", "running_vcam": "Đang phát Camera Ảo",
@@ -336,6 +439,8 @@ class QtController(QObject):
                         self.errorRaised.emit(self._status)
                     elif kind in labels:
                         self._status = labels[kind]
+                        if kind in ('running_preview', 'running_vcam'):
+                            self._controls.mark_ready()
                     if kind == "calibrated":
                         self._calibration = self._mode.calibration_info(get_app_dir())
                     self.stateChanged.emit()
@@ -356,6 +461,9 @@ class QtController(QObject):
         self._kill_timer.stop()
         self._stopping_generation = None
         self._read_output()
+        self._controls.worker_finished()
+        self._save_request = None
+        self._format_request = None
         if self._buffer:
             self._log(self._buffer.decode("utf-8", errors="replace"))
             self._buffer = b""
@@ -419,3 +527,4 @@ class QtController(QObject):
                 if not self.process.waitForFinished(1000):
                     self.process.kill()
                     self.process.waitForFinished(1000)
+        self._controls.flush()

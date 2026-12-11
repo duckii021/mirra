@@ -8,6 +8,8 @@ datas += [
     ("build_assets/app.ico", "build_assets"),
     ("build_assets/logo.png", "build_assets"),
     ("mirra/ui/qt/qml", "mirra/ui/qt/qml"),
+    ("mirra/modes/fog_mirror/qml", "mirra/modes/fog_mirror/qml"),
+    ("mirra/modes/fog_mirror/shaders", "mirra/modes/fog_mirror/shaders"),
 ]
 
 hiddenimports = []

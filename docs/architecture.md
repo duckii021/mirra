@@ -19,6 +19,13 @@ UI chung không được import module trong `mirra/modes/reaction`.
 
 ## Giao diện Qt mặc định
 
+Fog Mirror bổ sung `ModeSpec.load_qt_controls` (đường dẫn QML lazy) và
+`load_config_spec` (defaults, validation, load/save callbacks). `ModeControls`
+và `ModeSession` ở UI chung quản lý cấu hình mong muốn/đã áp dụng, debounce,
+session/revision ACK và lưu; shell không import engine của mode. Worker Fog Mirror
+nhận snapshot đầu qua JSON line sau `worker_ready`, vẫn giữ lệnh chuỗi `stop`
+và prefix `@@EVENT:`. Không truyền frame/audio trong event. Xem [fog-mirror.md](fog-mirror.md).
+
 `mirra/ui/qt/app.py` tạo `QGuiApplication` và nạp `qml/Main.qml`.
 `bridge.py` cung cấp state, cấu hình webcam, điều khiển driver và worker qua
 `QProcess`; mọi camera action vẫn chạy trong tiến trình Python riêng. Chỉ một

@@ -5,6 +5,11 @@ Phiên bản **0.1.2** — [Tải bản Windows portable](https://github.com/duc
 Từ v0.1.2, Mirra dùng **PySide6 + Qt Quick** cho toàn bộ giao diện, thay thế Tk.
 Xem [giao diện Qt và cách kiểm tra](docs/qt-ui.md).
 
+Code đang phát triển bổ sung mode **Fog Mirror**: viết/lau sương bằng hai tay,
+mở lòng bàn tay để tạo sương, nắm tay để lau, chụm cái–trỏ để viết; chỉnh realtime và lưu PNG. Mỗi phiên
+bắt đầu với camera trong suốt; không cần âm thanh hay micro. Chưa nằm trong gói
+v0.1.2 trên GitHub; xem [hướng dẫn Fog Mirror](docs/fog-mirror.md).
+
 **Mirra** là ứng dụng desktop Windows (hỗ trợ đóng gói portable `--onedir`) biến đổi luồng hình ảnh từ webcam theo thời gian thực và phát qua **Virtual Camera** cho Zoom, Google Meet, Microsoft Teams, Discord hoặc OBS.
 
 > Khởi nguồn & thuật toán chế độ **Reaction** được phát triển dựa trên dự án mã nguồn mở [`gazijarin/itsgiving`](https://github.com/gazijarin/itsgiving) (MIT License), tái cấu trúc theo kiến trúc đa chế độ (`mirra/modes/`) cho phép mở rộng thêm nhiều kiểu xử lý hình ảnh mới.
@@ -60,6 +65,7 @@ Chạy các lệnh PowerShell bên dưới từ thư mục gốc của dự án.
 ```powershell
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe tools/build_fog_shaders.py
 ```
 
 Môi trường mục tiêu: **Windows x64, Python 3.14.10** (khai báo trong `.python-version`). `requirements.txt` chứa thư viện chạy ứng dụng; `requirements-dev.txt` bổ sung pytest và PyInstaller. Nếu chỉ chạy ứng dụng, cài `requirements.txt`.
@@ -73,7 +79,7 @@ Khi chuyển máy, hãy tạo lại `.venv` bằng các lệnh trên. Không sao
 ## Chạy ứng dụng
 
 Hiện ứng dụng mở vào **Reaction** và có thanh bên để chọn các mode đã đăng ký.
-Reaction là mode duy nhất đang có; 14 biểu cảm là các hiệu ứng bên trong mode này.
+Code hiện có Reaction và Fog Mirror; 14 biểu cảm là các hiệu ứng bên trong Reaction.
 
 ```powershell
 # Mở giao diện Qt Quick mặc định
