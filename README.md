@@ -1,0 +1,173 @@
+# Mirra
+
+Phiên bản **0.1.0** — [Tải bản Windows portable](https://github.com/duckii021/mirra/releases/tag/v0.1.0) · [Changelog](CHANGELOG.md).
+
+**Mirra** là ứng dụng desktop Windows (hỗ trợ đóng gói portable `--onedir`) biến đổi luồng hình ảnh từ webcam theo thời gian thực và phát qua **Virtual Camera** cho Zoom, Google Meet, Microsoft Teams, Discord hoặc OBS.
+
+> Khởi nguồn & thuật toán chế độ **Reaction** được phát triển dựa trên dự án mã nguồn mở [`gazijarin/itsgiving`](https://github.com/gazijarin/itsgiving) (MIT License), tái cấu trúc theo kiến trúc đa chế độ (`mirra/modes/`) cho phép mở rộng thêm nhiều kiểu xử lý hình ảnh mới.
+
+---
+
+## Kiến trúc đa chế độ
+
+```text
+app.py                      Launcher chung, giữ nguyên cách chạy
+mirra/
+  app.py                    Điều phối GUI / CLI / worker
+  core/                     Camera, đường dẫn, tải model, IPC và đồng hồ
+  platform/windows.py       Phát hiện và cài driver camera ảo Windows
+  ui/                       Shell, theme, panel chung và quản lý worker
+  modes/
+    base.py                 ModeSpec và giao tiếp giữa view với shell
+    registry.py             Danh sách mode, nạp CLI / view theo nhu cầu
+    reaction/
+      mode.py               Metadata và các entry point của Reaction
+      settings.py           Ngưỡng nhận diện và model cần dùng
+      engine.py             Vòng lặp xử lý và quyết định biểu cảm
+      tracking.py           Đặc trưng mặt / tay / dáng và detector
+      calibration.py        Hiệu chỉnh và lưu baseline
+      assets.py             Đọc ảnh / GIF và ghép lên frame
+      catalog.py            Thông tin 14 biểu cảm và phím tắt
+      view.py               Dashboard và trình duyệt biểu cảm
+assets/reaction/            Meme & GIF cho Reaction
+models/                     Model MediaPipe (.task)
+driver/                     DLL UnityCapture và script cài / gỡ
+tests/                      Test chia theo core, platform, mode, UI, integration
+tools/benchmark_ui.py        Đo phản hồi UI khi chưa bật camera
+docs/                       Kiến trúc và hướng dẫn phát triển
+```
+
+### Thêm một chế độ mới sau này
+
+1. Tạo thư mục riêng trong `mirra/modes/<mode_id>/` với `mode.py` khai báo `ModeSpec` và entry point CLI.
+2. Đăng ký mode trong `MODE_REGISTRY` tại `mirra/modes/registry.py`.
+3. Đặt tài nguyên riêng (nếu có) vào `assets/<mode_id>/`.
+4. Nếu cần giao diện riêng, thêm `view.py` và cung cấp `create_view`; nếu không, ứng dụng dùng giao diện Preview / Camera ảo mặc định.
+
+Xem [kiến trúc và ví dụ thêm mode](docs/architecture.md). Mỗi mode tự quản lý logic, giao diện và hiệu chỉnh; shell chung không import code riêng của Reaction.
+
+---
+
+## Cài đặt môi trường phát triển
+
+Chạy các lệnh PowerShell bên dưới từ thư mục gốc của dự án.
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+```
+
+Môi trường mục tiêu: **Windows x64, Python 3.14.10** (khai báo trong `.python-version`). `requirements.txt` chứa thư viện chạy ứng dụng; `requirements-dev.txt` bổ sung pytest và PyInstaller. Nếu chỉ chạy ứng dụng, cài `requirements.txt`.
+
+Bộ thư viện được ghim gồm MediaPipe 1.3.0, NumPy 2.5.5, OpenCV contrib 5.1.0.95 và CustomTkinter 6.0.0. Chỉ cài `opencv-contrib-python` vì gói này đã chứa API `cv2`; không cài thêm `opencv-python` vào cùng môi trường.
+
+Khi chuyển máy, hãy tạo lại `.venv` bằng các lệnh trên. Không sao chép `.venv` từ máy cũ vì môi trường lưu đường dẫn tuyệt đối đến Python đã tạo nó.
+
+---
+
+## Chạy ứng dụng
+
+Hiện ứng dụng mở vào **Reaction** và có thanh bên để chọn các mode đã đăng ký.
+Reaction là mode duy nhất đang có; 14 biểu cảm là các hiệu ứng bên trong mode này.
+
+```powershell
+# Mở giao diện Mirra Desktop
+.\.venv\Scripts\python.exe app.py
+
+# Hoặc chạy trực tiếp chế độ Reaction qua CLI
+.\.venv\Scripts\python.exe app.py --mode reaction --calibrate   # hiệu chỉnh 7s, lưu calibration_reaction.json
+.\.venv\Scripts\python.exe app.py --mode reaction --camera 0    # chạy Preview + Virtual Camera
+.\.venv\Scripts\python.exe app.py --mode reaction --no-vcam     # chỉ chạy Preview
+```
+
+Truyền riêng `--mode <id>` vẫn mở GUI với mode đó được chọn. Để chạy CLI, dùng
+thêm cờ như `--camera 0`, `--no-vcam` hoặc `--calibrate` như các ví dụ trên.
+
+### Dùng bản portable
+
+Mở `dist\Mirra_Portable\Mirra.exe`; bản này đã kèm Python và các thư viện.
+Preview dùng được ngay khi webcam khả dụng. Để phát sang ứng dụng họp, cần driver
+UnityCapture hoặc OBS Virtual Camera: dùng nút **Cài Driver** trong Mirra nếu cần
+(Windows yêu cầu quyền Administrator), rồi bật Camera ảo và chọn thiết bị đó
+trong ứng dụng họp. Nếu không mở được camera ảo, Mirra chuyển sang Preview và ghi
+lý do vào Logs.
+
+Driver UnityCapture đăng ký đường dẫn đến DLL trong thư mục portable. Hãy gỡ
+driver bằng `driver\uninstall_driver.bat` trước khi di chuyển hoặc xóa thư mục đó.
+
+### Phím tắt trên cửa sổ xem trước (Reaction)
+
+| Phím | Tác dụng |
+|---|---|
+| `q` | Thoát |
+| `d` | Bật / tắt HUD thông số |
+| `c` | Hiệu chỉnh lại khuôn mặt (7s) |
+| `1`–`9` `0` `-` `=` `[` `]` | Ép hiển thị thử từng meme trong 2 giây |
+
+---
+
+## Chế độ hiện có: Reaction (14 biểu cảm)
+
+| Pose | Cách thực hiện |
+|---|---|
+| `time_out` | Ký hiệu chữ T trọng tài (1 tay ngang trên, 1 tay dọc dưới) |
+| `heart` | Ghép 2 tay hình trái tim (ngón trỏ chạm trên, ngón cái chạm dưới) |
+| `cover_nose` | Đưa cả 2 bàn tay che mũi và miệng |
+| `crashing_out` | Hai tay lên vùng đầu (hoặc khuỷu tay cao) + há miệng |
+| `dance` | Giơ hai tay/khuỷu tay cao quanh hoặc sau đầu, miệng ngậm |
+| `nose_closed` | Chụm ngón cái & ngón trỏ bịt đầu mũi |
+| `flirty` | Chạm 1 đầu ngón trỏ lên môi |
+| `hand_up` | Xoè mở 1 bàn tay giơ cao sang một bên đầu |
+| `tongue_out` | Há miệng thè lưỡi |
+| `open_mouth` | Há to miệng (ngạc nhiên) |
+| `disgusted` | Nhăn mũi, cau mày hoặc trề môi |
+| `talking_to_wall` | Vung tay qua lại trong khung hình |
+| `suspicious` | Quay nghiêng đầu và nheo mắt |
+| `spin` | Rời hẳn khỏi khung hình |
+
+Để thay ảnh/GIF meme, thả file `.png`, `.jpg`, `.jpeg` hoặc `.gif` cùng tên pose (ví dụ `heart.png`) vào `assets/reaction/`.
+
+---
+
+## Kiểm thử & Đóng gói Portable
+
+```powershell
+# Chạy unit test & smoke test GUI
+.\.venv\Scripts\python.exe -m pytest -v tests
+
+# Build thư mục portable tại dist\Mirra_Portable\ (thêm -CreateZip để xuất file .zip)
+powershell -NoProfile -ExecutionPolicy Bypass -File build_portable.ps1
+```
+
+Test GUI cần phiên desktop Windows; test suy luận dùng model trong `models/`.
+Test worker với chỉ số camera không hợp lệ kiểm tra sự kiện khởi động/lỗi, không
+thay thế việc thử webcam, lệnh Dừng và camera ảo trong ứng dụng họp thực tế.
+
+Build được tạo ở thư mục tạm trước khi cập nhật `dist\Mirra_Portable`. Các file
+không đổi được giữ nguyên, kể cả DLL UnityCapture đang được Windows dùng.
+Đóng Mirra trước khi build lại để Windows không khóa file `.exe` cần cập nhật.
+`-CreateZip` nén bản build sạch ở thư mục tạm để không kèm dữ liệu hiệu chỉnh cá
+nhân trong bản portable đang sử dụng.
+
+Hướng dẫn đóng góp: [AGENTS.md](AGENTS.md). Tóm tắt dự án: [docs/context.md](docs/context.md).
+
+Đo phản hồi UI khi chưa bật camera (mở cửa sổ, phóng to/thu lại và chuyển tab):
+
+```powershell
+.\.venv\Scripts\python.exe tools\benchmark_ui.py --output .pytest_cache\ui.json
+```
+
+Công cụ ghi thời gian của từng thao tác, gồm cả lần đầu mở tab biểu cảm. So sánh
+trên cùng máy và mức DPI; kết quả không phải số đo FPS hay hiệu năng camera.
+Xem [kết quả và giới hạn phép đo](docs/ui-performance.md).
+
+## Nội dung repository
+
+Repository chứa mã nguồn, test, tài liệu và tài nguyên cần cho các mode.
+`.gitignore` loại môi trường ảo, build portable, cache, dữ liệu hiệu chỉnh cá nhân,
+ảnh chẩn đoán cục bộ và ghi chép làm việc của agent. Các ảnh/GIF trong `assets/`,
+model `.task` và DLL driver vẫn là tài nguyên của dự án.
+
+`.editorconfig` và `.gitattributes` thống nhất UTF-8 và xuống dòng: LF cho Python,
+Markdown và cấu hình; CRLF cho PowerShell/batch; tài nguyên ảnh/model/DLL là binary.
+Xem các file sẽ được Git nhận bằng `git ls-files --others --exclude-standard`.

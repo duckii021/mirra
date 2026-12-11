@@ -1,0 +1,52 @@
+{
+  "startup_ms": 1905.33,
+  "screen": [
+    1536,
+    960
+  ],
+  "window_pixels": [
+    2900,
+    1975
+  ],
+  "window_scaling": 2.5,
+  "maximize_dashboard_ms": [
+    549.83,
+    556.32,
+    578.17
+  ],
+  "restore_dashboard_ms": [
+    405.51,
+    397.24,
+    418.84
+  ],
+  "show_poses_ms": [
+    242.87,
+    129.19,
+    119.5
+  ],
+  "maximize_poses_ms": [
+    723.85,
+    725.3,
+    751.09
+  ],
+  "restore_poses_ms": [
+    546.01,
+    521.75,
+    525.42
+  ],
+  "show_dashboard_ms": [
+    43.95,
+    51.72,
+    41.0
+  ],
+  "show_guide_ms": [
+    297.79,
+    220.73,
+    209.64
+  ],
+  "return_reaction_ms": [
+    213.53,
+    211.53,
+    217.5
+  ]
+}

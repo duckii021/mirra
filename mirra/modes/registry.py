@@ -1,0 +1,17 @@
+"""Explicit mode registration; importing this module does not load GUI or detectors."""
+
+from .base import ModeSpec
+from .reaction.mode import MODE as REACTION_MODE
+
+MODE_REGISTRY: tuple[ModeSpec, ...] = (REACTION_MODE,)
+
+MODES_BY_ID: dict[str, ModeSpec] = {mode.id: mode for mode in MODE_REGISTRY}
+DEFAULT_MODE_ID = MODE_REGISTRY[0].id
+
+
+def get_mode(mode_id: str) -> ModeSpec:
+    """Return ModeSpec by id, raising KeyError with a clear message if unknown."""
+    if mode_id not in MODES_BY_ID:
+        available = ", ".join(MODES_BY_ID)
+        raise KeyError(f"Unknown mode '{mode_id}'. Available modes: {available}")
+    return MODES_BY_ID[mode_id]
