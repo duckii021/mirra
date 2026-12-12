@@ -106,6 +106,8 @@ class Worker:
             if self.audio: self.audio.remeasure()
         elif name == 'clear':
             if self.renderer: self.renderer.clear()
+        elif name == 'undo':
+            if self.renderer: self.renderer.undo()
         elif name == 'refill':
             if self.renderer: self.renderer.refill()
         elif name == 'save_png':
@@ -185,12 +187,12 @@ class Worker:
         cv2.resizeWindow(WINDOW_TITLE, round(width * scale), round(height * scale))
 
     def run(self):
-        from .gestures import GestureEngine, fog_source
+        from .gestures import GestureEngine
         self.initialize()
         gestures = GestureEngine()
         prior_capture = prior_inference = -1
-        samples, mouth = [], None
-        start = previous = last_telemetry = time.monotonic()
+        samples = []
+        start = last_inference = last_telemetry = time.monotonic()
         frames = 0
         next_frame = start
         last_fog = start
@@ -208,17 +210,15 @@ class Worker:
             if sequence != prior_capture:
                 self.inference.submit(frame, capture_time, sequence)
                 prior_capture = sequence
-            hands, mouth, inference_sequence = self.inference.latest()
-            if inference_sequence != prior_inference:
-                samples = gestures.update(hands, now, self.config)
-                self.renderer.apply_gestures(samples, max(.001, now - previous))
+            hands, _, inference_sequence = self.inference.latest()
+            stale = hands and now - max(hand.timestamp_s for hand in hands) > .25
+            if inference_sequence != prior_inference or (stale and samples):
+                samples = gestures.update([] if stale else hands, now, self.config)
+                self.renderer.apply_gestures(samples, now - last_inference)
+                last_inference = now
                 prior_inference = inference_sequence
-            elif hands and now - max(hand.timestamp_s for hand in hands) > .25:
-                samples = gestures.update([], now, self.config)
-            center = fog_source(samples, self.config)
-            manual = now < self.manual_until
-            if (manual or center is not None) and now - last_fog >= 1 / 30:
-                self.renderer.add_fog(1., center if center is not None else (.5, .45))
+            if now < self.manual_until and now - last_fog >= 1 / 30:
+                self.renderer.add_fog(1., (.5, .45))
                 last_fog = now
             composed = self.renderer.render(frame, capture_time).image_bgr
             self.last_frame = composed
@@ -226,12 +226,15 @@ class Worker:
             preview = composed.copy()
             self._overlay(preview, samples, now)
             if self.debug:
+                if not stale:
+                    self._skeleton(preview, hands)
                 cv2.putText(preview, f'Fog | hands {len(hands)} | GPU {self.renderer.gpu.readback_ms:.1f}ms',
                             (16, 30), cv2.FONT_HERSHEY_SIMPLEX, .6, (240, 240, 240), 1, cv2.LINE_AA)
             cv2.imshow(WINDOW_TITLE, preview)
             key = cv2.pollKey() & 0xff
             if key in (ord('q'), 27) or window_closed(WINDOW_TITLE): break
             if key == 32: self.manual_until = now + .5
+            elif key in (ord('z'), ord('Z')): self.renderer.undo()
             elif key == ord('c'): self.renderer.clear()
             elif key == ord('f'): self.renderer.refill()
             elif key == ord('d'): self.debug = not self.debug
@@ -243,29 +246,44 @@ class Worker:
                 self.event('telemetry', fps=frames / max(.001, now - start), width=self.width, height=self.height,
                     audioLevel=0, audioFloor=0, micReady=False, micError='', mouthOpen=0, mouthPucker=0,
                     fogHands=sum(s.state == 'fog' for s in samples),
-                    hands=sum(s.state != 'lost' for s in samples), readbackMs=self.renderer.gpu.readback_ms,
+                    canUndo=self.renderer.mask.can_undo,
+                    hands=sum(s.state not in ('lost', 'gap') for s in samples), readbackMs=self.renderer.gpu.readback_ms,
                     frameAgeMs=max(0., (time.monotonic() - capture_time) * 1000))
                 last_telemetry = now
-            previous = now
             next_frame += 1 / self.fps
             if next_frame < time.monotonic(): next_frame = time.monotonic()
             remaining = next_frame - time.monotonic()
             if remaining > 0: time.sleep(min(remaining, 1 / self.fps))
 
+    def _skeleton(self, image, hands):
+        for hand in hands:
+            points = np.rint(hand.landmarks[:, :2] * (self.width, self.height)).astype(np.int32)
+            cv2.polylines(image, [points[[0, 5, 9, 13, 17]]], True, (150, 190, 160), 1, cv2.LINE_AA)
+            for base in (1, 5, 9, 13, 17):
+                color = (255, 160, 40) if base == 5 else (150, 230, 170)
+                chain = points[:5] if base == 1 else points[base:base + 4]
+                cv2.polylines(image, [chain], False, color, 2, cv2.LINE_AA)
+                for joint in chain:
+                    cv2.circle(image, tuple(joint), 3, color, -1, cv2.LINE_AA)
+
     def _overlay(self, image, samples, now):
+        if not self.config.show_cursor:
+            return
+        scale = self.height / 720
         for sample in samples:
-            if sample.state == 'lost': continue
-            x, y = round(sample.position[0] * self.width), round(sample.position[1] * self.height)
-            radius = max(3, round((15 if sample.state == 'draw' else 6) * self.height / 720))
-            if sample.state == 'draw':
-                points = []
-                for i in range(8):
-                    angle = i * np.pi / 4 + now * .18
-                    r = radius if i % 2 == 0 else radius * .28
-                    points.append([round(x + np.cos(angle) * r), round(y + np.sin(angle) * r)])
-                cv2.fillPoly(image, [np.array(points, np.int32)], (255, 255, 255), cv2.LINE_AA)
-            else:
-                cv2.circle(image, (x, y), radius, (190, 190, 190), 1, cv2.LINE_AA)
+            center = round(sample.position[0] * self.width), round(sample.position[1] * self.height)
+            if sample.progress:
+                radius = max(6, round(16 * scale))
+                cv2.ellipse(image, center, (radius, radius), -90, 0, 360 * sample.progress,
+                            (225, 225, 225), 2, cv2.LINE_AA)
+            elif sample.state == 'draw':
+                cv2.circle(image, center, max(3, round(5 * scale)), (255, 148, 40), -1, cv2.LINE_AA)
+            elif sample.state == 'wipe':
+                radius = max(2, round(sample.span * self.height * self.config.wipe_size))
+                cv2.circle(image, center, radius, (45, 210, 255), 2, cv2.LINE_AA)
+            elif sample.state == 'fog':
+                radius = max(6, round((15 + 15 * (now % 1)) * scale))
+                cv2.circle(image, center, radius, (255, 255, 255), 2, cv2.LINE_AA)
 
     def close(self):
         self.manual_until = 0

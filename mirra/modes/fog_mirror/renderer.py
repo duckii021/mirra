@@ -33,6 +33,9 @@ class FogRenderer:
     def clear(self) -> None:
         self.mask.clear()
 
+    def undo(self) -> bool:
+        return self.mask.undo()
+
     def refill(self) -> None:
         self.mask.refill()
 

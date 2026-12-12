@@ -1,13 +1,14 @@
 # Mirra
 
-Phiên bản **0.2.0** — [Tải bản Windows portable](https://github.com/duckii021/mirra/releases/tag/v0.2.0) · [Changelog](CHANGELOG.md).
+Phiên bản **0.2.1** — [Tải bản Windows portable](https://github.com/duckii021/mirra/releases/tag/v0.2.1) · [Changelog](CHANGELOG.md).
 
 Từ v0.1.2, Mirra dùng **PySide6 + Qt Quick** cho toàn bộ giao diện, thay thế Tk.
 Xem [giao diện Qt và cách kiểm tra](docs/qt-ui.md).
 
-Phiên bản này bổ sung mode **Fog Mirror**: viết/lau sương bằng hai tay,
-mở lòng bàn tay để tạo sương, nắm tay để lau, chụm cái–trỏ để viết; chỉnh realtime và lưu PNG. Mỗi phiên
-bắt đầu với camera trong suốt; không cần âm thanh hay micro.
+**Fog Mirror** hỗ trợ chỉnh trực tiếp và lưu PNG. Từ v0.2.1,
+mở một bàn tay để tạo sương toàn màn hình, quét cả hai bàn tay mở để lau,
+duỗi riêng ngón trỏ trong 0,1 giây để viết và nắm tay để nghỉ.
+Nhấn **Z** để hoàn tác nét gần nhất hoặc **D** trong Preview để xem khung xương tay.
 Xem [hướng dẫn Fog Mirror](docs/fog-mirror.md).
 
 **Mirra** là ứng dụng desktop Windows (hỗ trợ đóng gói portable `--onedir`) biến đổi luồng hình ảnh từ webcam theo thời gian thực và phát qua **Virtual Camera** cho Zoom, Google Meet, Microsoft Teams, Discord hoặc OBS.

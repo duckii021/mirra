@@ -1,4 +1,6 @@
 """Bounded-resolution density mask; blur and final composition live on the GPU."""
+from collections import deque
+
 import cv2
 import numpy as np
 
@@ -15,19 +17,45 @@ class FogMask:
         self.random = np.random.default_rng(seed)
         self.paths = {}
         self.wipes = {}
+        self._history = deque(maxlen=min(8, max(1, (16 << 20) // self.plane.nbytes)))
+        self._stroke = 0
+        self._paused = set()
 
     def configure(self, config: FogConfig) -> None:
         self.config = config
 
     def clear(self) -> None:
-        self.plane.fill(0)
-        self.paths.clear()
-        self.wipes.clear()
+        self._reset(0.)
 
     def refill(self) -> None:
-        self.plane.fill(.55)
+        self._reset(.55)
+
+    def _reset(self, density: float) -> None:
+        self.plane.fill(density)
         self.paths.clear()
         self.wipes.clear()
+        self._history.clear()
+        self._paused.clear()
+
+    @property
+    def can_undo(self) -> bool:
+        return bool(self._history)
+
+    def undo(self) -> bool:
+        if not self._history:
+            return False
+        stroke, self.plane = self._history.pop()
+        for key, (number, _) in list(self.paths.items()):
+            if number == stroke:
+                self._paused.add(key)
+                del self.paths[key]
+        return True
+
+    def _planes(self):
+        # Non-writing edits belong to every version of the fog, including undo.
+        yield self.plane
+        for _, plane in self._history:
+            yield plane
 
     def _stamp(self, x, y, radius, strength, erase=False):
         radius = max(1., radius)
@@ -38,11 +66,12 @@ class FogMask:
         distance = ((xx - x) ** 2 + (yy - y) ** 2) / (radius * radius)
         alpha = np.exp(-distance * 3.5).astype(np.float32) * strength
         alpha[distance > 1] = 0
-        roi = self.plane[y0:y1, x0:x1]
-        if erase:
-            roi *= 1 - alpha
-        else:
-            roi += (1 - roi) * alpha
+        keep = 1 - alpha
+        for plane in self._planes():
+            roi = plane[y0:y1, x0:x1]
+            roi *= keep
+            if not erase:
+                roi += alpha
 
     def add_fog(self, strength: float, center: tuple[float, float]) -> None:
         strength = min(1., max(0., strength))
@@ -58,27 +87,38 @@ class FogMask:
             self._stamp(x, y, radius, alpha)
 
     def apply_gestures(self, samples, dt_s: float) -> None:
-        active = {sample.id for sample in samples if sample.state in ('draw', 'wipe')}
+        if self.config.auto_fog and sum(s.state == 'fog' for s in samples) == 1:
+            # Integrate once per frame, independent of the camera frame rate.
+            amount = min(.1, max(0., dt_s)) * .55
+            for plane in self._planes():
+                cv2.add(plane, amount, dst=plane)
+                np.minimum(plane, 1., out=plane)
+        active = {sample.id for sample in samples if sample.state in ('draw', 'wipe', 'gap')}
+        self._paused.intersection_update(s.id for s in samples if s.state in ('draw', 'gap') and
+                                         (s.continuous or s.state == 'gap'))
         self.paths = {key: value for key, value in self.paths.items() if key in active}
         self.wipes = {key: value for key, value in self.wipes.items() if key in active}
         for sample in samples:
             x, y = sample.position[0] * self.width, sample.position[1] * self.height
             if sample.state == 'draw':
+                if sample.id in self._paused:
+                    continue
                 self.wipes.pop(sample.id, None)
                 radius = max(1, round(self.config.brush_radius * self.height / 720))
-                previous = self.paths.get(sample.id) if sample.continuous else None
-                if previous:
-                    last, midpoint = previous
-                    end = ((last[0] + x) / 2, (last[1] + y) / 2)
-                    points = []
-                    for t in np.linspace(0, 1, 7):
-                        p = (1 - t) ** 2 * np.array(midpoint) + 2 * (1 - t) * t * np.array(last) + t * t * np.array(end)
-                        points.append(p)
-                    cv2.polylines(self.plane, [np.asarray(points, np.int32)], False, 0, radius * 2)
-                else:
-                    end = (x, y)
-                    cv2.circle(self.plane, (round(x), round(y)), radius, 0, -1)
-                self.paths[sample.id] = ((x, y), end)
+                # The tracker already smooths the tip. End each segment at the cursor.
+                end = round(x), round(y)
+                if not sample.continuous or sample.id not in self.paths:
+                    self._stroke += 1
+                    self._history.append((self._stroke, self.plane.copy()))
+                    self.paths[sample.id] = (self._stroke, end)
+                stroke, previous = self.paths[sample.id]
+                cv2.line(self.plane, previous, end, 0, radius * 2)
+                # Another finger may have started a newer stroke concurrently.
+                for number, plane in reversed(self._history):
+                    if number <= stroke:
+                        break
+                    cv2.line(plane, previous, end, 0, radius * 2)
+                self.paths[sample.id] = (stroke, end)
             elif sample.state == 'wipe':
                 self.paths.pop(sample.id, None)
                 radius = max(2., sample.span * self.height * self.config.wipe_size)
@@ -86,19 +126,18 @@ class FogMask:
                 if old:
                     ox, oy, carry = old
                     distance = float(np.hypot(x - ox, y - oy))
-                    step = radius * .5
+                    step = max(2., radius * .125)
                     if distance > self.width * .3:
                         self.wipes[sample.id] = (x, y, 0.)
                         continue
-                    if distance < self.height / 720 * 1.5:
-                        continue  # Retain the anchor so slow movement can accumulate.
-                    if distance >= self.height / 720 * 1.5:
-                        count = min(40, int((distance + carry) / step))
-                        for index in range(1, count + 1):
-                            fraction = min(1., (step * index - carry) / distance)
-                            self._stamp(ox + (x - ox) * fraction, oy + (y - oy) * fraction, radius,
-                                        self.config.wipe_strength, True)
-                        carry = (distance + carry) - count * step
-                    self.wipes[sample.id] = (x, y, carry)
+                    if distance < max(2., sample.span * self.height * .06):
+                        continue  # Ignore jitter, keeping the anchor for slow sweeps.
+                    count = min(40, int((distance + carry) / step))
+                    strength = 1 - (1 - self.config.wipe_strength) ** (step / (radius * .5))
+                    for index in range(1, count + 1):
+                        fraction = min(1., (step * index - carry) / distance)
+                        self._stamp(ox + (x - ox) * fraction, oy + (y - oy) * fraction,
+                                    radius, strength, True)
+                    self.wipes[sample.id] = (x, y, (distance + carry) % step)
                 else:
                     self.wipes[sample.id] = (x, y, 0.)

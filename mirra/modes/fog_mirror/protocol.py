@@ -1,7 +1,7 @@
 """Fog worker command decoding; legacy stop remains unchanged."""
 import json
 
-COMMANDS = {'fog_hold', 'clear', 'refill', 'remeasure_noise', 'save_png', 'confirm_format'}
+COMMANDS = {'fog_hold', 'clear', 'refill', 'undo', 'remeasure_noise', 'save_png', 'confirm_format'}
 
 
 def decode_command(line: str) -> dict:

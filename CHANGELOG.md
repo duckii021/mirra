@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 - 2026-12-12
+
+- Press Z or use the Fog Mirror dashboard to undo the latest finger stroke while retaining later wipes and fog.
+- Use 3D hand joints to recognize pointing toward the camera, bridge brief tracking gaps, and show the hand skeleton in the Preview HUD.
+- Hold one palm open to gradually fog the full frame. Sweep both open palms to wipe, point with the index finger to write after a 100 ms hold, and close the hand to rest.
+- Add gesture switches, fog and wipe hold times, a delay before fog resumes after wiping, and optional Preview cursors.
+
 ## 0.2.0 - 2026-12-11
 
 - Add Fog Mirror mode with D3D11 shader composition, two-hand OK-sign writing/full-fist wiping, and automatic fog from a fully open palm without face inference or microphone input.

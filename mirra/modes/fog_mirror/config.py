@@ -21,6 +21,12 @@ class FogConfig:
     mouth_threshold: float = .045
     pucker_threshold: float = .4
     auto_fog: bool = True
+    draw_enabled: bool = True
+    wipe_enabled: bool = True
+    show_cursor: bool = True
+    fog_delay_ms: float = 300
+    wipe_delay_ms: float = 100
+    fog_guard_ms: float = 300
     mic_device: str | None = None
 
     def to_dict(self) -> dict:
@@ -29,6 +35,8 @@ class FogConfig:
 
 RANGES = {'density': (0, 1), 'blur': (0, 60), 'whiteness': (0, 1),
           'brush_radius': (2, 80), 'wipe_size': (.3, 4), 'wipe_strength': (.01, 1),
+          'fog_delay_ms': (100, 1000), 'wipe_delay_ms': (30, 500),
+          'fog_guard_ms': (100, 1000),
           'hand_sensitivity': (0, 1), 'smoothing': (.1, .9),
           'audio_sensitivity': (0, 1), 'mouth_threshold': (.005, .4), 'pucker_threshold': (.1, .9)}
 
@@ -43,7 +51,7 @@ def validate_patch(current: FogConfig, patch: dict) -> FogConfig:
             if type(value) not in (float, int) or not math.isfinite(value) or not lo <= value <= hi:
                 raise ValueError(f'{key}: expected number in {lo}..{hi}')
             changes[key] = float(value)
-        elif key == 'auto_fog' and type(value) is bool:
+        elif key in ('auto_fog', 'draw_enabled', 'wipe_enabled', 'show_cursor') and type(value) is bool:
             changes[key] = value
         elif key == 'mic_device' and (value is None or isinstance(value, str) and len(value) <= 500):
             changes[key] = value
@@ -65,7 +73,12 @@ class ConfigStore:
             if not isinstance(data, dict) or data.get('version') != 1:
                 self._unsupported = True
                 raise ValueError('Unsupported configuration version; file preserved')
-            return validate_patch(FogConfig(), data['config'])
+            values = data['config']
+            if isinstance(values, dict):
+                values.pop('draw_delay_ms', None)
+                if 'wipe_guard_ms' in values:
+                    values.setdefault('fog_guard_ms', values.pop('wipe_guard_ms'))
+            return validate_patch(FogConfig(), values)
         except FileNotFoundError:
             return FogConfig()
         except (OSError, ValueError, KeyError, TypeError) as error:

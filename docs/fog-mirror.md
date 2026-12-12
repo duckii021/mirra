@@ -7,26 +7,40 @@ nhúng trang web, không cần Rust. Preview mở cửa sổ riêng như Reactio
 ## Điều khiển
 
 - Mỗi lần chạy bắt đầu **không có sương**, camera hiển thị như bình thường.
-- Làm dấu **OK**: cái–trỏ chạm nhau, trỏ có thể cong, ba ngón còn lại mở.
-  Di chuyển điểm chụm để viết nét nhỏ, xoá sương và lộ webcam rõ phía dưới.
-- Nắm toàn bàn tay rồi di chuyển để lau vùng rộng; giữ yên không tự lau tiếp.
-- Hai tay tương tác độc lập. Có ngưỡng vào/ra, xác nhận ngắn và theo dõi ID để
-  hạn chế rung/nhầm; khi mất tay không tiếp tục xoá tại điểm cũ.
-- **Mở đủ năm ngón, lòng bàn tay hướng vào camera** khoảng 0,12 giây để tạo
-  sương. Khép tay hoặc mất tay là ngừng. Khi có tay viết/lau, tay còn lại không
-  tạo thêm sương. Không chạy nhận diện miệng/khuôn mặt hay mở micro.
+- **Mở một bàn tay** hướng về camera khoảng 300 ms để phủ sương toàn
+  khung hình. Tiếp tục giữ để tăng độ dày. Khép tay để dừng.
+- **Mở cả hai bàn tay** khoảng 100 ms rồi di chuyển để lau. Khi một tay
+  biến mất, app chờ ít nhất 300 ms trước khi cho tạo sương trở lại.
+- **Duỗi riêng ngón trỏ** trong 0,1 giây để bắt đầu viết.
+  Gập các ngón giữa, áp út và út. Ngón cái có thể thả lỏng. Trong lúc viết,
+  bàn tay còn lại không tạo sương.
+- **Nắm tay** để nghỉ hoặc nhấc bút. App dùng thêm khớp 3D để nhận ngón trỏ
+  hướng về ống kính. Khi mất dấu, bút tạm dừng và chỉ nối lại nếu cùng tay
+  xuất hiện gần đầu nét trong 100 ms. Gập ngón trỏ để kết thúc nét ngay.
+- Preview hiển thị vòng tiến trình khi chờ, vòng trắng khi tạo sương, vòng
+  vàng khi lau và chấm xanh khi viết. Con trỏ chỉ xuất hiện trong Preview.
+- Các cử chỉ trên áp dụng từ v0.2.1. Với v0.2.0 trên GitHub,
+  mở một tay để tạo sương, nắm tay để lau và chụm cái–trỏ để viết.
 - Nút giữ tạo sương, Xoá sạch, Phủ lại sương và Lưu PNG nằm trong Dashboard.
   Thao tác thủ công không cần điều kiện miệng/micro.
 
+Nhấn **Z** trong Preview hoặc bảng điều khiển, hay bấm **Hoàn tác nét (Z)**
+để khôi phục vùng sương trước nét viết gần nhất. Mỗi lần bấm lùi một nét,
+tối đa 8 nét tuỳ độ phân giải. Các thao tác lau và tạo thêm sương vẫn được giữ.
+Nếu đang chỉ tay khi hoàn tác, hãy gập rồi duỗi ngón trỏ để bắt đầu nét mới.
+Xoá sạch, Phủ lại hoặc dừng camera sẽ đặt lại lịch sử.
+
 Trong Preview: Space tạo sương, C xoá sạch, F phủ lại, S mở yêu cầu lưu qua app,
-D bật/tắt debug, Q/Esc hoặc đóng Preview để dừng. Không có phím tắt toàn hệ thống.
+D bật/tắt khung xương tay và thông số, Q/Esc hoặc đóng Preview để dừng.
+Khung xương chỉ hiện trong Preview. Không có phím tắt toàn hệ thống.
 Lệnh giữ từ app có thời hạn ngắn và được gia hạn khi giữ nút, tránh bị kẹt nếu mất focus.
 CLI trực tiếp không có dialog của app; dùng giao diện Mirra để chọn nơi Lưu PNG.
 
 ## Chỉnh realtime và lưu
 
 Chỉnh độ dày/mờ/trắng sương, cỡ nét, phạm vi/lực lau, độ nhạy/làm mượt tay,
-và bật/tắt tạo sương bằng lòng bàn tay ngay khi Preview/vcam đang chạy.
+thời gian xác nhận tạo sương, lau và thời gian chờ tạo sương sau khi hạ một tay.
+Có thể bật/tắt riêng từng cử chỉ và con trỏ ngay khi Preview/vcam đang chạy.
 Các slider không khởi động lại camera. Không có bước chọn micro hoặc đo nền nhiễu.
 
 Bấm **Khôi phục mặc định** cạnh tiêu đề Điều chỉnh trực tiếp để trả toàn bộ thông
@@ -80,7 +94,7 @@ ACK latency là thời gian gửi lệnh đến phản hồi worker, không ph�
 Các phép đo sơ bộ renderer-only ở [fog-gpu-feasibility.md](fog-gpu-feasibility.md)
 không thay thế kiểm tra camera/inference/consumer thực.
 
-## Kiểm tra bản triển khai
+## Kiểm tra bản v0.2.0 đã phát hành
 
 Ngày 2026-12-11: 77 test tự động đạt. Hai ảnh tư thế tay do
 người dùng cung cấp được kiểm tra với detector thật; dấu OK và nắm đấm đều được

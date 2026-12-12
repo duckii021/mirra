@@ -1,7 +1,6 @@
 """Fog-specific detector adapter and stable hand identities; no Reaction imports."""
 from dataclasses import dataclass
 import itertools
-import math
 
 import numpy as np
 
@@ -12,6 +11,7 @@ class TrackedHand:
     landmarks: np.ndarray
     handedness: str
     timestamp_s: float
+    world: np.ndarray | None = None
 
 
 @dataclass(frozen=True)
@@ -90,6 +90,9 @@ class Detectors:
                          result.handedness[index][0].category_name)
                         for index, points in enumerate(result.hand_landmarks)]
         hands = self.tracker.update(observations, timestamp_s)
+        # The tracker keeps detection order while assigning persistent IDs.
+        for hand, joints in zip(hands, result.hand_world_landmarks):
+            hand.world = np.array([(p.x, p.y, p.z) for p in joints], np.float32)
         return hands, None  # Preserve the inference tuple without face/mouth detection.
 
     def close(self) -> None:

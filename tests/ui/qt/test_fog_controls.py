@@ -30,6 +30,9 @@ for line in sys.stdin:
  if data['type']=='configure':
   print('@@EVENT:'+json.dumps({'type':'config_applied','session':'test-worker','revision':data['revision'],'config':data['patch']}),flush=True)
   print('@@EVENT:'+json.dumps({'type':'running_preview'}),flush=True)
+  print('@@EVENT:'+json.dumps({'type':'telemetry','session':'test-worker','canUndo':True}),flush=True)
+ elif data.get('name')=='undo':
+  print('@@EVENT:'+json.dumps({'type':'telemetry','session':'test-worker','canUndo':False}),flush=True)
 ''', encoding='utf-8')
     monkeypatch.setattr(bridge, 'build_worker_cmd', lambda *args: [sys.executable, '-u', str(script)])
     controller = bridge.QtController(mode_specs=(mode,), initial_mode='fog_mirror')
@@ -38,17 +41,23 @@ for line in sys.stdin:
     try:
         controller.startAction('preview')
         assert spin(qt_app, lambda: controller.controls.appliedValues.get('density') == .55)
-        controller.controls.update({'density': .8})
+        controller.controls.update({'density': .8, 'fog_delay_ms': 420, 'draw_enabled': False})
         assert spin(qt_app, lambda: controller.controls.appliedValues.get('density') == .8)
         assert spin(qt_app, lambda: (tmp_path / 'fog_mirror_config.json').exists())
         saved = json.loads((tmp_path / 'fog_mirror_config.json').read_text(encoding='utf-8'))
         assert saved['config']['density'] == .8
+        assert saved['config']['fog_delay_ms'] == 420
+        assert saved['config']['draw_enabled'] is False
         from PySide6.QtCore import QMetaObject
         from mirra.modes.fog_mirror.config import FogConfig
         def items(item):
             yield item
             for child in item.childItems():
                 yield from items(child)
+        undo = next(i for i in items(window.contentItem()) if i.objectName() == 'fogUndoButton')
+        assert spin(qt_app, undo.isEnabled)
+        assert QMetaObject.invokeMethod(undo, 'clicked')
+        assert spin(qt_app, lambda: not undo.isEnabled())
         reset = next(i for i in items(window.contentItem()) if i.objectName() == 'fogResetButton')
         assert QMetaObject.invokeMethod(reset, 'clicked')
         defaults = FogConfig().to_dict()

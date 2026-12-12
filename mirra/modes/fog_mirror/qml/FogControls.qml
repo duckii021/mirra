@@ -56,6 +56,19 @@ ColumnLayout {
             onCanceled: root.controls.command("fog_hold", {active: false})
             Timer { interval: 150; running: fogButton.pressed && fogButton.enabled; repeat: true; onTriggered: root.controls.command("fog_hold", {active: true}) }
         }
+        Mirra.ActionButton {
+            id: undoButton
+            objectName: "fogUndoButton"
+            text: "Hoàn tác nét (Z)"
+            enabled: root.controls.ready && !!root.controls.telemetry.canUndo
+            onClicked: root.controls.command("undo", {})
+            Shortcut {
+                sequence: "Z"
+                autoRepeat: false
+                enabled: root.controls.ready && undoButton.visible
+                onActivated: root.controls.command("undo", {})
+            }
+        }
         Mirra.ActionButton { objectName: "fogClearButton"; text: "Xoá sạch"; enabled: root.controls.ready; onClicked: root.controls.command("clear", {}) }
         Mirra.ActionButton { text: "Phủ lại sương"; enabled: root.controls.ready; onClicked: root.controls.command("refill", {}) }
         Mirra.ActionButton { objectName: "fogSaveButton"; text: "Lưu PNG"; tone: "#4f46e5"; enabled: root.controls.ready; onClicked: bridge.requestSaveFile("Ảnh PNG (*.png)", "save_png") }
@@ -69,16 +82,36 @@ ColumnLayout {
         Setting { settingKey: "brush_radius"; caption: "Cỡ nét viết"; lower: 2; upper: 80; increment: 1 }
         Setting { settingKey: "wipe_size"; caption: "Phạm vi lau"; lower: 0.3; upper: 4; increment: 0.05 }
         Setting { settingKey: "wipe_strength"; caption: "Lực lau"; lower: 0.01 }
-        Setting { settingKey: "hand_sensitivity"; caption: "Độ nhạy chụm tay" }
+        Setting { settingKey: "hand_sensitivity"; caption: "Độ nhạy nhận diện ngón tay" }
         Setting { settingKey: "smoothing"; caption: "Làm mượt tay"; lower: 0.1; upper: 0.9 }
     }
     Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: "#2b3a53" }
-    Mirra.MirrorSwitch { text: "Tạo sương bằng lòng bàn tay mở"; checked: root.controls.values.auto_fog || false; onToggled: root.controls.update({auto_fog: checked}) }
-    Label { text: "Mở đủ năm ngón hướng vào camera và giữ khoảng 0,12 giây để tạo sương. Nắm tay để lau, chụm cái–trỏ để viết. Khi đang viết/lau, tay còn lại không tạo sương. Không nhận diện miệng hay âm thanh; camera bắt đầu rõ, chưa có sương."; color: "#94a3b8"; wrapMode: Text.WordWrap; Layout.fillWidth: true; font.pixelSize: 12 }
+    Label { text: "Nhận diện cử chỉ"; font.pixelSize: 16; font.bold: true; color: "#f1f5f9" }
+    Label {
+        text: "Mở một bàn tay để phủ sương toàn màn hình. Mở cả hai tay rồi di chuyển để lau. Duỗi ngón trỏ trong 0,1 giây để viết, nắm tay để nghỉ."
+        color: "#94a3b8"; wrapMode: Text.WordWrap; Layout.fillWidth: true; font.pixelSize: 12
+    }
+    component GestureSwitch: Mirra.MirrorSwitch {
+        required property string settingKey
+        objectName: "fog-" + settingKey
+        checked: !!root.controls.values[settingKey]
+        onToggled: { let patch = {}; patch[settingKey] = checked; root.controls.update(patch) }
+        ToolTip.text: text + (checked ? " · Bật" : " · Tắt")
+    }
+    GridLayout {
+        columns: 2; columnSpacing: 24; rowSpacing: 8; Layout.fillWidth: true
+        GestureSwitch { text: "Một tay tạo sương"; settingKey: "auto_fog" }
+        GestureSwitch { text: "Hai tay lau sương"; settingKey: "wipe_enabled" }
+        GestureSwitch { text: "Viết bằng ngón trỏ"; settingKey: "draw_enabled" }
+        GestureSwitch { text: "Hiện con trỏ Preview"; settingKey: "show_cursor" }
+        Setting { settingKey: "fog_delay_ms"; caption: "Giữ một tay để tạo sương (ms)"; lower: 100; upper: 1000; increment: 10; precision: 0 }
+        Setting { settingKey: "fog_guard_ms"; caption: "Chờ tạo sương sau khi lau (ms)"; lower: 100; upper: 1000; increment: 10; precision: 0 }
+        Setting { settingKey: "wipe_delay_ms"; caption: "Giữ hai tay để lau (ms)"; lower: 30; upper: 500; increment: 10; precision: 0 }
+    }
     Label {
         text: !root.controls.running ? "Bật Preview/Camera Ảo để xem chỉ báo tay."
              : "Tay: " + Number(root.controls.telemetry.hands || 0)
-               + " · Lòng bàn tay tạo sương: " + Number(root.controls.telemetry.fogHands || 0)
+               + (root.controls.telemetry.fogHands === 1 ? " · Đang phủ sương" : "")
                + " · " + Number(root.controls.telemetry.fps || 0).toFixed(1) + " FPS"
         color: "#94a3b8"; wrapMode: Text.WordWrap; Layout.fillWidth: true; font.pixelSize: 12
     }

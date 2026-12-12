@@ -1,10 +1,13 @@
-"""Time-based pinch/fist state machine independent of inference and rendering."""
+"""Classify both hands before deciding whether an open palm should wipe."""
 from dataclasses import dataclass
-import math
+
 import numpy as np
 
 from .config import FogConfig
 from .tracking import TrackedHand
+
+STROKE_GAP_S = .10
+DRAW_HOLD_MS = 100
 
 
 @dataclass(frozen=True)
@@ -14,67 +17,115 @@ class GestureSample:
     position: tuple[float, float]
     span: float
     continuous: bool
+    progress: float = 0.
+
+
+@dataclass
+class _Candidate:
+    action: str
+    since: float
+    last: float
+    position: np.ndarray
+    active: bool = False
+    missing: bool = False
+
+
+def _skeleton_pointer(joints: np.ndarray, sensitivity: float, writing: bool) -> bool:
+    # Compare each finger's base-to-tip reach to the length along its bones.
+    # Both distances remain meaningful when the camera sees the finger end-on.
+    fingers = joints[5:21].reshape(4, 4, 3)
+    lengths = np.linalg.norm(np.diff(fingers, axis=1), axis=2).sum(axis=1)
+    reaches = fingers[:, 3] - fingers[:, 0]
+    straight = np.linalg.norm(reaches, axis=1) / np.maximum(lengths, 1e-6)
+    threshold = .96 - .08 * sensitivity - (.07 if writing else 0.)
+    if straight[0] < threshold or np.any(straight[1:] > .9):
+        return False
+    # A closed fist can also have tips nearer the lens than the wrist.
+    # Require the index to project beyond the folded fingers.
+    return (-reaches[0, 2] > .4 * lengths[0]
+            and joints[8, 2] + .1 * lengths[0] < np.median(joints[[12, 16, 20], 2]))
+
+
+def _pose(hand: TrackedHand, sensitivity: float, writing: bool):
+    p = hand.landmarks[:, :2]
+    palm = p[[0, 5, 9, 13, 17]].mean(axis=0)
+    distances = np.linalg.norm(p - p[0], axis=1)
+    span = max(float(distances[9]), float(np.linalg.norm(p[5] - p[17])), .01)
+    tips = distances[[8, 12, 16, 20]]
+    joints = distances[[6, 10, 14, 18]]
+    extended = tips > joints * (1.2 - .1 * sensitivity)
+    if extended.all() and min(np.linalg.norm(p[4] - p[i]) for i in (5, 8)) > .55 * span:
+        return 'palm', palm, span
+    # Allow one loosely folded finger, but reject an extended second finger.
+    pointing = tips[0] > joints[0] * (1.15 - .1 * sensitivity - (.055 if writing else 0.))
+    folded = tips[1:] < joints[1:] * (1 + .08 * sensitivity)
+    if pointing and folded.sum() >= 2 and not extended[1:].any():
+        return 'draw', p[8], span
+    skeleton = hand.world if hand.world is not None else hand.landmarks
+    if skeleton.shape == (21, 3) and _skeleton_pointer(skeleton, sensitivity, writing):
+        return 'draw', p[8], span
+    return 'idle', palm, span
 
 
 class GestureEngine:
     def __init__(self):
-        self._states = {}
+        self._states: dict[int, _Candidate] = {}
+        self._pair = set()
+        self._pair_ended = float('-inf')
 
     def update(self, hands: list[TrackedHand], timestamp_s: float, config: FogConfig) -> list[GestureSample]:
-        result, seen = [], set()
+        poses = {}
         for hand in hands:
-            seen.add(hand.id)
-            p = hand.landmarks[:, :2]
-            norm = lambda a, b: float(np.linalg.norm(p[a] - p[b]))
-            span = max(norm(0, 9), norm(5, 17), .01)
-            palm = p[[0, 5, 9, 13, 17]].mean(axis=0)
-            curled = sum(norm(tip, 0) < norm(pip, 0) for tip, pip in [(8, 6), (12, 10), (16, 14), (20, 18)])
-            closed_thumb = np.linalg.norm(p[4] - palm) < .9 * span and norm(4, 5) < .9 * span
-            fist = curled == 4 and closed_thumb
             old = self._states.get(hand.id)
-            old_state = old['state'] if old else 'idle'
-            pinch_on = .28 * (.8 + .4 * config.hand_sensitivity)
-            pinch_off = max(.42, pinch_on + .12)
-            pinch = norm(4, 8) / span < (pinch_off if old_state == 'draw' else pinch_on)
-            extended_index = norm(8, 0) > 1.05 * norm(6, 0)
-            writing_pose = curled < 3 or extended_index or (old_state == 'draw' and curled < 4)
-            open_palm = (all(norm(tip, 0) > 1.15 * norm(pip, 0)
-                             for tip, pip in [(8, 6), (12, 10), (16, 14), (20, 18)])
-                         and norm(4, 5) > .55 * span and norm(4, 8) > .55 * span)
-            raw = 'wipe' if fist else 'draw' if pinch and writing_pose else 'fog' if open_palm else 'idle'
-            position = palm if raw in ('wipe', 'fog') else (p[4] + p[8]) / 2
-            continuous = bool(old and old['state'] == raw and timestamp_s - old['time'] < .2
-                              and np.linalg.norm(position - old['position']) < .2)
-            if old is None:
-                old = {'state': 'idle', 'candidate': raw, 'since': timestamp_s,
-                       'position': position.copy(), 'time': timestamp_s}
-            if old['candidate'] != raw:
-                old['candidate'], old['since'] = raw, timestamp_s
-            state = old['state']
-            if timestamp_s - old['since'] >= (.12 if raw == 'fog' else .015):
-                state = raw
-            if state == 'fog' and raw != 'fog':
-                state = 'idle'  # Stop fog immediately when the palm closes or pinches.
-            if raw == 'fog' and state != 'fog':
-                state = 'idle'  # Opening the hand ends writing/wiping during confirmation.
-            if curled == 4 and state == 'draw':
-                state = 'idle'  # Never draw while a fist waits for confirmation.
+            drawing = bool(old and old.active and old.action == 'draw'
+                           and timestamp_s - old.last <= (STROKE_GAP_S if old.missing else .25))
+            poses[hand.id] = _pose(hand, config.hand_sensitivity, drawing)
+        palms = {key for key, (pose, _, _) in poses.items() if pose == 'palm'}
+        writing = config.draw_enabled and any(pose == 'draw' for pose, _, _ in poses.values())
+        pair = palms if len(palms) == 2 else set()
+        if self._pair and not pair:
+            self._pair_ended = timestamp_s
+        pair_changed = pair != self._pair
+        self._pair = pair
+        result = []
+        for key in self._states.keys() - poses.keys():
+            last = self._states[key]
+            if config.draw_enabled and last.active and last.action == 'draw' and timestamp_s - last.last <= STROKE_GAP_S:
+                last.missing = True
+                result.append(GestureSample(key, 'gap', tuple(last.position), 0, False))
+            else:
+                del self._states[key]
+                result.append(GestureSample(key, 'lost', tuple(last.position), 0, False))
+
+        for key, (pose, position, span) in poses.items():
+            action, delay = 'idle', 0.
+            if pose == 'palm' and pair:
+                if config.wipe_enabled:
+                    action, delay = 'wipe', config.wipe_delay_ms
+            elif pose == 'palm' and config.auto_fog and not writing:
+                action, delay = 'fog', config.fog_delay_ms
+            elif pose == 'draw' and config.draw_enabled:
+                action, delay = 'draw', DRAW_HOLD_MS
+
+            old = self._states.get(key)
+            if (old is None or old.action != action or timestamp_s - old.last > .25
+                    or (old.missing and (timestamp_s - old.last > STROKE_GAP_S
+                                         or np.linalg.norm(position - old.position) >= min(.08, span * .65)))
+                    or (action == 'wipe' and pair_changed)):
+                old = _Candidate(action, timestamp_s, timestamp_s, position)
+            deadline = old.since + delay / 1000
+            if action == 'fog':
+                # A missing second hand may just be a momentary tracking dropout.
+                deadline = max(deadline, self._pair_ended + config.fog_guard_ms / 1000)
+            active = action != 'idle' and timestamp_s >= deadline
+            continuous = active and old.active and np.linalg.norm(position - old.position) < .2
             if continuous:
-                dt = max(0, timestamp_s - old['time'])
-                alpha = 1 - config.smoothing ** (dt * 45)
-                position = old['position'] + (position - old['position']) * alpha
-            old.update(state=state, position=position.copy(), time=timestamp_s)
-            self._states[hand.id] = old
-            result.append(GestureSample(hand.id, state, tuple(map(float, position)), span, continuous and state == raw))
-        for identifier in list(self._states):
-            if identifier not in seen:
-                old = self._states.pop(identifier)
-                result.append(GestureSample(identifier, 'lost', tuple(old['position']), 0, False))
+                alpha = 1 - config.smoothing ** ((timestamp_s - old.last) * 45)
+                position = old.position + (position - old.position) * alpha
+            progress = 0.
+            if action != 'idle' and not active:
+                progress = (timestamp_s - old.since) / (deadline - old.since)
+            self._states[key] = _Candidate(action, old.since, timestamp_s, position.copy(), active)
+            result.append(GestureSample(key, action if active else 'idle', tuple(map(float, position)),
+                                        span, bool(continuous), progress))
         return result
-
-
-def fog_source(samples: list[GestureSample], config: FogConfig) -> tuple[float, float] | None:
-    """Writing/wiping takes priority over another hand generating fog."""
-    if not config.auto_fog or any(s.state in ('draw', 'wipe') for s in samples):
-        return None
-    return next((s.position for s in samples if s.state == 'fog'), None)

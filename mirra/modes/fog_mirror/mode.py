@@ -24,7 +24,7 @@ def load_config_spec(app_dir=None) -> dict:
 
 
 MODE = ModeSpec(id='fog_mirror', name='Fog Mirror',
-    tagline='Mở bàn tay tạo sương · nắm tay để lau · chụm cái–trỏ để viết',
+    tagline='Một tay tạo sương · hai tay lau · ngón trỏ viết',
     supports_calibration=False, calibration_file=None, assets_subdir=None,
     run_cli=run_cli, load_qt_content=load_qt_content,
     load_qt_controls=lambda: str(Path(__file__).parent / 'qml/FogControls.qml'),

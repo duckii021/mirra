@@ -3,10 +3,11 @@ import pytest
 from mirra.modes.fog_mirror.protocol import decode_command
 
 
-def test_legacy_stop_and_structured_commands():
+@pytest.mark.parametrize('name', ['clear', 'undo'])
+def test_legacy_stop_and_structured_commands(name):
     assert decode_command('stop') == {'type': 'stop'}
-    result = decode_command('{"type":"command","session":"one","request_id":"1","name":"clear","payload":{}}')
-    assert result['name'] == 'clear'
+    result = decode_command('{"type":"command","session":"one","request_id":"1","name":"%s","payload":{}}' % name)
+    assert result['name'] == name
 
 
 @pytest.mark.parametrize('line', ['{', '[]', '{"type":"command"}', '{"type":"configure","revision":true}',

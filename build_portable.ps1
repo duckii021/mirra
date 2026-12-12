@@ -100,9 +100,10 @@ MIRRA PORTABLE - HUONG DAN NHANH
      * Buoc 2: Preview (thu truoc tren man hinh).
      * Buoc 3: Bat Camera Ao (chay that -> chon "Unity Video Capture" trong Zoom / Google Meet / Discord).
    - Trong Fog Mirror: chon do phan giai truoc khi chay Preview / Camera Ao.
-     * Chum ngon cai-tro de viet, nam ca ban tay va di chuyen de lau.
-     * Bat dau voi camera ro. Mo ca long ban tay de tao suong, khong can micro.
+     * Duoi rieng ngon tro de viet, nam tay de nghi. Mo ca hai ban tay roi di chuyen de lau.
+     * Bat dau voi camera ro. Mo mot ban tay de phu suong toan man hinh, khong can micro.
      * Chinh thong so truc tiep, giu nut tao suong, xoa/phu lai va bam Luu PNG trong app.
+     * Bam Z de hoan tac net viet gan nhat.
      * Cau hinh luu vao fog_mirror_config.json; khong luu net ve hoac ghi am.
 
 3. TUY BIEN MEME (Che do Reaction):

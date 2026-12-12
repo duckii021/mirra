@@ -62,3 +62,12 @@ def test_only_explicit_reset_can_replace_unknown_schema(tmp_path):
     store.allow_reset()
     store.save(FogConfig())
     assert json.loads(path.read_text())['version'] == 1
+
+
+def test_old_gesture_settings_keep_preferences_without_write_delay(tmp_path):
+    store = ConfigStore(tmp_path / 'fog.json')
+    store.path.write_text(json.dumps({'version': 1, 'config': {
+        'draw_delay_ms': 200, 'wipe_guard_ms': 450, 'density': .8}}))
+    config = store.load()
+    assert config.density == .8 and config.fog_guard_ms == 450
+    assert 'draw_delay_ms' not in config.to_dict()
