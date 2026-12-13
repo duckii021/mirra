@@ -141,3 +141,15 @@ khi đóng gói bản phát hành.
 Test startup/error với camera không hợp lệ chỉ xác nhận đầu ra sự kiện; nó không
 chứng minh worker đã nhận lệnh stdin. Khi thay đổi vòng lặp hoặc cleanup, cần kiểm
 tra thêm lệnh Dừng trong một phiên camera và ghi rõ phần kiểm tra phần cứng đã làm.
+
+## Christmas Tree và Snowman
+
+Mỗi mode chọn cấu hình trong `mode.py`, nạp `mirra/core/web_camera/engine.py`
+khi mở camera và chạy trong tiến trình riêng. `tracking.py` dùng MediaPipe
+cho hai tay, vai và một trong hai tác vụ tách nền hoặc nhận diện mặt.
+`server.py` chỉ phục vụ thư mục của mode đang chạy và `assets/shared/`
+trên loopback. Tệp dùng chung ưu tiên hơn bản cũ còn sót trong thư mục portable.
+
+`entry.js` của mỗi mode nạp `host.js` và renderer riêng. Giữ `hand.js`,
+`tracking.js`, `camera.js`, `debug.js`, CSS điều khiển và thư viện dùng chung
+trong `assets/shared/`. Khi thay thư viện web, kiểm tra cả hai mode.

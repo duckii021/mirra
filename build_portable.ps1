@@ -94,7 +94,10 @@ MIRRA PORTABLE - HUONG DAN NHANH
 
 2. CHAY UNG DUNG:
    - Nhap dup "Mirra.exe" de mo giao dien Qt Quick.
-   - Chon che do o thanh ben trai: Reaction hoac Fog Mirror.
+   - Chon che do o thanh ben trai: Reaction, Fog Mirror, Christmas Tree hoac Snowman.
+   - Trong Christmas Tree va Snowman: chum 5 dau ngon tay de gap, xoe tay de tha.
+     * Bam D de xem FPS. Bam mat troi de lam tan nguoi tuyet.
+     * Giu cua so hieu ung mo khi phat camera ao.
    - Trong Reaction:
      * Buoc 1: Hieu chinh khuon mat (nhin thang webcam 7 giay, giu mat binh thuong).
      * Buoc 2: Preview (thu truoc tren man hinh).

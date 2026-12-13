@@ -1,0 +1,1 @@
+"""Interactive Christmas Tree effect."""

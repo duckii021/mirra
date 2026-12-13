@@ -1,10 +1,10 @@
 ﻿# Project Context - Mirra
 
-Updated: 2026-12-11. Target: Windows x64 / Python 3.14.10.
+Updated 2026-12-13 for Windows x64 and Python 3.14.10.
 
-Mirra is a portable desktop virtual camera application. The current mode is
-Reaction, derived from gazijarin/itsgiving (MIT). The application supports
-independent mode engines and custom or default workspaces through ModeSpec.
+Mirra ships Reaction, Fog Mirror, Christmas Tree and Snowman. Reaction
+is derived from gazijarin/itsgiving (MIT). Christmas Tree and Snowman use
+a shared offline WebEngine worker with native MediaPipe inference.
 
 ## Source map
 
@@ -48,7 +48,7 @@ The GUI opens directly into Reaction; registered modes appear in its sidebar.
 Version 0.1.2 uses Qt Quick exclusively; v0.1.1 was the last Tk release.
 ModeSpec.load_qt_content supplies actions, guides and expression cards. Calibration
 metadata uses reaction/baseline.py without importing camera/inference libraries.
-Version 0.2.1 includes Reaction and Fog Mirror.
+Version 0.3.0 adds Christmas Tree and Snowman to Reaction and Fog Mirror.
 Fog Mirror uses a dedicated QRhi/D3D11 worker and hand tracking only. Each session
 starts clear. One open palm fogs the whole frame, two moving
 open palms wipe, a pointing index finger writes after a 100 ms hold and a closed fist rests.

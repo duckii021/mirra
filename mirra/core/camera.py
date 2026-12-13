@@ -33,26 +33,39 @@ def probe_camera_formats(camera_index: int, candidates: list[CameraFormat]) -> l
     return found
 
 
-def open_camera(camera_index: int, size_str: str):
+def open_camera(camera_index: int, size_str: str, *, preferred_fps: int | None = None):
     """Open webcam and read warm-up frames; on Windows fall back to DirectShow if needed."""
     backends = [None]
     if sys.platform == "win32" and hasattr(cv2, "CAP_DSHOW"):
         backends.append(cv2.CAP_DSHOW)
+    rates = (preferred_fps, None) if preferred_fps else (None,)
     for backend in backends:
-        cap = cv2.VideoCapture(camera_index) if backend is None else cv2.VideoCapture(camera_index, backend)
-        if cap.isOpened() and "x" in size_str:
-            w, h = size_str.lower().split("x")
-            cap.set(cv2.CAP_PROP_FRAME_WIDTH, int(w))
-            cap.set(cv2.CAP_PROP_FRAME_HEIGHT, int(h))
-        ok, frame = False, None
-        if cap.isOpened():
-            for _ in range(5):
-                ok, frame = cap.read()
-                if not ok:
-                    break
-        if ok and frame is not None:
-            return cap, frame
-        cap.release()
+        for fps in rates:
+            cap = cv2.VideoCapture(camera_index) if backend is None else cv2.VideoCapture(camera_index, backend)
+            try:
+                if cap.isOpened() and "x" in size_str:
+                    w, h = map(int, size_str.lower().split("x"))
+                    cap.set(cv2.CAP_PROP_FRAME_WIDTH, w)
+                    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, h)
+                    # Retry with the default rate if a driver rejects the request,
+                    # silently switches resolution or fails during warm-up.
+                    if fps and (not cap.set(cv2.CAP_PROP_FPS, fps) or cap.get(cv2.CAP_PROP_FPS) < fps - 1):
+                        cap.release()
+                        continue
+                if cap.isOpened():
+                    for _ in range(5):
+                        ok, frame = cap.read()
+                        if not ok or frame is None:
+                            break
+                        if fps and "x" in size_str and frame.shape[:2] != (h, w):
+                            break
+                    else:
+                        return cap, frame
+            except cv2.error:
+                if not fps:
+                    cap.release()
+                    raise
+            cap.release()
     return None, None
 
 

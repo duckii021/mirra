@@ -34,3 +34,8 @@ htmlcov/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Local reference pages and performance captures
+/ChristmasTree/
+/Snowman/
+/FPS.png

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 - 2026-12-13
+
+- Add Christmas Tree and Snowman to the Qt sidebar with Vietnamese controls, offline tracking, preview and virtual camera output.
+- Track both hands and keep a single drag owner. Gather all five fingertips to pick up an item, then open the hand to release.
+- Share camera capture, the local WebEngine host, 3D libraries and the D diagnostics panel. Limit rendering to 30 FPS.
+- Cache moving tree branches and ornament artwork. Use face and shoulder tracking for Snowman and the sun to reset the scene.
+- Limit virtual camera rendering to 960 × 540 before resizing to the selected output size. Throughput depends on hardware.
+
 ## 0.2.1 - 2026-12-12
 
 - Press Z or use the Fog Mirror dashboard to undo the latest finger stroke while retaining later wipes and fog.

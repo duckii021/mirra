@@ -1,9 +1,25 @@
 # Mirra
 
-Phiên bản **0.2.1** — [Tải bản Windows portable](https://github.com/duckii021/mirra/releases/tag/v0.2.1) · [Changelog](CHANGELOG.md).
+[Lộ trình chuyển dần sang Rust và GPU native](TODO.md)
+
+Phiên bản **0.3.0** — [Tải bản Windows portable](https://github.com/duckii021/mirra/releases/tag/v0.3.0) · [Changelog](CHANGELOG.md).
 
 Từ v0.1.2, Mirra dùng **PySide6 + Qt Quick** cho toàn bộ giao diện, thay thế Tk.
 Xem [giao diện Qt và cách kiểm tra](docs/qt-ui.md).
+
+**Christmas Tree** dùng hiệu ứng từ [Unknown Reality Archive](https://unknownrealityarchive.com/?content=ChristmasTree).
+Chọn Xem trước hoặc Camera Ảo và đứng lùi để camera thấy phần thân. Chụm cả 5 đầu ngón hướng vào camera
+để kéo đồ trang trí, xòe tay để thả. Kéo ngang ở vùng trống để xoay cây hoặc bấm công tắc để đổi ánh sáng.
+Giữ cửa sổ hiệu ứng mở khi phát. Mirra chạy MediaPipe trên máy và dùng Qt WebEngine để vẽ hiệu ứng.
+Đầu vào webcam và khung hình đã xử lý chỉ trao đổi qua địa chỉ loopback trên máy.
+
+**Snowman** dùng hiệu ứng từ [Unknown Reality Archive](https://unknownrealityarchive.com/?content=Snowman).
+Để camera thấy mặt và vai. Gắp mũ, khăn hoặc quả cầu tuyết bằng tay hoặc chuột.
+Bấm mặt trời để làm tan người tuyết và bắt đầu lại.
+
+Cả [Christmas Tree](docs/christmas-tree.md) và [Snowman](docs/snowman.md) hỗ trợ
+hai tay, mỗi lần gắp một món. Nhấn **D** để xem FPS và **Esc** để đóng.
+Cả hai giới hạn dựng cảnh ở 30 FPS. Tốc độ thực tế tùy camera và máy tính.
 
 **Fog Mirror** hỗ trợ chỉnh trực tiếp và lưu PNG. Từ v0.2.1,
 mở một bàn tay để tạo sương toàn màn hình, quét cả hai bàn tay mở để lau,
@@ -27,6 +43,7 @@ mirra/
   platform/windows.py       Phát hiện và cài driver camera ảo Windows
   ui/qt/                    Shell Qt Quick, QML và adapter QProcess
   ui/worker.py              Lệnh và giao thức worker dùng chung
+  core/web_camera/          Camera, MediaPipe và WebEngine của hai mode mùa đông
   modes/
     base.py                 ModeSpec và giao tiếp giữa view với shell
     registry.py             Danh sách mode, nạp CLI / view theo nhu cầu
@@ -40,6 +57,9 @@ mirra/
       assets.py             Đọc ảnh / GIF và ghép lên frame
       catalog.py            Thông tin 14 biểu cảm và phím tắt
       qt.py                 Nội dung Dashboard/biểu cảm cho Qt
+assets/shared/              Điều khiển bằng tay, bảng FPS, camera và thư viện web
+assets/christmas_tree/      Hiệu ứng cây thông
+assets/snowman/             Hiệu ứng người tuyết
 assets/reaction/            Meme & GIF cho Reaction
 models/                     Model MediaPipe (.task)
 driver/                     DLL UnityCapture và script cài / gỡ
@@ -80,7 +100,7 @@ Khi chuyển máy, hãy tạo lại `.venv` bằng các lệnh trên. Không sao
 ## Chạy ứng dụng
 
 Hiện ứng dụng mở vào **Reaction** và có thanh bên để chọn các mode đã đăng ký.
-Code hiện có Reaction và Fog Mirror; 14 biểu cảm là các hiệu ứng bên trong Reaction.
+Mirra có bốn mode gồm Reaction, Fog Mirror, Christmas Tree và Snowman. Các biểu cảm thuộc Reaction.
 
 ```powershell
 # Mở giao diện Qt Quick mặc định

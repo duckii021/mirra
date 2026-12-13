@@ -11,6 +11,8 @@ Mirra is a Windows desktop virtual-camera application targeting Python 3.14.10 x
 - `mirra/modes/<mode_id>/` owns each mode's metadata, processing, calibration, and optional view. Register modes in `mirra/modes/registry.py` using `ModeSpec`.
 - `assets/<mode_id>/`, `models/`, `driver/`, and `build_assets/` contain runtime resources. Tests mirror responsibilities under `tests/`; architecture guidance is in `docs/architecture.md`.
 
+Christmas Tree and Snowman share `mirra/core/web_camera/` and `assets/shared/`. Test both modes when changing their camera worker, loopback routes or common scripts. Keep the 30 FPS cap and preview-only diagnostics.
+
 Keep mode-specific imports out of the shared shell. Registry imports must remain lightweight; load engines and views lazily. Provide Qt actions, guides, and expressions through `ModeSpec.load_qt_content`; calibration metadata must not import camera libraries.
 
 Fog Mirror uses optional `load_qt_controls`/`load_config_spec` callbacks, session/revision ACKs, and `fog_mirror_config.json`. Compile GPU assets with `.\.venv\Scripts\python.exe tools/build_fog_shaders.py` before running from source after shader changes; the portable build does this automatically. Keep personal mode configs untracked.
