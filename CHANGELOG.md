@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- Add a repeatable benchmark for preview and virtual camera across all four modes.
+- Record frame rates, frame pacing, Windows GPU engine utilization, and CPU and memory for the worker process tree.
+- Record a Python/Qt baseline and identify processing stages to compare during the Rust migration.
+
 ## 0.3.0 - 2026-12-13
 
 - Add Christmas Tree and Snowman to the Qt sidebar with Vietnamese controls, offline tracking, preview and virtual camera output.

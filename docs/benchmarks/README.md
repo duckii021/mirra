@@ -1,0 +1,49 @@
+# Đo hiệu năng Mirra
+
+[Kết quả mốc v0.3.1 ở 720p](v0.3.1.md)
+
+Chạy từ thư mục gốc bằng Python trong `.venv` trên Windows. Công cụ mở
+từng worker của Mirra lần lượt và dùng driver camera ảo thật khi đo `vcam`.
+Đóng các chương trình đang dùng camera hoặc driver trước khi chạy.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install psutil==7.2.2
+.\.venv\Scripts\python.exe tools/benchmark_modes.py --fixtures .pytest_cache/bench-fixtures --warmup 15 --duration 60 --gpu --output .pytest_cache/benchmark
+```
+
+Dùng `--fixtures` với bốn ảnh `reaction.jpg`, `fog_mirror.jpg`,
+`christmas_tree.jpg` và `snowman.jpg`. Chọn ảnh có mặt, tay, thân người
+hoặc mặt và vai tương ứng. Công cụ dịch ảnh theo chu kỳ để tạo chuyển động
+lặp lại được. Có thể cấp một ảnh cho mọi mode bằng `--image`. Để đo webcam
+thật, thay tùy chọn nguồn bằng `--webcam --camera 0`. Công cụ chỉ lưu số đo
+và nhật ký, không lưu ảnh webcam.
+
+Dùng `--mode` và `--scenario` để chọn một ca. Giá trị mặc định chạy toàn bộ.
+Ví dụ đo thay đổi bộ nhớ sau 10 phút:
+
+```powershell
+.\.venv\Scripts\python.exe tools/benchmark_modes.py --mode christmas_tree --scenario preview --image .pytest_cache/bench-fixtures/christmas_tree.jpg --warmup 15 --duration 600 --output .pytest_cache/benchmark-soak
+```
+
+## Đọc số đo
+
+- `capture` là số lần worker đọc được khung. Reaction đọc và xử lý tuần tự,
+  nên số đọc được có thể thấp hơn nhịp nguồn.
+- `render` đếm khung vừa vẽ hoặc vừa giao cho cửa sổ Preview. Với hai
+  mode WebEngine, `unique` đếm ảnh camera khác nhau và đo từ lúc trình
+  duyệt bắt đầu xử lý dữ liệu nhận diện tới lúc vẽ xong.
+- `send` đếm lần driver camera ảo nhận khung. `input_jpeg` đo mã hóa đầu vào
+  của hai mode WebEngine. `jpeg` đo bước xuất JPEG trong trình duyệt.
+- `face`, `hand`, `pose` và `segment` ghi thời gian từng lần gọi model.
+  Các tác vụ chạy ở các luồng khác nhau có thể chồng thời gian.
+- Reaction đo từ lần đọc camera trả về tới `imshow`. Fog Mirror đo thời gian
+  từ lúc luồng capture gắn mốc cho ảnh đến lúc hoàn tất ghép hình. Các mốc
+  này chưa bao gồm độ trễ của cảm biến, màn hình hoặc ứng dụng họp.
+- CPU tính theo phần trăm tổng công suất CPU logic. RAM working set cộng theo
+  từng tiến trình nên có thể đếm vùng chia sẻ hơn một lần. Private memory
+  phản ánh lượng bộ nhớ được cam kết riêng. Bộ đếm GPU tùy chọn dùng mức tải
+  cao nhất trong các engine của cây tiến trình tại mỗi lần lấy mẫu.
+
+Giữ cùng ảnh nguồn, tỷ lệ màn hình, độ phân giải và driver qua các lượt đo.
+`summary.json` ghi SHA-256 của fixture và thông tin máy. Mỗi ca có một JSON
+và log riêng. Chạy lặp lại nếu cần so sánh sai số hoặc theo dõi một tối ưu nhỏ.

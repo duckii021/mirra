@@ -1,0 +1,1854 @@
+{
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel Core i7-11800H",
+    "logical_cpus": 16,
+    "python": "3.14.10",
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "driver": "32.0.15.9608"
+      },
+      {
+        "name": "Intel UHD Graphics",
+        "driver": "32.0.101.7088"
+      }
+    ]
+  },
+  "commit": "365a47f3d54be9b16d592de62ba59651815de284",
+  "cases": [
+    {
+      "mode": "reaction",
+      "scenario": "preview",
+      "source": "fixture",
+      "fixture": "reaction.jpg",
+      "fixture_sha256": "2bf7d498db5a0ef59759a8c3c697a35f4d3a214e11638317411b4932dba5cfe8",
+      "requested_size": "1280x720",
+      "fixture_rate": 30,
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "device": null
+      },
+      "renderer": null,
+      "duration_s": 20.0,
+      "warmup_s": 5.0,
+      "failure": null,
+      "frames": {
+        "capture": {
+          "count": 315,
+          "per_second": 15.75,
+          "interval_ms": {
+            "n": 314,
+            "p50": 62.649149999742804,
+            "p95": 77.87680000001274
+          },
+          "cost_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "capture_to_render": {
+          "count": 315,
+          "per_second": 15.75,
+          "interval_ms": {
+            "n": 314,
+            "p50": 62.95724999972663,
+            "p95": 78.03039999998873
+          },
+          "cost_ms": {
+            "n": 315,
+            "p50": 59.99809999957506,
+            "p95": 74.6489000002839
+          }
+        },
+        "face": {
+          "count": 316,
+          "per_second": 15.8,
+          "interval_ms": {
+            "n": 315,
+            "p50": 62.77899999986403,
+            "p95": 77.19389999965642
+          },
+          "cost_ms": {
+            "n": 316,
+            "p50": 11.125349999929313,
+            "p95": 16.814900000099442
+          }
+        },
+        "hand": {
+          "count": 316,
+          "per_second": 15.8,
+          "interval_ms": {
+            "n": 315,
+            "p50": 62.56699999994453,
+            "p95": 78.74350000020058
+          },
+          "cost_ms": {
+            "n": 316,
+            "p50": 21.91560000028403,
+            "p95": 31.782099999873026
+          }
+        },
+        "pose": {
+          "count": 315,
+          "per_second": 15.75,
+          "interval_ms": {
+            "n": 314,
+            "p50": 62.74260000009235,
+            "p95": 77.39109999965876
+          },
+          "cost_ms": {
+            "n": 315,
+            "p50": 15.061799999784853,
+            "p95": 22.221999999601394
+          }
+        },
+        "render": {
+          "count": 315,
+          "per_second": 15.75,
+          "interval_ms": {
+            "n": 314,
+            "p50": 62.92899999971269,
+            "p95": 78.01759999983915
+          },
+          "cost_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        }
+      },
+      "memory": [
+        {
+          "elapsed_s": 0.01,
+          "processes": 2,
+          "working_mib": 448.48828125,
+          "private_mib": 957.53515625
+        },
+        {
+          "elapsed_s": 1.012,
+          "processes": 2,
+          "working_mib": 448.48828125,
+          "private_mib": 957.5390625
+        },
+        {
+          "elapsed_s": 2.013,
+          "processes": 2,
+          "working_mib": 448.4921875,
+          "private_mib": 957.5390625
+        },
+        {
+          "elapsed_s": 3.031,
+          "processes": 2,
+          "working_mib": 449.26953125,
+          "private_mib": 960.18359375
+        },
+        {
+          "elapsed_s": 4.044,
+          "processes": 2,
+          "working_mib": 445.859375,
+          "private_mib": 954.89453125
+        },
+        {
+          "elapsed_s": 5.052,
+          "processes": 2,
+          "working_mib": 445.86328125,
+          "private_mib": 954.89453125
+        },
+        {
+          "elapsed_s": 6.07,
+          "processes": 2,
+          "working_mib": 448.3125,
+          "private_mib": 957.53515625
+        },
+        {
+          "elapsed_s": 7.08,
+          "processes": 2,
+          "working_mib": 448.51953125,
+          "private_mib": 957.5390625
+        },
+        {
+          "elapsed_s": 8.091,
+          "processes": 2,
+          "working_mib": 445.8984375,
+          "private_mib": 954.89453125
+        },
+        {
+          "elapsed_s": 9.104,
+          "processes": 2,
+          "working_mib": 448.5390625,
+          "private_mib": 957.53515625
+        },
+        {
+          "elapsed_s": 10.111,
+          "processes": 2,
+          "working_mib": 448.54296875,
+          "private_mib": 957.5390625
+        },
+        {
+          "elapsed_s": 11.113,
+          "processes": 2,
+          "working_mib": 448.546875,
+          "private_mib": 957.5390625
+        },
+        {
+          "elapsed_s": 12.114,
+          "processes": 2,
+          "working_mib": 448.546875,
+          "private_mib": 957.54296875
+        },
+        {
+          "elapsed_s": 13.116,
+          "processes": 2,
+          "working_mib": 448.5625,
+          "private_mib": 957.5390625
+        },
+        {
+          "elapsed_s": 14.118,
+          "processes": 2,
+          "working_mib": 448.5625,
+          "private_mib": 957.5390625
+        },
+        {
+          "elapsed_s": 15.138,
+          "processes": 2,
+          "working_mib": 445.921875,
+          "private_mib": 954.89453125
+        },
+        {
+          "elapsed_s": 16.143,
+          "processes": 2,
+          "working_mib": 448.56640625,
+          "private_mib": 957.53515625
+        },
+        {
+          "elapsed_s": 17.162,
+          "processes": 2,
+          "working_mib": 445.93359375,
+          "private_mib": 957.54296875
+        },
+        {
+          "elapsed_s": 18.164,
+          "processes": 2,
+          "working_mib": 448.57421875,
+          "private_mib": 957.5390625
+        },
+        {
+          "elapsed_s": 19.169,
+          "processes": 2,
+          "working_mib": 445.9375,
+          "private_mib": 954.89453125
+        }
+      ],
+      "cpu_percent_of_host": {
+        "n": 19,
+        "p50": 8.479135479041926,
+        "p95": 11.116903827281666
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 6,
+        "p50": 0.0,
+        "p95": 0
+      }
+    },
+    {
+      "mode": "reaction",
+      "scenario": "vcam",
+      "source": "fixture",
+      "fixture": "reaction.jpg",
+      "fixture_sha256": "2bf7d498db5a0ef59759a8c3c697a35f4d3a214e11638317411b4932dba5cfe8",
+      "requested_size": "1280x720",
+      "fixture_rate": 30,
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "device": "Unity Video Capture"
+      },
+      "renderer": null,
+      "duration_s": 20.0,
+      "warmup_s": 5.0,
+      "failure": null,
+      "frames": {
+        "capture": {
+          "count": 326,
+          "per_second": 16.3,
+          "interval_ms": {
+            "n": 325,
+            "p50": 60.26700000074925,
+            "p95": 75.13170000038372
+          },
+          "cost_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "capture_to_render": {
+          "count": 326,
+          "per_second": 16.3,
+          "interval_ms": {
+            "n": 325,
+            "p50": 60.401099999580765,
+            "p95": 75.23849999961385
+          },
+          "cost_ms": {
+            "n": 326,
+            "p50": 57.52875000007407,
+            "p95": 72.37429999986489
+          }
+        },
+        "render": {
+          "count": 326,
+          "per_second": 16.3,
+          "interval_ms": {
+            "n": 325,
+            "p50": 60.40789999951812,
+            "p95": 75.20620000013878
+          },
+          "cost_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "send": {
+          "count": 325,
+          "per_second": 16.25,
+          "interval_ms": {
+            "n": 324,
+            "p50": 60.13549999988754,
+            "p95": 75.11080000040238
+          },
+          "cost_ms": {
+            "n": 325,
+            "p50": 0.037200000406301115,
+            "p95": 0.06979999943723669
+          }
+        }
+      },
+      "memory": [
+        {
+          "elapsed_s": 0.002,
+          "processes": 2,
+          "working_mib": 457.07421875,
+          "private_mib": 967.76953125
+        },
+        {
+          "elapsed_s": 1.041,
+          "processes": 2,
+          "working_mib": 455.78515625,
+          "private_mib": 965.1328125
+        },
+        {
+          "elapsed_s": 2.041,
+          "processes": 2,
+          "working_mib": 453.1484375,
+          "private_mib": 962.48046875
+        },
+        {
+          "elapsed_s": 3.081,
+          "processes": 2,
+          "working_mib": 455.7890625,
+          "private_mib": 965.125
+        },
+        {
+          "elapsed_s": 4.114,
+          "processes": 2,
+          "working_mib": 455.8046875,
+          "private_mib": 965.125
+        },
+        {
+          "elapsed_s": 5.152,
+          "processes": 2,
+          "working_mib": 455.8046875,
+          "private_mib": 965.125
+        },
+        {
+          "elapsed_s": 6.155,
+          "processes": 2,
+          "working_mib": 458.4375,
+          "private_mib": 967.765625
+        },
+        {
+          "elapsed_s": 7.156,
+          "processes": 2,
+          "working_mib": 453.19140625,
+          "private_mib": 962.4765625
+        },
+        {
+          "elapsed_s": 8.199,
+          "processes": 2,
+          "working_mib": 455.8359375,
+          "private_mib": 965.12890625
+        },
+        {
+          "elapsed_s": 9.235,
+          "processes": 2,
+          "working_mib": 455.8359375,
+          "private_mib": 965.1328125
+        },
+        {
+          "elapsed_s": 10.24,
+          "processes": 2,
+          "working_mib": 455.84375,
+          "private_mib": 965.1328125
+        },
+        {
+          "elapsed_s": 11.242,
+          "processes": 2,
+          "working_mib": 454.578125,
+          "private_mib": 965.12109375
+        },
+        {
+          "elapsed_s": 12.264,
+          "processes": 2,
+          "working_mib": 455.84765625,
+          "private_mib": 965.12109375
+        },
+        {
+          "elapsed_s": 13.31,
+          "processes": 2,
+          "working_mib": 455.859375,
+          "private_mib": 965.12890625
+        },
+        {
+          "elapsed_s": 14.332,
+          "processes": 2,
+          "working_mib": 455.86328125,
+          "private_mib": 965.13671875
+        },
+        {
+          "elapsed_s": 15.356,
+          "processes": 2,
+          "working_mib": 455.86328125,
+          "private_mib": 965.12890625
+        },
+        {
+          "elapsed_s": 16.4,
+          "processes": 2,
+          "working_mib": 453.30859375,
+          "private_mib": 965.12890625
+        },
+        {
+          "elapsed_s": 17.404,
+          "processes": 2,
+          "working_mib": 455.875,
+          "private_mib": 965.12890625
+        },
+        {
+          "elapsed_s": 18.412,
+          "processes": 2,
+          "working_mib": 455.69140625,
+          "private_mib": 965.12109375
+        },
+        {
+          "elapsed_s": 19.442,
+          "processes": 2,
+          "working_mib": 453.33984375,
+          "private_mib": 965.12890625
+        }
+      ],
+      "cpu_percent_of_host": {
+        "n": 19,
+        "p50": 9.359117860600195,
+        "p95": 12.98828125
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 6,
+        "p50": 0.0,
+        "p95": 0
+      }
+    },
+    {
+      "mode": "fog_mirror",
+      "scenario": "preview",
+      "source": "fixture",
+      "fixture": "fog_mirror.jpg",
+      "fixture_sha256": "4b5134daa4cb60465535239535f9f74c2842aba3aa5fd30bf04ef5678f93d87f",
+      "requested_size": "1280x720",
+      "fixture_rate": 30,
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "device": null
+      },
+      "renderer": "D3D11",
+      "duration_s": 20.0,
+      "warmup_s": 5.0,
+      "failure": null,
+      "frames": {
+        "capture": {
+          "count": 600,
+          "per_second": 30.0,
+          "interval_ms": {
+            "n": 599,
+            "p50": 33.34839999934047,
+            "p95": 40.62710000016523
+          },
+          "cost_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "capture_to_compose": {
+          "count": 591,
+          "per_second": 29.55,
+          "interval_ms": {
+            "n": 590,
+            "p50": 33.467600000221864,
+            "p95": 38.88199999983044
+          },
+          "cost_ms": {
+            "n": 591,
+            "p50": 22.174200000335986,
+            "p95": 47.88550000012037
+          }
+        },
+        "compose": {
+          "count": 591,
+          "per_second": 29.55,
+          "interval_ms": {
+            "n": 590,
+            "p50": 33.42465000014272,
+            "p95": 38.813399999526155
+          },
+          "cost_ms": {
+            "n": 591,
+            "p50": 14.057400000638154,
+            "p95": 20.614000000023225
+          }
+        },
+        "readback": {
+          "count": 591,
+          "per_second": 29.55,
+          "interval_ms": {
+            "n": 590,
+            "p50": 33.46299999975599,
+            "p95": 38.88890000052925
+          },
+          "cost_ms": {
+            "n": 591,
+            "p50": 6.69119999929535,
+            "p95": 11.980299999777344
+          }
+        },
+        "render": {
+          "count": 592,
+          "per_second": 29.6,
+          "interval_ms": {
+            "n": 591,
+            "p50": 33.4776999998212,
+            "p95": 39.6958999999697
+          },
+          "cost_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        }
+      },
+      "memory": [
+        {
+          "elapsed_s": 0.001,
+          "processes": 2,
+          "working_mib": 290.390625,
+          "private_mib": 799.66015625
+        },
+        {
+          "elapsed_s": 1.003,
+          "processes": 2,
+          "working_mib": 295.69140625,
+          "private_mib": 804.94921875
+        },
+        {
+          "elapsed_s": 2.004,
+          "processes": 2,
+          "working_mib": 295.69921875,
+          "private_mib": 804.953125
+        },
+        {
+          "elapsed_s": 3.005,
+          "processes": 2,
+          "working_mib": 295.71484375,
+          "private_mib": 804.94140625
+        },
+        {
+          "elapsed_s": 4.023,
+          "processes": 2,
+          "working_mib": 295.7265625,
+          "private_mib": 804.94140625
+        },
+        {
+          "elapsed_s": 5.037,
+          "processes": 2,
+          "working_mib": 295.72265625,
+          "private_mib": 804.91015625
+        },
+        {
+          "elapsed_s": 6.04,
+          "processes": 2,
+          "working_mib": 295.73828125,
+          "private_mib": 804.91796875
+        },
+        {
+          "elapsed_s": 7.044,
+          "processes": 2,
+          "working_mib": 295.7578125,
+          "private_mib": 804.9140625
+        },
+        {
+          "elapsed_s": 8.044,
+          "processes": 2,
+          "working_mib": 293.125,
+          "private_mib": 802.2734375
+        },
+        {
+          "elapsed_s": 9.054,
+          "processes": 2,
+          "working_mib": 295.78515625,
+          "private_mib": 804.921875
+        },
+        {
+          "elapsed_s": 10.074,
+          "processes": 2,
+          "working_mib": 295.7890625,
+          "private_mib": 804.921875
+        },
+        {
+          "elapsed_s": 11.074,
+          "processes": 2,
+          "working_mib": 292.3046875,
+          "private_mib": 802.28125
+        },
+        {
+          "elapsed_s": 12.076,
+          "processes": 2,
+          "working_mib": 292.91796875,
+          "private_mib": 802.27734375
+        },
+        {
+          "elapsed_s": 13.079,
+          "processes": 2,
+          "working_mib": 295.82421875,
+          "private_mib": 804.921875
+        },
+        {
+          "elapsed_s": 14.087,
+          "processes": 2,
+          "working_mib": 295.8359375,
+          "private_mib": 804.921875
+        },
+        {
+          "elapsed_s": 15.107,
+          "processes": 2,
+          "working_mib": 295.84375,
+          "private_mib": 804.91796875
+        },
+        {
+          "elapsed_s": 16.12,
+          "processes": 2,
+          "working_mib": 298.49609375,
+          "private_mib": 807.56640625
+        },
+        {
+          "elapsed_s": 17.13,
+          "processes": 2,
+          "working_mib": 295.86328125,
+          "private_mib": 804.91796875
+        },
+        {
+          "elapsed_s": 18.146,
+          "processes": 2,
+          "working_mib": 303.1328125,
+          "private_mib": 812.65234375
+        },
+        {
+          "elapsed_s": 19.15,
+          "processes": 2,
+          "working_mib": 295.89453125,
+          "private_mib": 804.94921875
+        }
+      ],
+      "cpu_percent_of_host": {
+        "n": 19,
+        "p50": 17.021756723107575,
+        "p95": 22.558304540967388
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 6,
+        "p50": 9.0,
+        "p95": 11
+      }
+    },
+    {
+      "mode": "fog_mirror",
+      "scenario": "vcam",
+      "source": "fixture",
+      "fixture": "fog_mirror.jpg",
+      "fixture_sha256": "4b5134daa4cb60465535239535f9f74c2842aba3aa5fd30bf04ef5678f93d87f",
+      "requested_size": "1280x720",
+      "fixture_rate": 30,
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "device": "Unity Video Capture"
+      },
+      "renderer": "D3D11",
+      "duration_s": 20.0,
+      "warmup_s": 5.0,
+      "failure": null,
+      "frames": {
+        "capture": {
+          "count": 600,
+          "per_second": 30.0,
+          "interval_ms": {
+            "n": 599,
+            "p50": 33.346700000038254,
+            "p95": 34.20890000052168
+          },
+          "cost_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "capture_to_compose": {
+          "count": 599,
+          "per_second": 29.95,
+          "interval_ms": {
+            "n": 598,
+            "p50": 33.25700000004872,
+            "p95": 37.56020000037097
+          },
+          "cost_ms": {
+            "n": 599,
+            "p50": 21.6710000004241,
+            "p95": 31.55700000024808
+          }
+        },
+        "compose": {
+          "count": 599,
+          "per_second": 29.95,
+          "interval_ms": {
+            "n": 598,
+            "p50": 33.238450000226294,
+            "p95": 37.52319999966858
+          },
+          "cost_ms": {
+            "n": 599,
+            "p50": 13.429799999357783,
+            "p95": 17.26079999934882
+          }
+        },
+        "readback": {
+          "count": 599,
+          "per_second": 29.95,
+          "interval_ms": {
+            "n": 598,
+            "p50": 33.24595000003683,
+            "p95": 37.573499999780324
+          },
+          "cost_ms": {
+            "n": 599,
+            "p50": 6.581900000128371,
+            "p95": 8.762899999965157
+          }
+        },
+        "render": {
+          "count": 599,
+          "per_second": 29.95,
+          "interval_ms": {
+            "n": 598,
+            "p50": 33.245350000015605,
+            "p95": 37.7809999999954
+          },
+          "cost_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "send": {
+          "count": 599,
+          "per_second": 29.95,
+          "interval_ms": {
+            "n": 598,
+            "p50": 33.179699999891454,
+            "p95": 37.53780000079132
+          },
+          "cost_ms": {
+            "n": 599,
+            "p50": 0.07270000060088933,
+            "p95": 0.14099999953032238
+          }
+        }
+      },
+      "memory": [
+        {
+          "elapsed_s": 0.009,
+          "processes": 2,
+          "working_mib": 302.7734375,
+          "private_mib": 811.73046875
+        },
+        {
+          "elapsed_s": 1.027,
+          "processes": 2,
+          "working_mib": 302.7890625,
+          "private_mib": 811.73046875
+        },
+        {
+          "elapsed_s": 2.031,
+          "processes": 2,
+          "working_mib": 302.796875,
+          "private_mib": 811.734375
+        },
+        {
+          "elapsed_s": 3.043,
+          "processes": 2,
+          "working_mib": 302.8203125,
+          "private_mib": 811.73828125
+        },
+        {
+          "elapsed_s": 4.043,
+          "processes": 2,
+          "working_mib": 302.83203125,
+          "private_mib": 811.734375
+        },
+        {
+          "elapsed_s": 5.043,
+          "processes": 2,
+          "working_mib": 302.82421875,
+          "private_mib": 811.70703125
+        },
+        {
+          "elapsed_s": 6.043,
+          "processes": 2,
+          "working_mib": 302.8359375,
+          "private_mib": 811.70703125
+        },
+        {
+          "elapsed_s": 7.063,
+          "processes": 2,
+          "working_mib": 302.84765625,
+          "private_mib": 811.69921875
+        },
+        {
+          "elapsed_s": 8.072,
+          "processes": 2,
+          "working_mib": 302.86328125,
+          "private_mib": 811.69921875
+        },
+        {
+          "elapsed_s": 9.076,
+          "processes": 2,
+          "working_mib": 302.875,
+          "private_mib": 811.703125
+        },
+        {
+          "elapsed_s": 10.097,
+          "processes": 2,
+          "working_mib": 302.88671875,
+          "private_mib": 811.69921875
+        },
+        {
+          "elapsed_s": 11.1,
+          "processes": 2,
+          "working_mib": 302.90234375,
+          "private_mib": 814.34765625
+        },
+        {
+          "elapsed_s": 12.101,
+          "processes": 2,
+          "working_mib": 305.45703125,
+          "private_mib": 814.34375
+        },
+        {
+          "elapsed_s": 13.102,
+          "processes": 2,
+          "working_mib": 302.91796875,
+          "private_mib": 811.69921875
+        },
+        {
+          "elapsed_s": 14.107,
+          "processes": 2,
+          "working_mib": 302.9296875,
+          "private_mib": 811.703125
+        },
+        {
+          "elapsed_s": 15.111,
+          "processes": 2,
+          "working_mib": 302.9453125,
+          "private_mib": 811.703125
+        },
+        {
+          "elapsed_s": 16.125,
+          "processes": 2,
+          "working_mib": 302.95703125,
+          "private_mib": 811.6953125
+        },
+        {
+          "elapsed_s": 17.125,
+          "processes": 2,
+          "working_mib": 302.96484375,
+          "private_mib": 811.6953125
+        },
+        {
+          "elapsed_s": 18.127,
+          "processes": 2,
+          "working_mib": 302.9765625,
+          "private_mib": 811.70703125
+        },
+        {
+          "elapsed_s": 19.127,
+          "processes": 2,
+          "working_mib": 302.15234375,
+          "private_mib": 814.15625
+        }
+      ],
+      "cpu_percent_of_host": {
+        "n": 19,
+        "p50": 18.65234375,
+        "p95": 22.4609375
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 6,
+        "p50": 9.5,
+        "p95": 14
+      }
+    },
+    {
+      "mode": "christmas_tree",
+      "scenario": "preview",
+      "source": "fixture",
+      "fixture": "christmas_tree.jpg",
+      "fixture_sha256": "c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b",
+      "requested_size": "1280x720",
+      "fixture_rate": 30,
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "device": ""
+      },
+      "renderer": null,
+      "duration_s": 20.0,
+      "warmup_s": 5.0,
+      "failure": null,
+      "frames": {
+        "capture": {
+          "count": 600,
+          "per_second": 30.0,
+          "interval_ms": {
+            "n": 599,
+            "p50": 33.35190000052535,
+            "p95": 34.44810000019061
+          },
+          "cost_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "input_jpeg": {
+          "count": 600,
+          "per_second": 30.0,
+          "interval_ms": {
+            "n": 599,
+            "p50": 33.440999999584164,
+            "p95": 35.739599999942584
+          },
+          "cost_ms": {
+            "n": 600,
+            "p50": 3.2455999999001506,
+            "p95": 4.832000000533299
+          }
+        },
+        "render": {
+          "count": 586,
+          "per_second": 29.3,
+          "interval_ms": {
+            "n": 585,
+            "p50": 32.2000000001843,
+            "p95": 70.79999999981368
+          },
+          "cost_ms": {
+            "n": 586,
+            "p50": 5.7000000001862645,
+            "p95": 42.90000000037253
+          }
+        },
+        "unique": {
+          "count": 584,
+          "per_second": 29.2,
+          "interval_ms": {
+            "n": 583,
+            "p50": 32.200000000187856,
+            "p95": 71.10000000055905
+          },
+          "cost_ms": {
+            "n": 584,
+            "p50": 7.5,
+            "p95": 45.700000000186265
+          }
+        }
+      },
+      "memory": [
+        {
+          "elapsed_s": 0.021,
+          "processes": 3,
+          "working_mib": 844.16796875,
+          "private_mib": 1222.71484375
+        },
+        {
+          "elapsed_s": 1.021,
+          "processes": 3,
+          "working_mib": 852.51171875,
+          "private_mib": 1229.81640625
+        },
+        {
+          "elapsed_s": 2.05,
+          "processes": 3,
+          "working_mib": 860.96875,
+          "private_mib": 1238.34375
+        },
+        {
+          "elapsed_s": 3.05,
+          "processes": 3,
+          "working_mib": 871.953125,
+          "private_mib": 1252.7734375
+        },
+        {
+          "elapsed_s": 4.053,
+          "processes": 3,
+          "working_mib": 872.51171875,
+          "private_mib": 1249.671875
+        },
+        {
+          "elapsed_s": 5.053,
+          "processes": 3,
+          "working_mib": 887.57421875,
+          "private_mib": 1264.68359375
+        },
+        {
+          "elapsed_s": 6.056,
+          "processes": 3,
+          "working_mib": 893.8515625,
+          "private_mib": 1270.53515625
+        },
+        {
+          "elapsed_s": 7.083,
+          "processes": 3,
+          "working_mib": 901.34765625,
+          "private_mib": 1278.2109375
+        },
+        {
+          "elapsed_s": 8.085,
+          "processes": 3,
+          "working_mib": 913.390625,
+          "private_mib": 1289.453125
+        },
+        {
+          "elapsed_s": 9.088,
+          "processes": 3,
+          "working_mib": 932.3515625,
+          "private_mib": 1308.61328125
+        },
+        {
+          "elapsed_s": 10.116,
+          "processes": 3,
+          "working_mib": 944.38671875,
+          "private_mib": 1320.5078125
+        },
+        {
+          "elapsed_s": 11.117,
+          "processes": 3,
+          "working_mib": 958.6015625,
+          "private_mib": 1334.01953125
+        },
+        {
+          "elapsed_s": 12.12,
+          "processes": 3,
+          "working_mib": 961.41796875,
+          "private_mib": 1337.8125
+        },
+        {
+          "elapsed_s": 13.151,
+          "processes": 3,
+          "working_mib": 970.0859375,
+          "private_mib": 1347.62890625
+        },
+        {
+          "elapsed_s": 14.153,
+          "processes": 3,
+          "working_mib": 973.8359375,
+          "private_mib": 1348.57421875
+        },
+        {
+          "elapsed_s": 15.153,
+          "processes": 3,
+          "working_mib": 982.86328125,
+          "private_mib": 1357.44140625
+        },
+        {
+          "elapsed_s": 16.154,
+          "processes": 3,
+          "working_mib": 985.984375,
+          "private_mib": 1362.6484375
+        },
+        {
+          "elapsed_s": 17.183,
+          "processes": 3,
+          "working_mib": 937.8828125,
+          "private_mib": 1316.03125
+        },
+        {
+          "elapsed_s": 18.183,
+          "processes": 3,
+          "working_mib": 949.19921875,
+          "private_mib": 1328.48046875
+        },
+        {
+          "elapsed_s": 19.186,
+          "processes": 3,
+          "working_mib": 971.4609375,
+          "private_mib": 1350.546875
+        }
+      ],
+      "cpu_percent_of_host": {
+        "n": 19,
+        "p50": 23.659490279162508,
+        "p95": 26.509481037924132
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 5,
+        "p50": 20,
+        "p95": 22
+      }
+    },
+    {
+      "mode": "christmas_tree",
+      "scenario": "vcam",
+      "source": "fixture",
+      "fixture": "christmas_tree.jpg",
+      "fixture_sha256": "c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b",
+      "requested_size": "1280x720",
+      "fixture_rate": 30,
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "device": "Unity Video Capture"
+      },
+      "renderer": null,
+      "duration_s": 20.0,
+      "warmup_s": 5.0,
+      "failure": null,
+      "frames": {
+        "capture": {
+          "count": 599,
+          "per_second": 29.95,
+          "interval_ms": {
+            "n": 598,
+            "p50": 33.32930000078704,
+            "p95": 34.82389999953739
+          },
+          "cost_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "hand": {
+          "count": 492,
+          "per_second": 24.6,
+          "interval_ms": {
+            "n": 491,
+            "p50": 40.269699999953446,
+            "p95": 47.33970000052068
+          },
+          "cost_ms": {
+            "n": 492,
+            "p50": 38.19595000049958,
+            "p95": 44.95390000010957
+          }
+        },
+        "input_jpeg": {
+          "count": 600,
+          "per_second": 30.0,
+          "interval_ms": {
+            "n": 599,
+            "p50": 33.4448000003249,
+            "p95": 35.98749999946449
+          },
+          "cost_ms": {
+            "n": 600,
+            "p50": 3.2955500005300564,
+            "p95": 5.106500000692904
+          }
+        },
+        "jpeg": {
+          "count": 428,
+          "per_second": 21.4,
+          "interval_ms": {
+            "n": 427,
+            "p50": 38.70000000018692,
+            "p95": 84.89999999944331
+          },
+          "cost_ms": {
+            "n": 428,
+            "p50": 21.0,
+            "p95": 31
+          }
+        },
+        "pose": {
+          "count": 157,
+          "per_second": 7.85,
+          "interval_ms": {
+            "n": 156,
+            "p50": 124.17749999985972,
+            "p95": 153.25800000027812
+          },
+          "cost_ms": {
+            "n": 157,
+            "p50": 19.47219999965455,
+            "p95": 24.928400000135298
+          }
+        },
+        "render": {
+          "count": 500,
+          "per_second": 25.0,
+          "interval_ms": {
+            "n": 499,
+            "p50": 36.70000000018625,
+            "p95": 77.70000000018662
+          },
+          "cost_ms": {
+            "n": 500,
+            "p50": 6.149999999906868,
+            "p95": 47.90000000037253
+          }
+        },
+        "segment": {
+          "count": 223,
+          "per_second": 11.15,
+          "interval_ms": {
+            "n": 222,
+            "p50": 84.39954999948895,
+            "p95": 116.63620000035735
+          },
+          "cost_ms": {
+            "n": 223,
+            "p50": 5.060600000433624,
+            "p95": 8.050499999626481
+          }
+        },
+        "send": {
+          "count": 427,
+          "per_second": 21.35,
+          "interval_ms": {
+            "n": 426,
+            "p50": 37.21785000016098,
+            "p95": 91.21619999950781
+          },
+          "cost_ms": {
+            "n": 427,
+            "p50": 0.11360000007698545,
+            "p95": 0.282599999991362
+          }
+        },
+        "unique": {
+          "count": 500,
+          "per_second": 25.0,
+          "interval_ms": {
+            "n": 499,
+            "p50": 36.70000000018625,
+            "p95": 77.70000000018662
+          },
+          "cost_ms": {
+            "n": 500,
+            "p50": 14.600000000093132,
+            "p95": 66.29999999981374
+          }
+        }
+      },
+      "memory": [
+        {
+          "elapsed_s": 0.003,
+          "processes": 3,
+          "working_mib": 869.64453125,
+          "private_mib": 1253.1484375
+        },
+        {
+          "elapsed_s": 1.005,
+          "processes": 3,
+          "working_mib": 883.2890625,
+          "private_mib": 1267.71875
+        },
+        {
+          "elapsed_s": 2.019,
+          "processes": 3,
+          "working_mib": 890.87890625,
+          "private_mib": 1275.40234375
+        },
+        {
+          "elapsed_s": 3.019,
+          "processes": 3,
+          "working_mib": 900.8515625,
+          "private_mib": 1284.11328125
+        },
+        {
+          "elapsed_s": 4.022,
+          "processes": 3,
+          "working_mib": 902.3515625,
+          "private_mib": 1284.41796875
+        },
+        {
+          "elapsed_s": 5.033,
+          "processes": 3,
+          "working_mib": 914.94140625,
+          "private_mib": 1298.65234375
+        },
+        {
+          "elapsed_s": 6.037,
+          "processes": 3,
+          "working_mib": 911.5,
+          "private_mib": 1293.5234375
+        },
+        {
+          "elapsed_s": 7.045,
+          "processes": 3,
+          "working_mib": 917.921875,
+          "private_mib": 1301.43359375
+        },
+        {
+          "elapsed_s": 8.045,
+          "processes": 3,
+          "working_mib": 935.7734375,
+          "private_mib": 1318.921875
+        },
+        {
+          "elapsed_s": 9.05,
+          "processes": 3,
+          "working_mib": 948.21875,
+          "private_mib": 1329.44140625
+        },
+        {
+          "elapsed_s": 10.066,
+          "processes": 3,
+          "working_mib": 952.33984375,
+          "private_mib": 1332.8515625
+        },
+        {
+          "elapsed_s": 11.066,
+          "processes": 3,
+          "working_mib": 970.9921875,
+          "private_mib": 1352.2265625
+        },
+        {
+          "elapsed_s": 12.07,
+          "processes": 3,
+          "working_mib": 972.1015625,
+          "private_mib": 1352.7734375
+        },
+        {
+          "elapsed_s": 13.085,
+          "processes": 3,
+          "working_mib": 992.8046875,
+          "private_mib": 1372.78125
+        },
+        {
+          "elapsed_s": 14.099,
+          "processes": 3,
+          "working_mib": 1003.046875,
+          "private_mib": 1382.953125
+        },
+        {
+          "elapsed_s": 15.101,
+          "processes": 3,
+          "working_mib": 1008.4609375,
+          "private_mib": 1389.09765625
+        },
+        {
+          "elapsed_s": 16.103,
+          "processes": 3,
+          "working_mib": 957.2734375,
+          "private_mib": 1340.890625
+        },
+        {
+          "elapsed_s": 17.105,
+          "processes": 3,
+          "working_mib": 963.53125,
+          "private_mib": 1349.3828125
+        },
+        {
+          "elapsed_s": 18.118,
+          "processes": 3,
+          "working_mib": 959.2890625,
+          "private_mib": 1344.5234375
+        },
+        {
+          "elapsed_s": 19.125,
+          "processes": 3,
+          "working_mib": 968.421875,
+          "private_mib": 1353.328125
+        }
+      ],
+      "cpu_percent_of_host": {
+        "n": 19,
+        "p50": 26.959719463753686,
+        "p95": 30.414334577114403
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 6,
+        "p50": 20.0,
+        "p95": 26
+      }
+    },
+    {
+      "mode": "snowman",
+      "scenario": "preview",
+      "source": "fixture",
+      "fixture": "snowman.jpg",
+      "fixture_sha256": "2bf7d498db5a0ef59759a8c3c697a35f4d3a214e11638317411b4932dba5cfe8",
+      "requested_size": "1280x720",
+      "fixture_rate": 30,
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "device": ""
+      },
+      "renderer": null,
+      "duration_s": 20.0,
+      "warmup_s": 5.0,
+      "failure": null,
+      "frames": {
+        "capture": {
+          "count": 600,
+          "per_second": 30.0,
+          "interval_ms": {
+            "n": 599,
+            "p50": 33.3479000000807,
+            "p95": 34.14100000009057
+          },
+          "cost_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "input_jpeg": {
+          "count": 600,
+          "per_second": 30.0,
+          "interval_ms": {
+            "n": 599,
+            "p50": 33.316300000478805,
+            "p95": 35.940300000220304
+          },
+          "cost_ms": {
+            "n": 600,
+            "p50": 3.381099999842263,
+            "p95": 5.631199999697856
+          }
+        },
+        "render": {
+          "count": 599,
+          "per_second": 29.95,
+          "interval_ms": {
+            "n": 598,
+            "p50": 32.59999999962915,
+            "p95": 47.79999999981399
+          },
+          "cost_ms": {
+            "n": 599,
+            "p50": 6.8999999994412065,
+            "p95": 10.5
+          }
+        },
+        "unique": {
+          "count": 599,
+          "per_second": 29.95,
+          "interval_ms": {
+            "n": 598,
+            "p50": 32.59999999962915,
+            "p95": 47.79999999981399
+          },
+          "cost_ms": {
+            "n": 599,
+            "p50": 20.299999999813735,
+            "p95": 32.5
+          }
+        }
+      },
+      "memory": [
+        {
+          "elapsed_s": 0.004,
+          "processes": 3,
+          "working_mib": 910.1171875,
+          "private_mib": 1287.9140625
+        },
+        {
+          "elapsed_s": 1.004,
+          "processes": 3,
+          "working_mib": 924.0390625,
+          "private_mib": 1299.85546875
+        },
+        {
+          "elapsed_s": 2.009,
+          "processes": 3,
+          "working_mib": 941.4765625,
+          "private_mib": 1318.55078125
+        },
+        {
+          "elapsed_s": 3.037,
+          "processes": 3,
+          "working_mib": 956.0234375,
+          "private_mib": 1334.46484375
+        },
+        {
+          "elapsed_s": 4.038,
+          "processes": 3,
+          "working_mib": 949.71484375,
+          "private_mib": 1326.5234375
+        },
+        {
+          "elapsed_s": 5.042,
+          "processes": 3,
+          "working_mib": 959.21875,
+          "private_mib": 1336.73828125
+        },
+        {
+          "elapsed_s": 6.07,
+          "processes": 3,
+          "working_mib": 971.484375,
+          "private_mib": 1348.0078125
+        },
+        {
+          "elapsed_s": 7.074,
+          "processes": 3,
+          "working_mib": 991.30078125,
+          "private_mib": 1369.11328125
+        },
+        {
+          "elapsed_s": 8.1,
+          "processes": 3,
+          "working_mib": 1004.10546875,
+          "private_mib": 1381.78125
+        },
+        {
+          "elapsed_s": 9.103,
+          "processes": 3,
+          "working_mib": 1028.4921875,
+          "private_mib": 1406.734375
+        },
+        {
+          "elapsed_s": 10.104,
+          "processes": 3,
+          "working_mib": 1049.32421875,
+          "private_mib": 1427.3359375
+        },
+        {
+          "elapsed_s": 11.104,
+          "processes": 3,
+          "working_mib": 1085.34765625,
+          "private_mib": 1464.890625
+        },
+        {
+          "elapsed_s": 12.107,
+          "processes": 3,
+          "working_mib": 1087.55859375,
+          "private_mib": 1466.37109375
+        },
+        {
+          "elapsed_s": 13.137,
+          "processes": 3,
+          "working_mib": 1108.41796875,
+          "private_mib": 1487.9609375
+        },
+        {
+          "elapsed_s": 14.137,
+          "processes": 3,
+          "working_mib": 1111.87109375,
+          "private_mib": 1490.8515625
+        },
+        {
+          "elapsed_s": 15.143,
+          "processes": 3,
+          "working_mib": 1132.9765625,
+          "private_mib": 1511.83984375
+        },
+        {
+          "elapsed_s": 16.171,
+          "processes": 3,
+          "working_mib": 1087.8203125,
+          "private_mib": 1468.73828125
+        },
+        {
+          "elapsed_s": 17.174,
+          "processes": 3,
+          "working_mib": 1107.5,
+          "private_mib": 1488.04296875
+        },
+        {
+          "elapsed_s": 18.174,
+          "processes": 3,
+          "working_mib": 1114.29296875,
+          "private_mib": 1496.80078125
+        },
+        {
+          "elapsed_s": 19.204,
+          "processes": 3,
+          "working_mib": 1121.35546875,
+          "private_mib": 1501.25390625
+        }
+      ],
+      "cpu_percent_of_host": {
+        "n": 19,
+        "p50": 24.4140625,
+        "p95": 28.138241525423727
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 5,
+        "p50": 23,
+        "p95": 24
+      }
+    },
+    {
+      "mode": "snowman",
+      "scenario": "vcam",
+      "source": "fixture",
+      "fixture": "snowman.jpg",
+      "fixture_sha256": "2bf7d498db5a0ef59759a8c3c697a35f4d3a214e11638317411b4932dba5cfe8",
+      "requested_size": "1280x720",
+      "fixture_rate": 30,
+      "device": {
+        "width": 1280,
+        "height": 720,
+        "device": "Unity Video Capture"
+      },
+      "renderer": null,
+      "duration_s": 20.0,
+      "warmup_s": 5.0,
+      "failure": null,
+      "frames": {
+        "capture": {
+          "count": 600,
+          "per_second": 30.0,
+          "interval_ms": {
+            "n": 599,
+            "p50": 33.35199999946781,
+            "p95": 34.76229999978386
+          },
+          "cost_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "input_jpeg": {
+          "count": 600,
+          "per_second": 30.0,
+          "interval_ms": {
+            "n": 599,
+            "p50": 33.30779999942024,
+            "p95": 35.9323000002405
+          },
+          "cost_ms": {
+            "n": 600,
+            "p50": 3.279949999978271,
+            "p95": 5.101999999169493
+          }
+        },
+        "jpeg": {
+          "count": 532,
+          "per_second": 26.6,
+          "interval_ms": {
+            "n": 531,
+            "p50": 35.00000000000014,
+            "p95": 58.2999999998135
+          },
+          "cost_ms": {
+            "n": 532,
+            "p50": 19.299999999813735,
+            "p95": 29.100000000558794
+          }
+        },
+        "render": {
+          "count": 588,
+          "per_second": 29.4,
+          "interval_ms": {
+            "n": 587,
+            "p50": 34.200000000183195,
+            "p95": 46.499999999999986
+          },
+          "cost_ms": {
+            "n": 588,
+            "p50": 8.399999999906868,
+            "p95": 13.299999999813735
+          }
+        },
+        "send": {
+          "count": 533,
+          "per_second": 26.65,
+          "interval_ms": {
+            "n": 532,
+            "p50": 34.741200000098615,
+            "p95": 61.67809999988094
+          },
+          "cost_ms": {
+            "n": 533,
+            "p50": 0.14199999986885814,
+            "p95": 0.2673999997568899
+          }
+        },
+        "unique": {
+          "count": 588,
+          "per_second": 29.4,
+          "interval_ms": {
+            "n": 587,
+            "p50": 34.200000000183195,
+            "p95": 46.499999999999986
+          },
+          "cost_ms": {
+            "n": 588,
+            "p50": 9.900000000372529,
+            "p95": 31.5
+          }
+        }
+      },
+      "memory": [
+        {
+          "elapsed_s": 0.0,
+          "processes": 3,
+          "working_mib": 983.85546875,
+          "private_mib": 1377.13671875
+        },
+        {
+          "elapsed_s": 1.015,
+          "processes": 3,
+          "working_mib": 1015.6875,
+          "private_mib": 1406.5859375
+        },
+        {
+          "elapsed_s": 2.015,
+          "processes": 3,
+          "working_mib": 1008.3671875,
+          "private_mib": 1400.765625
+        },
+        {
+          "elapsed_s": 3.018,
+          "processes": 3,
+          "working_mib": 1023.4765625,
+          "private_mib": 1415.74609375
+        },
+        {
+          "elapsed_s": 4.018,
+          "processes": 3,
+          "working_mib": 1038.94140625,
+          "private_mib": 1432.1171875
+        },
+        {
+          "elapsed_s": 5.019,
+          "processes": 3,
+          "working_mib": 1052.5859375,
+          "private_mib": 1446.29296875
+        },
+        {
+          "elapsed_s": 6.045,
+          "processes": 3,
+          "working_mib": 1087.33984375,
+          "private_mib": 1481.3203125
+        },
+        {
+          "elapsed_s": 7.048,
+          "processes": 3,
+          "working_mib": 1118.29296875,
+          "private_mib": 1511.47265625
+        },
+        {
+          "elapsed_s": 8.048,
+          "processes": 3,
+          "working_mib": 1127.84375,
+          "private_mib": 1520.04296875
+        },
+        {
+          "elapsed_s": 9.049,
+          "processes": 3,
+          "working_mib": 1128.68359375,
+          "private_mib": 1519.46484375
+        },
+        {
+          "elapsed_s": 10.052,
+          "processes": 3,
+          "working_mib": 1153.6953125,
+          "private_mib": 1546.30859375
+        },
+        {
+          "elapsed_s": 11.07,
+          "processes": 3,
+          "working_mib": 1184.3359375,
+          "private_mib": 1576.76171875
+        },
+        {
+          "elapsed_s": 12.079,
+          "processes": 3,
+          "working_mib": 1206.85546875,
+          "private_mib": 1599.62109375
+        },
+        {
+          "elapsed_s": 13.082,
+          "processes": 3,
+          "working_mib": 1243.3515625,
+          "private_mib": 1634.46484375
+        },
+        {
+          "elapsed_s": 14.082,
+          "processes": 3,
+          "working_mib": 1249.12890625,
+          "private_mib": 1644.93359375
+        },
+        {
+          "elapsed_s": 15.082,
+          "processes": 3,
+          "working_mib": 1285.19921875,
+          "private_mib": 1678.96875
+        },
+        {
+          "elapsed_s": 16.083,
+          "processes": 3,
+          "working_mib": 1235.5390625,
+          "private_mib": 1628.4765625
+        },
+        {
+          "elapsed_s": 17.083,
+          "processes": 3,
+          "working_mib": 1252.08984375,
+          "private_mib": 1647.80859375
+        },
+        {
+          "elapsed_s": 18.087,
+          "processes": 3,
+          "working_mib": 1273.48046875,
+          "private_mib": 1667.82421875
+        },
+        {
+          "elapsed_s": 19.087,
+          "processes": 3,
+          "working_mib": 1270.95703125,
+          "private_mib": 1667.59765625
+        }
+      ],
+      "cpu_percent_of_host": {
+        "n": 19,
+        "p50": 28.90625,
+        "p95": 31.44862288135594
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 5,
+        "p50": 26,
+        "p95": 28
+      }
+    }
+  ],
+  "notes": "Runtime base v0.3.0 with v0.3.1 instrumentation. One moving-image run per case, fixture varies by mode. Inference and stage timing coverage varies by case."
+}

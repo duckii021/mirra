@@ -21,12 +21,17 @@ mà không cần Qt WebEngine. Việc bỏ hoàn toàn Python vẫn đang để 
 
 - [x] Chạy MediaPipe native, tách nhận diện khỏi trình duyệt và hỗ trợ chụm
   5 đầu ngón hướng vào webcam. Đây là bản Python hiện tại.
-- [ ] Tạo benchmark lặp lại được cho Christmas Tree.
-  Đo khi chưa thấy người, có cây, kéo đồ, bật đèn và phát Camera Ảo.
-  Dùng cùng đầu vào 720p, sau đó thử 1080p và màn hình 250% scale.
+- [x] Tạo benchmark lặp lại được cho cả bốn mode và hai đầu ra.
+  Xem [cách chạy và đọc số đo](docs/benchmarks/README.md).
+- [ ] Mở rộng các ca Christmas Tree và Snowman để kiểm tra khi không có
+  người, khi kéo đồ và khi bật đèn hoặc làm tan tuyết. Thử thêm ở 1080p
+  và trên màn hình 250% scale.
 - [ ] Ghi FPS hình mới, thời gian khung hình p50/p95, độ trễ từ camera tới
   đầu ra, CPU, GPU và RAM của cả cây tiến trình. Theo dõi RAM ít nhất 10 phút.
   Tách số đo webcam thật và nguồn mô phỏng.
+- [x] Đo 10 phút với Christmas Tree Preview bằng nguồn mô phỏng. Báo cáo
+  ghi mức RAM tăng giữa phút đầu và cuối cùng các quãng gián đoạn vẽ.
+  Đo lại khi cửa sổ luôn hiển thị và kiểm tra các vòng mở/đóng để xác định nguyên nhân.
 
 Mốc cũ trước khi tối ưu cành cây, 720p với ảnh người mô phỏng, chưa gồm cửa sổ điều khiển
 
@@ -37,9 +42,8 @@ Mốc cũ trước khi tối ưu cành cây, 720p với ảnh người mô phỏ
 
 ### Cách đo và lưu bằng chứng
 
-- [ ] Thêm `tools/benchmark_christmas_tree.py` theo cách tổ chức của
-  `tools/benchmark_fog.py`. Lưu kết quả tổng hợp trong `docs/benchmarks/`.
-  Ghi commit, engine, CPU, GPU, driver, độ phân giải, FPS thực của nguồn và scale.
+- [x] Dùng `tools/benchmark_modes.py` và lưu mốc v0.3.1 trong
+  `docs/benchmarks/`. Ghi commit nền, phần cứng, độ phân giải và tốc độ nguồn.
 - [ ] Chạy từng engine riêng. Làm nóng 15 giây, đo 60 giây mỗi cảnh, lặp 3 lần.
   So sánh trung vị giữa các lượt. Dùng cùng video mẫu và cùng chuỗi cử chỉ.
   Kiểm tra thêm webcam thật để phát hiện độ trễ do driver.

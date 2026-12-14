@@ -2,7 +2,11 @@
 
 [Lộ trình chuyển dần sang Rust và GPU native](TODO.md)
 
-Phiên bản **0.3.0** — [Tải bản Windows portable](https://github.com/duckii021/mirra/releases/tag/v0.3.0) · [Changelog](CHANGELOG.md).
+[Cách đo FPS, CPU, GPU và RAM cho cả bốn mode](docs/benchmarks/README.md)
+
+**v0.3.1** bổ sung công cụ và số liệu benchmark trước khi chuyển sang Rust. [Kết quả đo](docs/benchmarks/v0.3.1.md) · [Changelog](CHANGELOG.md).
+
+Bản Windows portable hiện có là **v0.3.0**. [Tải bản portable](https://github.com/duckii021/mirra/releases/tag/v0.3.0).
 
 Từ v0.1.2, Mirra dùng **PySide6 + Qt Quick** cho toàn bộ giao diện, thay thế Tk.
 Xem [giao diện Qt và cách kiểm tra](docs/qt-ui.md).
