@@ -2,6 +2,10 @@
 
 [Lộ trình chuyển dần sang Rust và GPU native](TODO.md)
 
+**Rust Core v0.4.0 đang thử nghiệm riêng trên Windows x64.** Xem
+[cách build và chạy](native/README.md) và [số đo hiệu năng](docs/benchmarks/v0.4.0.md).
+Giao diện Qt và bốn mode hiện tại vẫn dùng engine cũ.
+
 [Cách đo FPS, CPU, GPU và RAM cho cả bốn mode](docs/benchmarks/README.md)
 
 **v0.3.1** bổ sung công cụ và số liệu benchmark trước khi chuyển sang Rust. [Kết quả đo](docs/benchmarks/v0.3.1.md) · [Changelog](CHANGELOG.md).

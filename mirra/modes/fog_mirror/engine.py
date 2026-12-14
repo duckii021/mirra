@@ -17,6 +17,7 @@ from mirra.core.ipc import configure_stdio_utf8, emit, start_stdin_listener
 from mirra.core.models import ensure_models
 from mirra.core.paths import get_app_dir
 from .config import ConfigStore, FogConfig, validate_patch
+from .preview import Preview
 from .protocol import decode_command
 from .settings import MODEL_URLS, WINDOW_TITLE
 
@@ -182,7 +183,7 @@ class Worker:
                 print('Virtual camera unavailable; Preview only: ' + str(error), flush=True)
         self.event('running_vcam' if self.vcam else 'running_preview', width=width, height=height,
                    device=self.vcam.device if self.vcam else None)
-        cv2.namedWindow(WINDOW_TITLE, cv2.WINDOW_NORMAL | cv2.WINDOW_KEEPRATIO)
+        cv2.namedWindow(WINDOW_TITLE, cv2.WINDOW_NORMAL | cv2.WINDOW_FREERATIO)
         scale = min(1., 960 / width, 600 / height)
         cv2.resizeWindow(WINDOW_TITLE, round(width * scale), round(height * scale))
 
@@ -190,6 +191,7 @@ class Worker:
         from .gestures import GestureEngine
         self.initialize()
         gestures = GestureEngine()
+        display = Preview()
         prior_capture = prior_inference = -1
         samples = []
         start = last_inference = last_telemetry = time.monotonic()
@@ -230,7 +232,7 @@ class Worker:
                     self._skeleton(preview, hands)
                 cv2.putText(preview, f'Fog | hands {len(hands)} | GPU {self.renderer.gpu.readback_ms:.1f}ms',
                             (16, 30), cv2.FONT_HERSHEY_SIMPLEX, .6, (240, 240, 240), 1, cv2.LINE_AA)
-            cv2.imshow(WINDOW_TITLE, preview)
+            display.show(WINDOW_TITLE, preview)
             key = cv2.pollKey() & 0xff
             if key in (ord('q'), 27) or window_closed(WINDOW_TITLE): break
             if key == 32: self.manual_until = now + .5

@@ -2,6 +2,8 @@
 
 [Kết quả mốc v0.3.1 ở 720p](v0.3.1.md)
 
+[Kết quả Rust Core v0.4.0](v0.4.0.md) · [Cách đo worker Rust độc lập](../../native/README.md#đo-hiệu-năng)
+
 Chạy từ thư mục gốc bằng Python trong `.venv` trên Windows. Công cụ mở
 từng worker của Mirra lần lượt và dùng driver camera ảo thật khi đo `vcam`.
 Đóng các chương trình đang dùng camera hoặc driver trước khi chạy.

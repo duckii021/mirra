@@ -1,0 +1,317 @@
+{
+  "version": "0.4.0",
+  "date": "2026-12-14",
+  "os": "Windows 11 x64 build 26300",
+  "gpu": "Intel UHD Graphics",
+  "tracking": "all",
+  "runs": [
+    {
+      "run": "mirra040",
+      "case": "fixture-1080-unity",
+      "size": "1920x1080",
+      "source": "image",
+      "image_sha256": "c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b",
+      "warmup_s": 5,
+      "duration_s": 60,
+      "fps": 29.983333333333334,
+      "preview_fps": 29.983333333333334,
+      "unity_requests_fps": 29.983333333333334,
+      "interval_ms": {
+        "n": 1799,
+        "p50": 33.3411,
+        "p95": 37.9657
+      },
+      "capture_to_submit_ms": {
+        "n": 1799,
+        "p50": 22.087200000000003,
+        "p95": 26.9131
+      },
+      "cpu_percent_of_host": {
+        "n": 239,
+        "p50": 6.243811134525276,
+        "p95": 9.738862605852551
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 21,
+        "p50": 19,
+        "p95": 21
+      },
+      "peak_working_mib": 747.4140625,
+      "frames_over_50ms": 1
+    },
+    {
+      "run": "mirra040",
+      "case": "fixture-preview",
+      "size": "1280x720",
+      "source": "image",
+      "image_sha256": "c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b",
+      "warmup_s": 5,
+      "duration_s": 20,
+      "fps": 30.0,
+      "preview_fps": 30.0,
+      "unity_requests_fps": 0.0,
+      "interval_ms": {
+        "n": 600,
+        "p50": 33.33155,
+        "p95": 33.9912
+      },
+      "capture_to_submit_ms": {
+        "n": 600,
+        "p50": 5.3909,
+        "p95": 5.948799999999999
+      },
+      "cpu_percent_of_host": {
+        "n": 79,
+        "p50": 4.291395745905167,
+        "p95": 5.457431287410677
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 8,
+        "p50": 5.0,
+        "p95": 6
+      },
+      "peak_working_mib": 652.4140625,
+      "frames_over_50ms": 0
+    },
+    {
+      "run": "mirra040",
+      "case": "fixture-unity",
+      "size": "1280x720",
+      "source": "image",
+      "image_sha256": "c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b",
+      "warmup_s": 5,
+      "duration_s": 20,
+      "fps": 30.0,
+      "preview_fps": 30.0,
+      "unity_requests_fps": 30.0,
+      "interval_ms": {
+        "n": 600,
+        "p50": 33.31935,
+        "p95": 34.7393
+      },
+      "capture_to_submit_ms": {
+        "n": 600,
+        "p50": 8.5684,
+        "p95": 9.778500000000001
+      },
+      "cpu_percent_of_host": {
+        "n": 79,
+        "p50": 4.672385766478103,
+        "p95": 5.853240803605398
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 8,
+        "p50": 10.0,
+        "p95": 11
+      },
+      "peak_working_mib": 720.5390625,
+      "frames_over_50ms": 0
+    },
+    {
+      "run": "mirra040",
+      "case": "webcam-preview",
+      "size": "1280x720",
+      "source": "webcam 0",
+      "image_sha256": null,
+      "warmup_s": 5,
+      "duration_s": 20,
+      "fps": 29.9,
+      "preview_fps": 29.9,
+      "unity_requests_fps": 0.0,
+      "interval_ms": {
+        "n": 598,
+        "p50": 33.434349999999995,
+        "p95": 35.3455
+      },
+      "capture_to_submit_ms": {
+        "n": 598,
+        "p50": 9.40925,
+        "p95": 16.493299999999998
+      },
+      "cpu_percent_of_host": {
+        "n": 79,
+        "p50": 7.018913557563012,
+        "p95": 10.139612923326172
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 7,
+        "p50": 6,
+        "p95": 7
+      },
+      "peak_working_mib": 668.90234375,
+      "frames_over_50ms": 0
+    },
+    {
+      "run": "mirra040",
+      "case": "webcam-unity",
+      "size": "1280x720",
+      "source": "webcam 0",
+      "image_sha256": null,
+      "warmup_s": 5,
+      "duration_s": 20,
+      "fps": 29.9,
+      "preview_fps": 29.9,
+      "unity_requests_fps": 29.9,
+      "interval_ms": {
+        "n": 598,
+        "p50": 33.897149999999996,
+        "p95": 37.834199999999996
+      },
+      "capture_to_submit_ms": {
+        "n": 598,
+        "p50": 14.134799999999998,
+        "p95": 21.4383
+      },
+      "cpu_percent_of_host": {
+        "n": 79,
+        "p50": 7.795726714191329,
+        "p95": 10.916928140922824
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 8,
+        "p50": 10.5,
+        "p95": 13
+      },
+      "peak_working_mib": 733.484375,
+      "frames_over_50ms": 0
+    },
+    {
+      "run": "mirra040-final",
+      "case": "fixture-preview",
+      "exe_sha256": "c260a40f945b427061a2a66b26a9805e915ebe88c422211186f20d591f1a21e1",
+      "size": "1280x720",
+      "source": "image",
+      "image_sha256": "c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b",
+      "warmup_s": 5,
+      "duration_s": 20,
+      "fps": 30.0,
+      "preview_fps": 0.0,
+      "unity_requests_fps": 0.0,
+      "interval_ms": {
+        "n": 600,
+        "p50": 33.34175,
+        "p95": 34.402
+      },
+      "capture_to_submit_ms": {
+        "n": 600,
+        "p50": 4.1718,
+        "p95": 4.9592
+      },
+      "cpu_percent_of_host": {
+        "n": 79,
+        "p50": 5.4467711889400094,
+        "p95": 7.406132524678604
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 8,
+        "p50": 3.5,
+        "p95": 5
+      },
+      "peak_working_mib": 659.01953125,
+      "frames_over_50ms": 0
+    },
+    {
+      "run": "mirra040-final",
+      "case": "fixture-unity",
+      "exe_sha256": "c260a40f945b427061a2a66b26a9805e915ebe88c422211186f20d591f1a21e1",
+      "size": "1280x720",
+      "source": "image",
+      "image_sha256": "c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b",
+      "warmup_s": 5,
+      "duration_s": 20,
+      "fps": 30.0,
+      "preview_fps": 30.0,
+      "unity_requests_fps": 30.0,
+      "interval_ms": {
+        "n": 600,
+        "p50": 33.29405,
+        "p95": 34.4886
+      },
+      "capture_to_submit_ms": {
+        "n": 600,
+        "p50": 23.69185,
+        "p95": 24.7325
+      },
+      "cpu_percent_of_host": {
+        "n": 79,
+        "p50": 4.682126791260435,
+        "p95": 6.628722465981288
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 8,
+        "p50": 9.5,
+        "p95": 10
+      },
+      "peak_working_mib": 725.69140625,
+      "frames_over_50ms": 0
+    },
+    {
+      "run": "mirra040-final",
+      "case": "webcam-preview",
+      "size": "1280x720",
+      "source": "webcam 0",
+      "image_sha256": null,
+      "warmup_s": 5,
+      "duration_s": 20,
+      "fps": 29.45,
+      "preview_fps": 29.45,
+      "unity_requests_fps": 0.0,
+      "interval_ms": {
+        "n": 589,
+        "p50": 33.3971,
+        "p95": 36.110099999999996
+      },
+      "capture_to_submit_ms": {
+        "n": 589,
+        "p50": 11.9169,
+        "p95": 24.6053
+      },
+      "cpu_percent_of_host": {
+        "n": 79,
+        "p50": 8.959246106565821,
+        "p95": 13.594630311128844
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 7,
+        "p50": 25,
+        "p95": 26
+      },
+      "peak_working_mib": 672.66796875,
+      "frames_over_50ms": 5
+    },
+    {
+      "run": "mirra040-final",
+      "case": "webcam-unity",
+      "size": "1280x720",
+      "source": "webcam 0",
+      "image_sha256": null,
+      "warmup_s": 5,
+      "duration_s": 20,
+      "fps": 29.8,
+      "preview_fps": 3.35,
+      "unity_requests_fps": 29.8,
+      "interval_ms": {
+        "n": 596,
+        "p50": 33.4096,
+        "p95": 39.2029
+      },
+      "capture_to_submit_ms": {
+        "n": 596,
+        "p50": 16.054450000000003,
+        "p95": 25.6085
+      },
+      "cpu_percent_of_host": {
+        "n": 79,
+        "p50": 7.802285248486798,
+        "p95": 17.477559125083935
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 7,
+        "p50": 9,
+        "p95": 10
+      },
+      "peak_working_mib": 739.37109375,
+      "frames_over_50ms": 3
+    }
+  ]
+}

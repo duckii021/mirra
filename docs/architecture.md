@@ -12,6 +12,11 @@ chạy worker; CLI gọi `run_cli()` của mode được chọn.
 | `mirra/platform` | Tích hợp riêng với hệ điều hành, hiện có driver Windows |
 | `mirra/ui` | Shell, sidebar, thiết lập webcam, logs, theme và worker |
 | `mirra/modes/<id>` | Metadata, thuật toán, hiệu chỉnh và UI riêng của mode |
+| `native/` | Worker Rust độc lập cho webcam, nhận diện, dựng hình DX12 và UnityCapture |
+
+[Rust Core v0.4.0](../native/README.md) có điểm vào riêng ở
+`native/src/main.rs`. Qt chưa gọi worker này. Bản build của core nằm trong
+`dist-native/MirraCore`, tách khỏi gói ứng dụng hiện hành.
 
 `core` không import mode hoặc UI. Registry chỉ import metadata nhẹ, không import
 CustomTkinter, OpenCV hoặc MediaPipe. Các entry point nạp engine/view theo nhu cầu.
