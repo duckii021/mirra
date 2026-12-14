@@ -6,7 +6,7 @@ use crate::{
 use anyhow::{ensure, Context, Result};
 use serde_json::json;
 use std::{
-    sync::{Arc, Condvar, Mutex},
+    sync::{atomic::Ordering, Arc, Condvar, Mutex},
     thread::{self, JoinHandle},
     time::{Duration, Instant},
 };
@@ -22,6 +22,7 @@ struct Latest {
     frame: Option<Arc<Frame>>,
     error: Option<String>,
     stop: bool,
+    recovering: bool,
 }
 #[derive(Default)]
 struct Shared {
@@ -30,7 +31,10 @@ struct Shared {
 }
 impl Shared {
     fn publish(&self, frame: Arc<Frame>) {
-        self.latest.lock().unwrap().frame = Some(frame);
+        let mut state = self.latest.lock().unwrap();
+        state.frame = Some(frame);
+        state.recovering = false;
+        drop(state);
         self.wake.notify_all();
     }
     fn wait(&self, min_id: u64) -> Option<Arc<Frame>> {
@@ -124,6 +128,9 @@ impl Pipeline {
         );
         Ok(state.frame.clone())
     }
+    pub fn recovering(&self) -> bool {
+        self.shared.latest.lock().unwrap().recovering
+    }
     pub fn diagnostics(&self) -> serde_json::Value {
         let mut out = json!({});
         for (kind, slot) in &self.samples {
@@ -185,23 +192,56 @@ fn fit_image(source: image::DynamicImage, (w, h): (u32, u32)) -> Vec<u8> {
 }
 fn capture(shared: &Shared, config: &Config) -> Result<()> {
     let (w, h) = config.size;
-    let session;
+    let mut session = None;
+    let mut link = String::new();
     let mut cam = None;
     let mut image = None;
     if let Some(path) = &config.image {
         image = Some(fit_image(image::open(path)?, config.size));
     } else {
-        session = camera::Session::start()?;
-        let devices = session.devices()?;
+        let active = camera::Session::start()?;
+        let devices = active.devices()?;
         let device = devices
             .get(config.camera)
             .context("Unknown camera. Use --list")?;
+        link = camera::identity(device)?;
         cam = Some(camera::Camera::open(device, config.size)?);
+        session = Some(active);
     }
     let mut pool: Vec<Arc<Frame>> = vec![];
     let mut deadline = Instant::now();
     let mut id = 0;
+    let mut last_frame = Instant::now();
+    let mut recovering = false;
     while !shared.latest.lock().unwrap().stop {
+        if let Some(session) = &session {
+            if cam.is_none() {
+                let state = shared.latest.lock().unwrap();
+                let (state, _) = shared
+                    .wake
+                    .wait_timeout_while(state, Duration::from_secs(1), |s| !s.stop)
+                    .unwrap();
+                if state.stop {
+                    break;
+                }
+                drop(state);
+                // Never switch to another camera if Windows renumbers devices.
+                let Ok(devices) = session.devices() else {
+                    continue;
+                };
+                let Some(device) = devices
+                    .iter()
+                    .find(|d| camera::identity(d).is_ok_and(|id| id.eq_ignore_ascii_case(&link)))
+                else {
+                    continue;
+                };
+                let Ok(reopened) = camera::Camera::open(device, config.size) else {
+                    continue;
+                };
+                cam = Some(reopened);
+                last_frame = Instant::now();
+            }
+        }
         // Capture, render and inference may hold different frames. Reuse a slot
         // only after all readers have dropped their references.
         let index = pool
@@ -217,9 +257,32 @@ fn capture(shared: &Shared, config: &Config) -> Result<()> {
                 pool.len() - 1
             });
         let frame = Arc::get_mut(&mut pool[index]).unwrap();
-        if let Some(cam) = &cam {
-            if !cam.read(&mut frame.bgra)? {
-                continue;
+        if let Some(input) = &cam {
+            frame.pixel_aspect = input.pixel_aspect;
+            frame.bgra.resize((w * h * 4) as usize, 0);
+            let read = if config.reopen.swap(false, Ordering::Relaxed) {
+                Err(anyhow::anyhow!("Worker requested camera restart"))
+            } else {
+                input.read(&mut frame.bgra)
+            };
+            match read {
+                Ok(true) => last_frame = Instant::now(),
+                Ok(false) if last_frame.elapsed() < Duration::from_secs(2) => continue,
+                failure => {
+                    if !recovering {
+                        recovering = true;
+                        let mut state = shared.latest.lock().unwrap();
+                        state.frame = None;
+                        state.recovering = true;
+                        drop(state);
+                        let reason = failure
+                            .err()
+                            .map_or_else(|| "No samples".to_string(), |e| e.to_string());
+                        crate::emit(json!({"type":"camera_disconnected","reason":reason}));
+                    }
+                    cam = None;
+                    continue;
+                }
             }
         } else if let Some(src) = &image {
             thread::sleep(deadline.saturating_duration_since(Instant::now()));
@@ -231,6 +294,10 @@ fn capture(shared: &Shared, config: &Config) -> Result<()> {
         frame.id = id;
         frame.stamp = Instant::now();
         shared.publish(pool[index].clone());
+        if recovering {
+            recovering = false;
+            crate::emit(json!({"type":"camera_reconnected","id":id,"width":w,"height":h}));
+        }
     }
     Ok(())
 }
@@ -254,6 +321,19 @@ fn slide(src: &[u8], out: &mut [u8], width: usize, shift: i32) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn recovery_ends_on_a_new_frame() {
+        let shared = Shared::default();
+        shared.latest.lock().unwrap().recovering = true;
+        shared.publish(Arc::new(Frame {
+            id: 21,
+            pixel_aspect: (1, 1),
+            stamp: Instant::now(),
+            bgra: vec![],
+        }));
+        assert!(!shared.latest.lock().unwrap().recovering);
+        assert_eq!(shared.wait(21).unwrap().id, 21);
+    }
     #[test]
     fn newest_wins() {
         let shared = Shared::default();

@@ -15,11 +15,17 @@ Giữ toàn bộ dữ liệu [v0.3.1](docs/benchmarks/v0.3.1.md) để so sánh.
   Bật riêng từng detector và tách nhận diện khỏi vòng vẽ.
 - [x] Kiểm tra webcam và DirectShow trên Windows 11. Ghi
   [số đo Rust Core](docs/benchmarks/v0.4.0.md) và giữ bản Qt song song.
-- [ ] Trước khi phát hành, kiểm tra trên Windows 10 x64 và máy sạch,
-  mất thiết bị, đổi DPI, thu nhỏ và khôi phục, nhận hình trong Zoom/Discord.
-- [ ] Chạy liên tục 10 phút, xem mức tăng bộ nhớ và khoảng khung p95.
-  Kiểm tra driver chậm, gỡ camera khi chạy và phục hồi thiết bị.
-  Đo chi phí đọc GPU về CPU trước khi cân nhắc đọc bất đồng bộ.
+- [x] Đọc GPU bất đồng bộ với một buffer, đo riêng thời gian gửi Unity.
+- [x] [Đo 10 phút với Unity](docs/benchmarks/v0.4.0-soak.md), ghi bộ nhớ
+  riêng, working set và số handle theo phút.
+- [ ] Đo lại 10 phút khi Preview hiển thị liên tục.
+- [x] Tự tìm lại đúng webcam khi mất luồng ảnh. Kiểm tra bằng thao tác
+  đóng và mở lại webcam qua worker.
+- [ ] Rút và cắm lại webcam USB thật, kiểm tra driver chậm, đổi DPI,
+  thu nhỏ và khôi phục cửa sổ trong khi phát.
+- [ ] Trước khi phát hành, thử ZIP trên Windows 10 x64 và máy sạch,
+  kiểm tra hình nhận trong Discord và Zoom qua Unity Video Capture.
+- [ ] Chỉ tạo tag và GitHub Release v0.4.0 sau khi hoàn tất kiểm tra.
 
 ## v0.5.0 · Chuyển bốn mode
 

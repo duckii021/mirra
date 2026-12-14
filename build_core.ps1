@@ -1,4 +1,5 @@
 # Build the standalone Windows x64 worker alongside the existing Qt package.
+param([switch]$CreateZip)
 $ErrorActionPreference = 'Stop'
 $cargo = Get-Command cargo.exe -ErrorAction SilentlyContinue
 if (-not $cargo) {
@@ -25,3 +26,34 @@ foreach ($resource in @(
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $resource) -Destination $models -Force
 }
 Write-Output "Mirra Core: $dest\mirra-core.exe"
+
+if ($CreateZip) {
+    $version = (Select-String -LiteralPath $manifest -Pattern '^version = "([^"]+)"$').Matches[0].Groups[1].Value
+    $zip = Join-Path $PSScriptRoot "dist-native\MirraCore-$version-windows-x64.zip"
+    $mp = Join-Path $PSScriptRoot '.venv\Lib\site-packages\mediapipe-1.3.0.dist-info\licenses'
+    # Explicit entries keep local configs, captures and old build files out of the package.
+    $files = [ordered]@{
+        'mirra-core.exe' = (Join-Path $dest 'mirra-core.exe')
+        'libmediapipe.dll' = (Join-Path $dest 'libmediapipe.dll')
+        'README.md' = (Join-Path $PSScriptRoot 'native\README.md')
+        'LICENSE' = (Join-Path $PSScriptRoot 'LICENSE')
+        'licenses/mediapipe/LICENSE' = (Join-Path $mp 'LICENSE')
+        'licenses/mediapipe/NOTICE' = (Join-Path $mp 'NOTICE')
+    }
+    foreach ($name in @('face_landmarker.task','hand_landmarker.task','pose_landmarker_lite.task','selfie_segmenter_landscape.tflite')) {
+        $files["models/$name"] = Join-Path $models $name
+    }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    if (Test-Path -LiteralPath $zip) { throw "Archive already exists: $zip" }
+    $archive = [IO.Compression.ZipFile]::Open($zip, 'Create')
+    try {
+        foreach ($entry in $files.GetEnumerator()) {
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $entry.Value, "MirraCore/$($entry.Key)") | Out-Null
+        }
+    } finally {
+        $archive.Dispose()
+    }
+    $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+    "$hash  $([IO.Path]::GetFileName($zip))" | Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
+    Write-Output "$zip $hash"
+}

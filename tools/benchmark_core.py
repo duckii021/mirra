@@ -5,12 +5,28 @@ import hashlib
 import json
 import os
 import platform
+import statistics
 import subprocess
 import threading
 import time
 from pathlib import Path
 
 from benchmark_modes import ROOT, sample_gpu, series
+
+
+def memory_windows(samples: list[tuple], warmup: int, duration: int) -> list[dict]:
+    """Report per-minute medians so a high-water mark is not mistaken for a leak."""
+    result = []
+    for offset in range(0, duration, 60):
+        group = [s for s in samples if offset <= s[0] - warmup < offset + 60]
+        if group:
+            result.append({
+                "start_s": offset, "n": len(group),
+                "working_mib": round(statistics.median(s[2] for s in group), 2),
+                "private_mib": round(statistics.median(s[3] for s in group), 2),
+                "handles": round(statistics.median(s[4] for s in group)),
+            })
+    return result
 
 
 def measure(args: argparse.Namespace) -> dict:
@@ -58,11 +74,14 @@ def measure(args: argparse.Namespace) -> dict:
         if not ready.wait(timeout=25) or not any(e["type"].startswith("running_") for e in events):
             raise RuntimeError(f"Worker did not start: {events[-2:]}")
         started = time.perf_counter()
+        next_report = 60
         if args.ffmpeg:
             receiver = subprocess.Popen([
                 str(args.ffmpeg), "-nostdin", "-loglevel", "error", "-f", "dshow",
+                # The DirectShow default buffer barely fits one 720p BGR frame.
+                "-rtbufsize", "32M",
                 "-video_size", args.size, "-framerate", "30", "-i", "video=Unity Video Capture",
-                "-f", "null", "-",
+                "-fps_mode", "passthrough", "-f", "null", "-",
             ])
         if args.gpu:
             threading.Thread(target=read_gpu, daemon=True).start()
@@ -70,10 +89,17 @@ def measure(args: argparse.Namespace) -> dict:
             elapsed = time.perf_counter() - started
             if elapsed > end + 10:
                 raise TimeoutError("Worker failed to stop")
+            if receiver is not None and receiver.poll() is not None:
+                raise RuntimeError("DirectShow receiver exited early")
             if args.warmup <= elapsed < end:
                 cpu = worker.cpu_times()
                 memory = worker.memory_info()
-                samples.append((elapsed, cpu.user + cpu.system, memory.rss / 1024**2))
+                samples.append((elapsed, cpu.user + cpu.system, memory.rss / 1024**2,
+                                memory.private / 1024**2, worker.num_handles()))
+                if elapsed - args.warmup >= next_report:
+                    print(f"{next_report}s: working={samples[-1][2]:.1f} MiB, "
+                          f"private={samples[-1][3]:.1f} MiB", flush=True)
+                    next_report += 60
             time.sleep(.25)
         reader.join(timeout=3)
         if process.returncode or not events or events[-1]["type"] != "stopped":
@@ -87,12 +113,17 @@ def measure(args: argparse.Namespace) -> dict:
         process.stdout.close()
 
     frames = [e for e in events if e["type"] == "frame" and args.warmup <= e["timestamp"] < end]
+    exports = [e for e in events if e["type"] == "export" and args.warmup <= e["timestamp"] < end]
+    requests = [e for e in (exports or frames) if e.get("requested")]
     cpu = [100 * (b[1] - a[1]) / ((b[0] - a[0]) * (os.cpu_count() or 1))
            for a, b in zip(samples, samples[1:])]
-    if not frames or not samples or (args.vcam and not any(f["requested"] for f in frames)):
+    if not frames or not samples or (args.vcam and not requests):
         raise RuntimeError("Missing frames or UnityCapture receiver")
+    if frames[-1]["timestamp"] < end - .5 or samples[-1][0] < end - .75:
+        raise RuntimeError(f"Incomplete benchmark duration: last frame {frames[-1]['timestamp']:.2f}s, "
+                           f"last memory sample {samples[-1][0]:.2f}s, expected {end}s")
     preview_count = sum(f["preview"] for f in frames)
-    request_count = sum(f["requested"] for f in frames)
+    request_count = len(requests)
     return {
         "host": {"os": platform.platform(), "logical_cpus": os.cpu_count()},
         "exe_sha256": hashlib.sha256(args.exe.read_bytes()).hexdigest(),
@@ -107,6 +138,14 @@ def measure(args: argparse.Namespace) -> dict:
         "preview_continuous": preview_count == len(frames),
         "interval_ms": series([f["interval_ms"] for f in frames]),
         "capture_to_submit_ms": series([f["capture_to_submit_ms"] for f in frames]),
+        "readback_ms": series([e["readback_ms"] for e in exports]),
+        "capture_to_send_ms": series([e["capture_to_send_ms"] for e in exports]),
+        "unity_request_interval_ms": series([(b["timestamp"] - a["timestamp"]) * 1000
+                                             for a, b in zip(requests, requests[1:])]),
+        "minute_samples": memory_windows(samples, args.warmup, args.seconds),
+        "peak_private_mib": max(s[3] for s in samples),
+        "max_interval_ms": max(f["interval_ms"] for f in frames),
+        "interruptions": sum(e["type"] == "camera_disconnected" for e in events),
         "cpu_percent_of_host": series(cpu), "gpu_busiest_engine_percent": series(gpu),
         "peak_working_mib": max(s[2] for s in samples),
         "frames_over_50ms": sum(f["interval_ms"] > 50 for f in frames),

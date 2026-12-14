@@ -1,6 +1,12 @@
 use crate::unity;
 use anyhow::{ensure, Context, Result};
-use std::sync::Arc;
+use std::{
+    sync::{
+        mpsc::{self, Receiver, TryRecvError},
+        Arc,
+    },
+    time::Instant,
+};
 use wgpu::*;
 use winit::window::Window;
 
@@ -99,8 +105,22 @@ pub struct Gpu {
     vivid: Pass,
     preview: Pass,
     readback: Option<Buffer>,
+    pending: Option<Pending>,
     pitch: u32,
     minimized: bool,
+    resize_pending: bool,
+}
+struct Pending {
+    result: Receiver<Result<(), BufferAsyncError>>,
+    submitted: Instant,
+    captured: Instant,
+    id: u64,
+}
+pub struct Export {
+    pub id: u64,
+    pub requested: bool,
+    pub readback_ms: f64,
+    pub capture_to_send_ms: f64,
 }
 impl Gpu {
     pub async fn new(window: Arc<Window>, (width, height): (u32, u32), flip: bool) -> Result<Self> {
@@ -171,23 +191,89 @@ impl Gpu {
             preview,
             pitch,
             readback: None,
+            pending: None,
             minimized: false,
+            resize_pending: false,
         })
     }
     pub fn resize(&mut self, w: u32, h: u32) {
         self.minimized = w == 0 || h == 0;
-        if !self.minimized {
+        if !self.minimized && (w, h) != (self.config.width, self.config.height) {
             self.config.width = w;
             self.config.height = h;
-            self.surface.configure(&self.device, &self.config);
+            self.resize_pending = true;
         }
+    }
+    fn surface_frame(&mut self) -> Result<Option<SurfaceTexture>> {
+        if self.minimized {
+            return Ok(None);
+        }
+        // Coalesce interactive resize events to at most one swapchain rebuild per frame.
+        if self.resize_pending {
+            self.surface.configure(&self.device, &self.config);
+            self.resize_pending = false;
+        }
+        match self.surface.get_current_texture() {
+            Ok(frame) => Ok(Some(frame)),
+            Err(SurfaceError::Lost | SurfaceError::Outdated) => {
+                self.resize_pending = true;
+                Ok(None)
+            }
+            Err(SurfaceError::Timeout) => Ok(None),
+            Err(e) => Err(e.into()),
+        }
+    }
+    pub fn clear_preview(&mut self) -> Result<()> {
+        let Some(frame) = self.surface_frame()? else {
+            return Ok(());
+        };
+        let view = frame.texture.create_view(&Default::default());
+        let mut encoder = self.device.create_command_encoder(&Default::default());
+        drop(encoder.begin_render_pass(&RenderPassDescriptor {
+            color_attachments: &[Some(RenderPassColorAttachment {
+                view: &view,
+                resolve_target: None,
+                ops: Operations {
+                    load: LoadOp::Clear(Color::BLACK),
+                    store: StoreOp::Store,
+                },
+            })],
+            ..Default::default()
+        }));
+        self.queue.submit([encoder.finish()]);
+        frame.present();
+        Ok(())
+    }
+    pub fn pending(&self) -> bool {
+        self.pending.is_some()
+    }
+    pub fn poll_export(&mut self, sender: &mut unity::Sender) -> Result<Option<Export>> {
+        let Some(pending) = &self.pending else {
+            return Ok(None);
+        };
+        let _ = self.device.poll(Maintain::Poll);
+        match pending.result.try_recv() {
+            Err(TryRecvError::Empty) => return Ok(None),
+            other => other??,
+        }
+        let pending = self.pending.take().unwrap();
+        let readback_ms = pending.submitted.elapsed().as_secs_f64() * 1000.;
+        let buffer = self.readback.as_ref().unwrap();
+        let result = sender.send(&buffer.slice(..).get_mapped_range(), self.pitch as usize);
+        buffer.unmap();
+        Ok(Some(Export {
+            id: pending.id,
+            requested: result?,
+            readback_ms,
+            capture_to_send_ms: pending.captured.elapsed().as_secs_f64() * 1000.,
+        }))
     }
     pub fn render(
         &mut self,
         frame: &crate::pipeline::Frame,
         vivid: bool,
         sender: Option<&mut unity::Sender>,
-    ) -> Result<(bool, bool)> {
+    ) -> Result<bool> {
         let size = self.input.size();
         let bgra = &frame.bgra;
         ensure!(
@@ -203,19 +289,7 @@ impl Gpu {
             },
             size,
         );
-        let surface = if self.minimized {
-            None
-        } else {
-            match self.surface.get_current_texture() {
-                Ok(frame) => Some(frame),
-                Err(SurfaceError::Lost | SurfaceError::Outdated) => {
-                    self.surface.configure(&self.device, &self.config);
-                    None
-                }
-                Err(SurfaceError::Timeout) => None,
-                Err(e) => return Err(e.into()),
-            }
-        };
+        let surface = self.surface_frame()?;
         let mut encoder = self.device.create_command_encoder(&Default::default());
         let aspect = size.width as f32 / size.height as f32;
         let (x, y) = frame.pixel_aspect;
@@ -224,17 +298,14 @@ impl Gpu {
         if let Some(frame) = &surface {
             self.preview.draw(&mut encoder, &frame.texture, aspect);
         }
-        let export = match sender {
-            Some(s) => {
-                if s.ready()? {
-                    Some(s)
-                } else {
-                    None
-                }
-            }
-            _ => None,
-        };
-        if export.is_some() {
+        // One staging buffer bounds memory. Skip exports while the GPU is
+        // behind instead of blocking Preview or accumulating stale frames.
+        let export = !self.pending()
+            && match sender {
+                Some(s) => s.ready()?,
+                None => false,
+            };
+        if export {
             let buffer = self.readback.get_or_insert_with(|| {
                 self.device.create_buffer(&BufferDescriptor {
                     label: None,
@@ -255,25 +326,29 @@ impl Gpu {
                 size,
             );
         }
+        let submitted = Instant::now();
         self.queue.submit([encoder.finish()]);
         let presented = surface.is_some();
         if let Some(frame) = surface {
             frame.present();
         }
-        let mut requested = false;
-        if let (Some(s), Some(buffer)) = (export, &self.readback) {
+        if export {
+            let buffer = self.readback.as_ref().unwrap();
             let slice = buffer.slice(..);
-            let (tx, rx) = std::sync::mpsc::channel();
+            let (tx, result) = mpsc::sync_channel(1);
             slice.map_async(MapMode::Read, move |result| {
                 let _ = tx.send(result);
             });
-            let _ = self.device.poll(Maintain::Wait);
-            rx.recv()??;
-            let result = s.send(&slice.get_mapped_range(), self.pitch as usize);
-            buffer.unmap();
-            requested = result?;
+            self.pending = Some(Pending {
+                result,
+                submitted,
+                captured: frame.stamp,
+                id: frame.id,
+            });
+        } else if self.pending.is_none() {
+            self.readback = None;
         }
-        Ok((presented, requested))
+        Ok(presented)
     }
 }
 

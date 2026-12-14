@@ -1,0 +1,385 @@
+{
+  "soak-600": {
+    "host": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "logical_cpus": 16
+    },
+    "exe_sha256": "4f1613ffb2104670356a60403004eaacb23159ce31569c975c84e215a693ad64",
+    "worker": {
+      "device": "Unity Video Capture",
+      "gpu": "Intel(R) UHD Graphics",
+      "height": 720,
+      "pixel_aspect": [
+        1,
+        1
+      ],
+      "type": "running_vcam",
+      "version": "0.4.0",
+      "vivid": false,
+      "width": 1280
+    },
+    "size": "1280x720",
+    "tracking": "all",
+    "source": "image",
+    "image_sha256": "c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b",
+    "warmup_s": 15,
+    "duration_s": 600,
+    "fps": 29.998333333333335,
+    "preview_fps": 2.64,
+    "unity_requests_fps": 29.848333333333333,
+    "preview_continuous": false,
+    "interval_ms": {
+      "n": 17999,
+      "p50": 33.3344,
+      "p95": 35.757400000000004
+    },
+    "capture_to_submit_ms": {
+      "n": 17999,
+      "p50": 11.095799999999999,
+      "p95": 17.821
+    },
+    "readback_ms": {
+      "n": 17909,
+      "p50": 5.1243,
+      "p95": 15.4988
+    },
+    "capture_to_send_ms": {
+      "n": 17909,
+      "p50": 17.4578,
+      "p95": 31.4771
+    },
+    "unity_request_interval_ms": {
+      "n": 17908,
+      "p50": 33.349099999995246,
+      "p95": 43.46989999999096
+    },
+    "minute_samples": [
+      {
+        "start_s": 0,
+        "n": 240,
+        "working_mib": 702.69,
+        "private_mib": 686.36,
+        "handles": 665
+      },
+      {
+        "start_s": 60,
+        "n": 239,
+        "working_mib": 710.42,
+        "private_mib": 690.43,
+        "handles": 807
+      },
+      {
+        "start_s": 120,
+        "n": 239,
+        "working_mib": 709.17,
+        "private_mib": 688.66,
+        "handles": 782
+      },
+      {
+        "start_s": 180,
+        "n": 240,
+        "working_mib": 708.26,
+        "private_mib": 687.75,
+        "handles": 775
+      },
+      {
+        "start_s": 240,
+        "n": 239,
+        "working_mib": 708.24,
+        "private_mib": 687.72,
+        "handles": 771
+      },
+      {
+        "start_s": 300,
+        "n": 239,
+        "working_mib": 708.55,
+        "private_mib": 687.75,
+        "handles": 771
+      },
+      {
+        "start_s": 360,
+        "n": 239,
+        "working_mib": 708.75,
+        "private_mib": 687.82,
+        "handles": 777
+      },
+      {
+        "start_s": 420,
+        "n": 239,
+        "working_mib": 708.75,
+        "private_mib": 687.82,
+        "handles": 777
+      },
+      {
+        "start_s": 480,
+        "n": 239,
+        "working_mib": 708.68,
+        "private_mib": 687.7,
+        "handles": 771
+      },
+      {
+        "start_s": 540,
+        "n": 240,
+        "working_mib": 708.68,
+        "private_mib": 687.7,
+        "handles": 771
+      }
+    ],
+    "peak_private_mib": 690.47265625,
+    "max_interval_ms": 68.9183,
+    "interruptions": 0,
+    "cpu_percent_of_host": {
+      "n": 2392,
+      "p50": 6.241631220814232,
+      "p95": 15.166550187553183
+    },
+    "gpu_busiest_engine_percent": {
+      "n": 202,
+      "p50": 9.0,
+      "p95": 12
+    },
+    "peak_working_mib": 710.7265625,
+    "frames_over_50ms": 3,
+    "median_capture_fps": 29.997
+  },
+  "webcam-20": {
+    "host": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "logical_cpus": 16
+    },
+    "exe_sha256": "24797c5f56e57d397d0ad8fde4a215e18d7a8b43d58469723f83fa7afbe7cb23",
+    "worker": {
+      "device": "Unity Video Capture",
+      "gpu": "Intel(R) UHD Graphics",
+      "height": 720,
+      "pixel_aspect": [
+        1,
+        1
+      ],
+      "type": "running_vcam",
+      "version": "0.4.0",
+      "vivid": false,
+      "width": 1280
+    },
+    "size": "1280x720",
+    "tracking": "all",
+    "source": "webcam 0",
+    "image_sha256": null,
+    "warmup_s": 5,
+    "duration_s": 20,
+    "fps": 29.9,
+    "preview_fps": 29.9,
+    "unity_requests_fps": 29.9,
+    "preview_continuous": true,
+    "interval_ms": {
+      "n": 598,
+      "p50": 33.466699999999996,
+      "p95": 35.4157
+    },
+    "capture_to_submit_ms": {
+      "n": 598,
+      "p50": 10.07095,
+      "p95": 17.0581
+    },
+    "readback_ms": {
+      "n": 598,
+      "p50": 5.2667,
+      "p95": 7.914300000000001
+    },
+    "capture_to_send_ms": {
+      "n": 598,
+      "p50": 15.9876,
+      "p95": 23.0015
+    },
+    "unity_request_interval_ms": {
+      "n": 597,
+      "p50": 33.38270000000065,
+      "p95": 37.79559999999904
+    },
+    "minute_samples": [
+      {
+        "start_s": 0,
+        "n": 80,
+        "working_mib": 712.77,
+        "private_mib": 691.22,
+        "handles": 858
+      }
+    ],
+    "peak_private_mib": 704.72265625,
+    "max_interval_ms": 40.141200000000005,
+    "interruptions": 0,
+    "cpu_percent_of_host": {
+      "n": 79,
+      "p50": 6.629204206849742,
+      "p95": 8.575011883603135
+    },
+    "gpu_busiest_engine_percent": {
+      "n": 7,
+      "p50": 11,
+      "p95": 12
+    },
+    "peak_working_mib": 719.0078125,
+    "frames_over_50ms": 0,
+    "median_capture_fps": 29.889
+  },
+  "webcam-final": {
+    "host": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "logical_cpus": 16
+    },
+    "exe_sha256": "a3f84a99a8de392448e8ef4e791864ebfae27c67479bc701d79aee9135b903c3",
+    "worker": {
+      "device": "Unity Video Capture",
+      "gpu": "Intel(R) UHD Graphics",
+      "height": 720,
+      "pixel_aspect": [
+        1,
+        1
+      ],
+      "type": "running_vcam",
+      "version": "0.4.0",
+      "vivid": false,
+      "width": 1280
+    },
+    "size": "1280x720",
+    "tracking": "all",
+    "source": "webcam 0",
+    "image_sha256": null,
+    "warmup_s": 5,
+    "duration_s": 20,
+    "fps": 19.95,
+    "preview_fps": 19.95,
+    "unity_requests_fps": 19.95,
+    "preview_continuous": true,
+    "interval_ms": {
+      "n": 399,
+      "p50": 48.6616,
+      "p95": 64.7194
+    },
+    "capture_to_submit_ms": {
+      "n": 399,
+      "p50": 2.3790999999999998,
+      "p95": 4.2481
+    },
+    "readback_ms": {
+      "n": 399,
+      "p50": 5.4562,
+      "p95": 8.3399
+    },
+    "capture_to_send_ms": {
+      "n": 399,
+      "p50": 8.6738,
+      "p95": 11.8855
+    },
+    "unity_request_interval_ms": {
+      "n": 398,
+      "p50": 49.22059999999906,
+      "p95": 66.05240000000023
+    },
+    "minute_samples": [
+      {
+        "start_s": 0,
+        "n": 80,
+        "working_mib": 711.82,
+        "private_mib": 690.39,
+        "handles": 858
+      }
+    ],
+    "peak_private_mib": 698.51171875,
+    "max_interval_ms": 74.75030000000001,
+    "interruptions": 0,
+    "cpu_percent_of_host": {
+      "n": 79,
+      "p50": 5.836735470318739,
+      "p95": 8.182949120866727
+    },
+    "gpu_busiest_engine_percent": {
+      "n": 8,
+      "p50": 7.0,
+      "p95": 8
+    },
+    "peak_working_mib": 719.80859375,
+    "frames_over_50ms": 159,
+    "median_capture_fps": 19.856
+  },
+  "webcam-repeat": {
+    "host": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "logical_cpus": 16
+    },
+    "exe_sha256": "a3f84a99a8de392448e8ef4e791864ebfae27c67479bc701d79aee9135b903c3",
+    "worker": {
+      "device": "Unity Video Capture",
+      "gpu": "Intel(R) UHD Graphics",
+      "height": 720,
+      "pixel_aspect": [
+        1,
+        1
+      ],
+      "type": "running_vcam",
+      "version": "0.4.0",
+      "vivid": false,
+      "width": 1280
+    },
+    "size": "1280x720",
+    "tracking": "all",
+    "source": "webcam 0",
+    "image_sha256": null,
+    "warmup_s": 5,
+    "duration_s": 20,
+    "fps": 23.15,
+    "preview_fps": 23.15,
+    "unity_requests_fps": 23.15,
+    "preview_continuous": true,
+    "interval_ms": {
+      "n": 463,
+      "p50": 43.2779,
+      "p95": 63.1304
+    },
+    "capture_to_submit_ms": {
+      "n": 463,
+      "p50": 3.3579,
+      "p95": 18.7839
+    },
+    "readback_ms": {
+      "n": 463,
+      "p50": 5.3572999999999995,
+      "p95": 7.929200000000001
+    },
+    "capture_to_send_ms": {
+      "n": 463,
+      "p50": 10.0441,
+      "p95": 24.79
+    },
+    "unity_request_interval_ms": {
+      "n": 462,
+      "p50": 42.55034999999907,
+      "p95": 64.15919999999886
+    },
+    "minute_samples": [
+      {
+        "start_s": 0,
+        "n": 80,
+        "working_mib": 712.51,
+        "private_mib": 691.38,
+        "handles": 856
+      }
+    ],
+    "peak_private_mib": 706.0234375,
+    "max_interval_ms": 78.8463,
+    "interruptions": 0,
+    "cpu_percent_of_host": {
+      "n": 79,
+      "p50": 6.234506005637077,
+      "p95": 8.963522262158705
+    },
+    "gpu_busiest_engine_percent": {
+      "n": 8,
+      "p50": 7.5,
+      "p95": 11
+    },
+    "peak_working_mib": 719.5390625,
+    "frames_over_50ms": 121,
+    "median_capture_fps": 20.1
+  }
+}

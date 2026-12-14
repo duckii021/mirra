@@ -1,8 +1,15 @@
-//! Windows Media Foundation. All COM objects stay on the capture thread.
+//! Media Foundation. Only owned pixel buffers cross the callback boundary.
 use anyhow::{bail, ensure, Context, Result};
-use std::ptr;
+use std::{
+    ptr,
+    sync::{
+        mpsc::{self, Receiver, SyncSender},
+        Arc, Mutex,
+    },
+    time::Duration,
+};
 use windows::{
-    core::PWSTR,
+    core::{implement, GUID, HRESULT, PWSTR},
     Win32::{Media::MediaFoundation::*, System::Com::*},
 };
 
@@ -54,10 +61,21 @@ unsafe fn attributes() -> Result<IMFAttributes> {
     out.context("MF attributes unavailable")
 }
 pub fn name(device: &IMFActivate) -> Result<String> {
+    attribute_string(device, &MF_DEVSOURCE_ATTRIBUTE_FRIENDLY_NAME)
+}
+pub fn identity(device: &IMFActivate) -> Result<String> {
+    let link = attribute_string(
+        device,
+        &MF_DEVSOURCE_ATTRIBUTE_SOURCE_TYPE_VIDCAP_SYMBOLIC_LINK,
+    )?;
+    ensure!(!link.is_empty(), "Missing camera symbolic link");
+    Ok(link)
+}
+fn attribute_string(device: &IMFActivate, key: &GUID) -> Result<String> {
     unsafe {
         let mut text = PWSTR::null();
         let mut len = 0;
-        device.GetAllocatedString(&MF_DEVSOURCE_ATTRIBUTE_FRIENDLY_NAME, &mut text, &mut len)?;
+        device.GetAllocatedString(key, &mut text, &mut len)?;
         let result = text.to_string();
         CoTaskMemFree(Some(text.0.cast()));
         Ok(result?)
@@ -66,7 +84,7 @@ pub fn name(device: &IMFActivate) -> Result<String> {
 
 pub fn formats(device: &IMFActivate) -> Result<Vec<(u32, u32, u32)>> {
     let source = Source::open(device)?;
-    let reader = source.reader()?;
+    let reader = source.reader(None)?;
     let mut modes = vec![];
     for (_, size, rate) in native_types(&reader) {
         modes.push((size.0, size.1, rate.round() as u32))
@@ -81,10 +99,13 @@ impl Source {
     fn open(device: &IMFActivate) -> Result<Self> {
         Ok(Self(unsafe { device.ActivateObject()? }))
     }
-    fn reader(&self) -> Result<IMFSourceReader> {
+    fn reader(&self, callback: Option<&IMFSourceReaderCallback>) -> Result<IMFSourceReader> {
         unsafe {
             let attrs = attributes()?;
             attrs.SetUINT32(&MF_SOURCE_READER_ENABLE_VIDEO_PROCESSING, 1)?;
+            if let Some(cb) = callback {
+                attrs.SetUnknown(&MF_SOURCE_READER_ASYNC_CALLBACK, cb)?;
+            }
             Ok(MFCreateSourceReaderFromMediaSource(&self.0, &attrs)?)
         }
     }
@@ -116,17 +137,70 @@ fn native_types(reader: &IMFSourceReader) -> Vec<(IMFMediaType, (u32, u32), f64)
     out
 }
 
+struct Pending {
+    pixels: Vec<u8>,
+    stride: i32,
+}
+type Slot = Arc<Mutex<Option<Pending>>>;
+type Completion = (Vec<u8>, Result<bool>);
+
+#[implement(IMFSourceReaderCallback)]
+struct ReaderCallback {
+    slot: Slot,
+    done: SyncSender<Completion>,
+    size: (u32, u32),
+}
+impl IMFSourceReaderCallback_Impl for ReaderCallback_Impl {
+    fn OnReadSample(
+        &self,
+        status: HRESULT,
+        _: u32,
+        flags: u32,
+        _: i64,
+        sample: Option<&IMFSample>,
+    ) -> windows::core::Result<()> {
+        if let Some(mut pending) = self.slot.lock().unwrap_or_else(|e| e.into_inner()).take() {
+            let result = match status.ok() {
+                Err(e) => Err(e.into()),
+                Ok(()) => read_sample(
+                    sample,
+                    flags,
+                    &mut pending.pixels,
+                    self.size,
+                    pending.stride,
+                ),
+            };
+            let _ = self.done.try_send((pending.pixels, result));
+        }
+        Ok(())
+    }
+    fn OnFlush(&self, _: u32) -> windows::core::Result<()> {
+        Ok(())
+    }
+    fn OnEvent(&self, _: u32, _: Option<&IMFMediaEvent>) -> windows::core::Result<()> {
+        Ok(())
+    }
+}
 pub struct Camera {
     reader: IMFSourceReader,
     _source: Source,
-    size: (u32, u32),
+    slot: Slot,
+    done: Receiver<Completion>,
     stride: i32,
     pub pixel_aspect: (u32, u32),
 }
 impl Camera {
     pub fn open(device: &IMFActivate, size: (u32, u32)) -> Result<Self> {
         let source = Source::open(device)?;
-        let reader = source.reader()?;
+        let slot = Slot::default();
+        let (tx, done) = mpsc::sync_channel(1);
+        let callback: IMFSourceReaderCallback = ReaderCallback {
+            slot: slot.clone(),
+            done: tx,
+            size,
+        }
+        .into();
+        let reader = source.reader(Some(&callback))?;
         let mut types = native_types(&reader);
         types.retain(|(_, s, _)| *s == size);
         types.sort_by(|a, b| (a.2 - 30.).abs().total_cmp(&(b.2 - 30.).abs()));
@@ -159,7 +233,8 @@ impl Camera {
                 return Ok(Self {
                     reader,
                     _source: source,
-                    size,
+                    slot,
+                    done,
                     stride,
                     pixel_aspect,
                 });
@@ -171,42 +246,59 @@ impl Camera {
             size.1
         )
     }
-    pub fn read(&self, dest: &mut [u8]) -> Result<bool> {
+    pub fn read(&self, dest: &mut Vec<u8>) -> Result<bool> {
+        *self.slot.lock().unwrap() = Some(Pending {
+            pixels: std::mem::take(dest),
+            stride: self.stride,
+        });
         unsafe {
-            let mut sample = None;
-            let mut flags = 0;
-            self.reader
-                .ReadSample(STREAM, 0, None, Some(&mut flags), None, Some(&mut sample))?;
-            let fatal = MF_SOURCE_READERF_ERROR.0
-                | MF_SOURCE_READERF_ENDOFSTREAM.0
-                | MF_SOURCE_READERF_NATIVEMEDIATYPECHANGED.0
-                | MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED.0;
-            ensure!(
-                flags & fatal as u32 == 0,
-                "Camera stopped or format changed ({flags:#x})"
-            );
-            let Some(sample) = sample else {
-                return Ok(false);
-            };
-            let buffer = sample.ConvertToContiguousBuffer()?;
-            let mut data = ptr::null_mut();
-            let mut len = 0;
-            buffer.Lock(&mut data, None, Some(&mut len))?;
-            // The buffer remains locked for the duration of this borrow.
-            let result = if data.is_null() {
-                Err(anyhow::anyhow!("Empty camera buffer"))
-            } else {
-                copy_rows(
-                    std::slice::from_raw_parts(data, len as usize),
-                    dest,
-                    self.size,
-                    self.stride,
-                )
-            };
-            buffer.Unlock()?;
-            result?;
-            Ok(true)
+            self.reader.ReadSample(STREAM, 0, None, None, None, None)?;
         }
+        let (pixels, result) = self
+            .done
+            .recv_timeout(Duration::from_millis(1800))
+            .context("Camera read timed out")?;
+        *dest = pixels;
+        result
+    }
+}
+fn read_sample(
+    sample: Option<&IMFSample>,
+    flags: u32,
+    dest: &mut [u8],
+    size: (u32, u32),
+    stride: i32,
+) -> Result<bool> {
+    unsafe {
+        let fatal = MF_SOURCE_READERF_ERROR.0
+            | MF_SOURCE_READERF_ENDOFSTREAM.0
+            | MF_SOURCE_READERF_NATIVEMEDIATYPECHANGED.0
+            | MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED.0;
+        ensure!(
+            flags & fatal as u32 == 0,
+            "Camera stopped or format changed ({flags:#x})"
+        );
+        let Some(sample) = sample else {
+            return Ok(false);
+        };
+        let buffer = sample.ConvertToContiguousBuffer()?;
+        let mut data = ptr::null_mut();
+        let mut len = 0;
+        buffer.Lock(&mut data, None, Some(&mut len))?;
+        // The buffer remains locked for the duration of this borrow.
+        let result = if data.is_null() {
+            Err(anyhow::anyhow!("Empty camera buffer"))
+        } else {
+            copy_rows(
+                std::slice::from_raw_parts(data, len as usize),
+                dest,
+                size,
+                stride,
+            )
+        };
+        buffer.Unlock()?;
+        result?;
+        Ok(true)
     }
 }
 fn copy_rows(src: &[u8], dst: &mut [u8], (w, h): (u32, u32), stride: i32) -> Result<()> {
@@ -234,4 +326,17 @@ fn bottom_up_padding() {
 fn invalid_stride_or_short_frame() {
     assert!(copy_rows(&[0; 8], &mut [0; 8], (1, 2), 2).is_err());
     assert!(copy_rows(&[0; 7], &mut [0; 8], (1, 2), 4).is_err());
+}
+
+#[test]
+fn distinguishes_missing_sample_from_lost_device() {
+    let mut dest = [0; 4];
+    assert!(!read_sample(None, 0, &mut dest, (1, 1), 4).unwrap());
+    for flag in [
+        MF_SOURCE_READERF_ERROR,
+        MF_SOURCE_READERF_ENDOFSTREAM,
+        MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED,
+    ] {
+        assert!(read_sample(None, flag.0 as u32, &mut dest, (1, 1), 4).is_err());
+    }
 }

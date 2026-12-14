@@ -41,6 +41,7 @@ struct Config {
     duration: Option<Duration>,
     image: Option<PathBuf>,
     tracking: Vec<Kind>,
+    reopen: Arc<AtomicBool>,
 }
 impl Config {
     fn title(&self) -> String {
@@ -60,6 +61,7 @@ fn parse(args: impl Iterator<Item = String>) -> Result<Config> {
         duration: None,
         image: None,
         tracking: vec![],
+        reopen: Arc::default(),
     };
     let mut args = args;
     while let Some(arg) = args.next() {
@@ -127,6 +129,7 @@ struct Viewer {
     last: Instant,
     previous_id: u64,
     debug: bool,
+    reconnecting: bool,
     samples: Vec<f64>,
     presented: u32,
     requested: u32,
@@ -162,6 +165,7 @@ impl Viewer {
             last: now,
             previous_id: 0,
             debug: false,
+            reconnecting: false,
             samples: vec![],
             presented: 0,
             requested: 0,
@@ -170,6 +174,18 @@ impl Viewer {
         })
     }
     fn tick(&mut self, c: &Config) -> Result<bool> {
+        if let Some(output) = &mut self.output {
+            if let Some(export) = self.gpu.poll_export(output)? {
+                self.requested += u32::from(export.requested);
+                if c.benchmark {
+                    emit(
+                        json!({"type":"export","timestamp":self.start.unwrap().elapsed().as_secs_f64(),
+                        "id":export.id,"readback_ms":export.readback_ms,"capture_to_send_ms":export.capture_to_send_ms,
+                        "requested":export.requested}),
+                    );
+                }
+            }
+        }
         let now = Instant::now();
         if self
             .start
@@ -180,15 +196,29 @@ impl Viewer {
         if now < self.next {
             return Ok(true);
         }
-        ensure!(
-            self.last.elapsed() < Duration::from_secs(10),
-            "No camera frames for 10 seconds"
-        );
         let Some(frame) = self.pipeline.latest()?.filter(|f| f.id != self.previous_id) else {
+            if self.pipeline.recovering() {
+                if !self.reconnecting {
+                    self.reconnecting = true;
+                    self.window
+                        .set_title("Mirra Core • Đang kết nối lại camera…");
+                    self.gpu.clear_preview()?;
+                }
+                self.next = now + Duration::from_millis(50);
+                return Ok(true);
+            }
+            ensure!(
+                self.start.is_some() || self.last.elapsed() < Duration::from_secs(10),
+                "No initial frame for 10 seconds"
+            );
             self.next = now + Duration::from_millis(if self.start.is_some() { 1 } else { 5 });
             return Ok(true);
         };
-        let (presented, requested) = self.gpu.render(&frame, c.vivid, self.output.as_mut())?;
+        if self.reconnecting {
+            self.window.set_title(&c.title());
+            self.reconnecting = false;
+        }
+        let presented = self.gpu.render(&frame, c.vivid, self.output.as_mut())?;
         let done = Instant::now();
         let start = *self.start.get_or_insert_with(|| {
             emit(json!({
@@ -208,11 +238,10 @@ impl Viewer {
             let interval = done.duration_since(self.last).as_secs_f64() * 1000.;
             self.samples.push(interval);
             self.presented += u32::from(presented);
-            self.requested += u32::from(requested);
             if c.benchmark {
                 emit(
                     json!({"type":"frame","timestamp":elapsed,"id":frame.id,"interval_ms":interval,
-                    "capture_to_submit_ms":latency,"preview":presented,"requested":requested}),
+                    "capture_to_submit_ms":latency,"preview":presented}),
                 );
             }
         }
@@ -313,7 +342,14 @@ impl ApplicationHandler for App {
         }
         if let Some(v) = &mut self.viewer {
             match v.tick(&self.config) {
-                Ok(true) => el.set_control_flow(ControlFlow::WaitUntil(v.next)),
+                Ok(true) => {
+                    let wake = if v.gpu.pending() {
+                        v.next.min(Instant::now() + Duration::from_millis(2))
+                    } else {
+                        v.next
+                    };
+                    el.set_control_flow(ControlFlow::WaitUntil(wake))
+                }
                 Ok(false) => el.exit(),
                 Err(e) => {
                     self.error = Some(e);
@@ -345,8 +381,12 @@ fn run() -> Result<()> {
     let stop = Arc::new(AtomicBool::new(false));
     if config.worker {
         let stop = stop.clone();
+        let reopen = config.reopen.clone();
         std::thread::spawn(move || {
             for line in io::stdin().lock().lines().map_while(Result::ok) {
+                if line.trim() == "reopen_camera" {
+                    reopen.store(true, Ordering::Relaxed);
+                }
                 if line.trim() == "stop" {
                     break;
                 }

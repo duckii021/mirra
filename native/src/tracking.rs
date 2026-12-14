@@ -4,7 +4,7 @@ use anyhow::{bail, ensure, Context, Result};
 use libloading::Library;
 use sha2::{Digest, Sha256};
 use std::{
-    ffi::{c_char, c_void, CStr},
+    ffi::{c_char, c_void, CStr, CString},
     fs,
     mem::size_of,
     path::PathBuf,
@@ -168,6 +168,7 @@ pub struct Detector {
     release: CloseResult,
     close: Close,
     _model: Vec<u8>,
+    _path: Option<CString>,
 }
 #[derive(Default)]
 pub struct Detection {
@@ -184,7 +185,19 @@ impl Detector {
                 .join("assets/christmas_tree/mediapipe/models")
                 .join(filename);
         }
-        let model = fs::read(&path).with_context(|| format!("Missing {}", path.display()))?;
+        // Let MediaPipe open models directly instead of retaining another
+        // full copy. Keep the buffer fallback for non-ASCII Windows paths.
+        ensure!(path.is_file(), "Missing {}", path.display());
+        let file = path
+            .to_str()
+            .filter(|s| s.is_ascii())
+            .map(CString::new)
+            .transpose()?;
+        let model = if file.is_none() {
+            fs::read(&path)?
+        } else {
+            Vec::new()
+        };
         let parameters = if kind == Kind::Mask {
             Parameters {
                 segment: Segment {
@@ -200,9 +213,13 @@ impl Detector {
             }
         };
         let options = Options {
-            model: model.as_ptr(),
+            model: if model.is_empty() {
+                ptr::null()
+            } else {
+                model.as_ptr()
+            },
             bytes: model.len().try_into()?,
-            path: ptr::null(),
+            path: file.as_ref().map_or(ptr::null(), |s| s.as_ptr()),
             fd: -1,
             base_tail: [0; 116],
             mode: 2,
@@ -234,6 +251,7 @@ impl Detector {
                 release,
                 close,
                 _model: model,
+                _path: file,
             })
         }
     }
