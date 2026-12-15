@@ -29,21 +29,33 @@ Giữ toàn bộ dữ liệu [v0.3.1](docs/benchmarks/v0.3.1.md) để so sánh.
 
 ## v0.5.0 · Chuyển bốn mode
 
+- [ ] Giữ hướng soi gương mặc định cho cả bốn mode. Tay phải của người
+  dùng xuất hiện bên phải Preview và ảnh gửi Unity. Kiểm tra tọa độ tay
+  và hiệu ứng khi bật và tắt lật gương, tránh lật hai lần.
 - [ ] Dùng chung cách xử lý màu camera trong Rust Core trước khi ghép
   hiệu ứng. Cả bốn mode dùng màu gốc mặc định và chung trạng thái Vivid
   (phím `O`). Giữ màu khi đổi mode và kiểm tra Preview với Camera Ảo
   bằng cùng một ảnh đầu vào khi tắt hiệu ứng.
-- [ ] Nối worker vào Qt qua `ModeSpec`, stdin và `@@EVENT:`. Giữ engine cũ
+- [x] Nối worker vào Qt qua `ModeSpec`, stdin và `@@EVENT:`. Giữ engine cũ
   để quay lại khi máy thiếu DX12, DLL hoặc model.
-- [ ] Christmas Tree trước. Đồng bộ tọa độ tracking với ảnh lật, tải mask
-  lên GPU, dựng cây, dây trước/sau, đèn và đồ trang trí. So cử chỉ hai tay,
-  chuột, phím và độ trễ kéo thả.
-- [ ] Snowman dùng lại phần chung. Đối chiếu mặt, vai, tuyết, trang trí
-  và hiệu ứng tan.
-- [ ] Reaction giữ hiệu chỉnh và 14 biểu cảm. Kiểm tra thời điểm kích hoạt
-  khi nhận diện mặt, tay và tư thế chạy khác nhịp.
-- [ ] Fog Mirror giữ cử chỉ, hoàn tác, lưu PNG và cấu hình thời gian thực.
-  Đo lại so với D3D11 hiện tại.
+- [x] Christmas Tree có bản thử Rust tùy chọn. Đã nối tọa độ tay và mask
+  với ảnh lật, dựng cây, dây trước/sau, đèn và đồ trang trí bằng wgpu.
+  Xem [số đo Preview và Unity](docs/benchmarks/v0.5.0-tree.md).
+- [ ] So sánh trực tiếp thao tác hai tay, chuột, phím, độ trễ và hình ảnh
+  giữa hai engine. Kiểm tra trong phiên dài trước khi đổi mặc định.
+- [x] Snowman có bản thử Rust dùng chung điều khiển và renderer với
+  Christmas Tree. Đã nối mặt, vai, tuyết, đồ trang trí và hiệu ứng tan.
+  Xem [kết quả kiểm tra](docs/benchmarks/v0.5.0-snowman.md).
+- [ ] Kiểm tra độ bám khi quay đầu, gắp bằng cả hai tay và so sánh
+  hình ảnh với Snowman bản web trước khi đổi mặc định.
+- [x] Reaction có bản thử Rust với 14 biểu cảm, ảnh/GIF và hiệu chỉnh dùng
+  chung dữ liệu với Qt. Đã kiểm tra đọc và ghi hiệu chỉnh bằng ảnh mẫu.
+- [x] Fog Mirror có bản thử Rust với cử chỉ, hoàn tác, lưu PNG, bộ lọc wgpu
+  và cấu hình thời gian thực qua Qt.
+- [ ] Thử webcam thật với 14 biểu cảm và cử chỉ Fog Mirror, bao gồm ngón
+  trỏ hướng vào camera, hai tay đổi vị trí và mất dấu giữa nét.
+- [ ] Benchmark chung bốn mode sau khi thử tính năng. So sánh cùng nguồn
+  và kích thước với v0.3.1, giữ toàn bộ kết quả cũ.
 - [ ] Chỉ chuyển mặc định từng mode khi đủ tính năng và đạt hiệu năng với
   cùng nguồn 720p/1080p, cả Preview và Camera Ảo. Kiểm tra bản portable,
   pytest, Cargo và phiên chạy dài, sau đó mới xét gỡ Qt WebEngine.

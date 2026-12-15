@@ -1,0 +1,1157 @@
+{
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16
+  },
+  "exe_sha256": "e924ae8606cbeccbcf1f867fb16200436dfd465f9829ea3720dbbcc85e96f75c",
+  "worker": {
+    "device": "Unity Video Capture",
+    "gpu": "Intel(R) UHD Graphics",
+    "height": 720,
+    "pixel_aspect": [
+      1,
+      1
+    ],
+    "type": "running_vcam",
+    "version": "0.5.0-alpha.2",
+    "vivid": false,
+    "width": 1280
+  },
+  "size": "1280x720",
+  "mode": "snowman",
+  "tracking": "hands,pose,face",
+  "source": "image",
+  "image_sha256": "2bf7d498db5a0ef59759a8c3c697a35f4d3a214e11638317411b4932dba5cfe8",
+  "warmup_s": 5,
+  "duration_s": 20,
+  "fps": 30.0,
+  "preview_fps": 30.0,
+  "unity_requests_fps": 30.0,
+  "preview_continuous": true,
+  "interval_ms": {
+    "n": 600,
+    "p50": 33.3242,
+    "p95": 34.3226
+  },
+  "capture_to_submit_ms": {
+    "n": 600,
+    "p50": 16.20635,
+    "p95": 17.0719
+  },
+  "readback_ms": {
+    "n": 600,
+    "p50": 5.86115,
+    "p95": 8.1247
+  },
+  "capture_to_send_ms": {
+    "n": 600,
+    "p50": 22.922399999999996,
+    "p95": 24.996399999999998
+  },
+  "unity_request_interval_ms": {
+    "n": 599,
+    "p50": 33.42460000000003,
+    "p95": 36.47379999999956
+  },
+  "minute_samples": [
+    {
+      "start_s": 0,
+      "n": 80,
+      "working_mib": 698.05,
+      "private_mib": 680.5,
+      "handles": 634
+    }
+  ],
+  "peak_private_mib": 693.8125,
+  "max_interval_ms": 35.1952,
+  "interruptions": 0,
+  "cpu_percent_of_host": {
+    "n": 79,
+    "p50": 5.4608339751869,
+    "p95": 8.17888931488033
+  },
+  "gpu_busiest_engine_percent": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "peak_working_mib": 703.69921875,
+  "frames_over_50ms": 0,
+  "telemetry": [
+    {
+      "capture_fps": 29.94563968028837,
+      "fps": 29.94563968028837,
+      "p95_ms": 42.299299999999995,
+      "preview_fps": 29.94563968028837,
+      "requested_fps": 22.95832375488775,
+      "timestamp": 1.0018153,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 30,
+          "mask": null,
+          "ms": 10.7901,
+          "points": 478,
+          "runs": 15
+        },
+        "hands": {
+          "count": 1,
+          "id": 30,
+          "mask": null,
+          "ms": 21.418300000000002,
+          "points": 21,
+          "runs": 15
+        },
+        "pose": {
+          "count": 1,
+          "id": 30,
+          "mask": null,
+          "ms": 14.7579,
+          "points": 33,
+          "runs": 14
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.977651660686956,
+      "fps": 29.977651660686956,
+      "p95_ms": 34.7693,
+      "preview_fps": 29.977651660686956,
+      "requested_fps": 29.977651660686956,
+      "timestamp": 2.0025608,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 60,
+          "mask": null,
+          "ms": 11.9907,
+          "points": 478,
+          "runs": 30
+        },
+        "hands": {
+          "count": 1,
+          "id": 60,
+          "mask": null,
+          "ms": 24.171000000000003,
+          "points": 21,
+          "runs": 30
+        },
+        "pose": {
+          "count": 1,
+          "id": 60,
+          "mask": null,
+          "ms": 16.5048,
+          "points": 33,
+          "runs": 29
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.98712198209846,
+      "fps": 29.98712198209846,
+      "p95_ms": 34.2804,
+      "preview_fps": 29.98712198209846,
+      "requested_fps": 29.98712198209846,
+      "timestamp": 3.0363379,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 92,
+          "mask": null,
+          "ms": 12.4177,
+          "points": 478,
+          "runs": 46
+        },
+        "hands": {
+          "count": 1,
+          "id": 90,
+          "mask": null,
+          "ms": 20.483600000000003,
+          "points": 21,
+          "runs": 45
+        },
+        "pose": {
+          "count": 1,
+          "id": 92,
+          "mask": null,
+          "ms": 16.7255,
+          "points": 33,
+          "runs": 45
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.036047132177597,
+      "fps": 30.036047132177597,
+      "p95_ms": 34.333000000000006,
+      "preview_fps": 30.036047132177597,
+      "requested_fps": 30.036047132177597,
+      "timestamp": 4.0684311,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 122,
+          "mask": null,
+          "ms": 11.809999999999999,
+          "points": 478,
+          "runs": 61
+        },
+        "hands": {
+          "count": 1,
+          "id": 122,
+          "mask": null,
+          "ms": 23.1627,
+          "points": 21,
+          "runs": 61
+        },
+        "pose": {
+          "count": 1,
+          "id": 122,
+          "mask": null,
+          "ms": 15.983399999999998,
+          "points": 33,
+          "runs": 60
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.99342244245837,
+      "fps": 29.99342244245837,
+      "p95_ms": 34.5469,
+      "preview_fps": 29.99342244245837,
+      "requested_fps": 29.99342244245837,
+      "timestamp": 5.0686504,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 152,
+          "mask": null,
+          "ms": 10.8598,
+          "points": 478,
+          "runs": 76
+        },
+        "hands": {
+          "count": 1,
+          "id": 152,
+          "mask": null,
+          "ms": 21.575899999999997,
+          "points": 21,
+          "runs": 76
+        },
+        "pose": {
+          "count": 1,
+          "id": 152,
+          "mask": null,
+          "ms": 14.265500000000001,
+          "points": 33,
+          "runs": 75
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.98174208622246,
+      "fps": 29.98174208622246,
+      "p95_ms": 34.2759,
+      "preview_fps": 29.98174208622246,
+      "requested_fps": 29.98174208622246,
+      "timestamp": 6.102613,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 184,
+          "mask": null,
+          "ms": 12.2643,
+          "points": 478,
+          "runs": 92
+        },
+        "hands": {
+          "count": 1,
+          "id": 182,
+          "mask": null,
+          "ms": 33.2128,
+          "points": 21,
+          "runs": 91
+        },
+        "pose": {
+          "count": 1,
+          "id": 182,
+          "mask": null,
+          "ms": 15.1382,
+          "points": 33,
+          "runs": 90
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.984392640011635,
+      "fps": 29.984392640011635,
+      "p95_ms": 34.6503,
+      "preview_fps": 29.984392640011635,
+      "requested_fps": 29.984392640011635,
+      "timestamp": 7.1364842,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 214,
+          "mask": null,
+          "ms": 7.8853,
+          "points": 478,
+          "runs": 107
+        },
+        "hands": {
+          "count": 1,
+          "id": 214,
+          "mask": null,
+          "ms": 18.7496,
+          "points": 21,
+          "runs": 107
+        },
+        "pose": {
+          "count": 1,
+          "id": 214,
+          "mask": null,
+          "ms": 12.391900000000001,
+          "points": 33,
+          "runs": 106
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.047462390027498,
+      "fps": 30.047462390027498,
+      "p95_ms": 34.3226,
+      "preview_fps": 30.047462390027498,
+      "requested_fps": 30.047462390027498,
+      "timestamp": 8.1681853,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 246,
+          "mask": null,
+          "ms": 11.806000000000001,
+          "points": 478,
+          "runs": 123
+        },
+        "hands": {
+          "count": 1,
+          "id": 244,
+          "mask": null,
+          "ms": 22.6599,
+          "points": 21,
+          "runs": 122
+        },
+        "pose": {
+          "count": 1,
+          "id": 244,
+          "mask": null,
+          "ms": 14.455400000000001,
+          "points": 33,
+          "runs": 121
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.98584068602806,
+      "fps": 29.98584068602806,
+      "p95_ms": 35.096799999999995,
+      "preview_fps": 29.98584068602806,
+      "requested_fps": 29.98584068602806,
+      "timestamp": 9.1686575,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 276,
+          "mask": null,
+          "ms": 10.329400000000001,
+          "points": 478,
+          "runs": 138
+        },
+        "hands": {
+          "count": 1,
+          "id": 274,
+          "mask": null,
+          "ms": 22.7117,
+          "points": 21,
+          "runs": 137
+        },
+        "pose": {
+          "count": 1,
+          "id": 276,
+          "mask": null,
+          "ms": 14.230599999999999,
+          "points": 33,
+          "runs": 137
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.98519031450367,
+      "fps": 29.98519031450367,
+      "p95_ms": 34.2176,
+      "preview_fps": 29.98519031450367,
+      "requested_fps": 29.98519031450367,
+      "timestamp": 10.1691514,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 306,
+          "mask": null,
+          "ms": 11.4865,
+          "points": 478,
+          "runs": 153
+        },
+        "hands": {
+          "count": 1,
+          "id": 304,
+          "mask": null,
+          "ms": 22.8917,
+          "points": 21,
+          "runs": 152
+        },
+        "pose": {
+          "count": 1,
+          "id": 306,
+          "mask": null,
+          "ms": 15.8426,
+          "points": 33,
+          "runs": 152
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.026577395392003,
+      "fps": 30.026577395392003,
+      "p95_ms": 33.9519,
+      "preview_fps": 30.026577395392003,
+      "requested_fps": 30.026577395392003,
+      "timestamp": 11.2015701,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 336,
+          "mask": null,
+          "ms": 13.8993,
+          "points": 478,
+          "runs": 168
+        },
+        "hands": {
+          "count": 2,
+          "id": 336,
+          "mask": null,
+          "ms": 32.0484,
+          "points": 21,
+          "runs": 168
+        },
+        "pose": {
+          "count": 1,
+          "id": 336,
+          "mask": null,
+          "ms": 18.172,
+          "points": 33,
+          "runs": 167
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 2,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.99739622600758,
+      "fps": 29.99739622600758,
+      "p95_ms": 34.170899999999996,
+      "preview_fps": 29.99739622600758,
+      "requested_fps": 29.99739622600758,
+      "timestamp": 12.2016569,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 366,
+          "mask": null,
+          "ms": 11.4345,
+          "points": 478,
+          "runs": 183
+        },
+        "hands": {
+          "count": 1,
+          "id": 366,
+          "mask": null,
+          "ms": 20.3774,
+          "points": 21,
+          "runs": 183
+        },
+        "pose": {
+          "count": 1,
+          "id": 366,
+          "mask": null,
+          "ms": 13.8333,
+          "points": 33,
+          "runs": 182
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.989311809271175,
+      "fps": 29.989311809271175,
+      "p95_ms": 34.3508,
+      "preview_fps": 29.989311809271175,
+      "requested_fps": 29.989311809271175,
+      "timestamp": 13.2020133,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 396,
+          "mask": null,
+          "ms": 12.6503,
+          "points": 478,
+          "runs": 198
+        },
+        "hands": {
+          "count": 1,
+          "id": 396,
+          "mask": null,
+          "ms": 23.7122,
+          "points": 21,
+          "runs": 198
+        },
+        "pose": {
+          "count": 1,
+          "id": 396,
+          "mask": null,
+          "ms": 15.9135,
+          "points": 33,
+          "runs": 197
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.990663906325963,
+      "fps": 29.990663906325963,
+      "p95_ms": 34.3344,
+      "preview_fps": 29.990663906325963,
+      "requested_fps": 29.990663906325963,
+      "timestamp": 14.2023246,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 426,
+          "mask": null,
+          "ms": 12.001299999999999,
+          "points": 478,
+          "runs": 213
+        },
+        "hands": {
+          "count": 1,
+          "id": 426,
+          "mask": null,
+          "ms": 29.8701,
+          "points": 21,
+          "runs": 213
+        },
+        "pose": {
+          "count": 1,
+          "id": 426,
+          "mask": null,
+          "ms": 14.8516,
+          "points": 33,
+          "runs": 212
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.018997183443382,
+      "fps": 30.018997183443382,
+      "p95_ms": 34.2759,
+      "preview_fps": 30.018997183443382,
+      "requested_fps": 30.018997183443382,
+      "timestamp": 15.235004,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 458,
+          "mask": null,
+          "ms": 10.3783,
+          "points": 478,
+          "runs": 229
+        },
+        "hands": {
+          "count": 1,
+          "id": 456,
+          "mask": null,
+          "ms": 21.6304,
+          "points": 21,
+          "runs": 228
+        },
+        "pose": {
+          "count": 1,
+          "id": 458,
+          "mask": null,
+          "ms": 13.3149,
+          "points": 33,
+          "runs": 228
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.99036109794312,
+      "fps": 29.99036109794312,
+      "p95_ms": 33.908,
+      "preview_fps": 29.99036109794312,
+      "requested_fps": 29.99036109794312,
+      "timestamp": 16.2353254,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 488,
+          "mask": null,
+          "ms": 13.9233,
+          "points": 478,
+          "runs": 244
+        },
+        "hands": {
+          "count": 1,
+          "id": 486,
+          "mask": null,
+          "ms": 21.1743,
+          "points": 21,
+          "runs": 243
+        },
+        "pose": {
+          "count": 1,
+          "id": 488,
+          "mask": null,
+          "ms": 13.998099999999999,
+          "points": 33,
+          "runs": 243
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.01786353375712,
+      "fps": 30.01786353375712,
+      "p95_ms": 33.9953,
+      "preview_fps": 30.01786353375712,
+      "requested_fps": 30.01786353375712,
+      "timestamp": 17.2680438,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 518,
+          "mask": null,
+          "ms": 11.3711,
+          "points": 478,
+          "runs": 259
+        },
+        "hands": {
+          "count": 1,
+          "id": 518,
+          "mask": null,
+          "ms": 29.0378,
+          "points": 21,
+          "runs": 259
+        },
+        "pose": {
+          "count": 1,
+          "id": 518,
+          "mask": null,
+          "ms": 21.8274,
+          "points": 33,
+          "runs": 258
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.99967600349916,
+      "fps": 29.99967600349916,
+      "p95_ms": 34.4688,
+      "preview_fps": 29.99967600349916,
+      "requested_fps": 29.99967600349916,
+      "timestamp": 18.2680546,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 548,
+          "mask": null,
+          "ms": 12.6894,
+          "points": 478,
+          "runs": 274
+        },
+        "hands": {
+          "count": 2,
+          "id": 548,
+          "mask": null,
+          "ms": 30.359199999999998,
+          "points": 21,
+          "runs": 274
+        },
+        "pose": {
+          "count": 1,
+          "id": 548,
+          "mask": null,
+          "ms": 15.9357,
+          "points": 33,
+          "runs": 273
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 2,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.97833465754299,
+      "fps": 29.97833465754299,
+      "p95_ms": 34.312000000000005,
+      "preview_fps": 29.97833465754299,
+      "requested_fps": 29.97833465754299,
+      "timestamp": 19.2687773,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 578,
+          "mask": null,
+          "ms": 13.7576,
+          "points": 478,
+          "runs": 289
+        },
+        "hands": {
+          "count": 1,
+          "id": 578,
+          "mask": null,
+          "ms": 26.113,
+          "points": 21,
+          "runs": 289
+        },
+        "pose": {
+          "count": 1,
+          "id": 578,
+          "mask": null,
+          "ms": 17.564799999999998,
+          "points": 33,
+          "runs": 288
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.01131329700609,
+      "fps": 30.01131329700609,
+      "p95_ms": 34.5142,
+      "preview_fps": 30.01131329700609,
+      "requested_fps": 30.01131329700609,
+      "timestamp": 20.3017211,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 610,
+          "mask": null,
+          "ms": 10.795300000000001,
+          "points": 478,
+          "runs": 305
+        },
+        "hands": {
+          "count": 1,
+          "id": 608,
+          "mask": null,
+          "ms": 23.3571,
+          "points": 21,
+          "runs": 304
+        },
+        "pose": {
+          "count": 1,
+          "id": 610,
+          "mask": null,
+          "ms": 13.3256,
+          "points": 33,
+          "runs": 304
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.98163325147015,
+      "fps": 29.98163325147015,
+      "p95_ms": 34.342600000000004,
+      "preview_fps": 29.98163325147015,
+      "requested_fps": 29.98163325147015,
+      "timestamp": 21.3023337,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 640,
+          "mask": null,
+          "ms": 11.8764,
+          "points": 478,
+          "runs": 320
+        },
+        "hands": {
+          "count": 1,
+          "id": 638,
+          "mask": null,
+          "ms": 19.3596,
+          "points": 21,
+          "runs": 319
+        },
+        "pose": {
+          "count": 1,
+          "id": 640,
+          "mask": null,
+          "ms": 15.2318,
+          "points": 33,
+          "runs": 319
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.0003203260009,
+      "fps": 30.0003203260009,
+      "p95_ms": 34.2134,
+      "preview_fps": 30.0003203260009,
+      "requested_fps": 30.0003203260009,
+      "timestamp": 22.335656,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 670,
+          "mask": null,
+          "ms": 10.5147,
+          "points": 478,
+          "runs": 335
+        },
+        "hands": {
+          "count": 1,
+          "id": 670,
+          "mask": null,
+          "ms": 21.1926,
+          "points": 21,
+          "runs": 335
+        },
+        "pose": {
+          "count": 1,
+          "id": 670,
+          "mask": null,
+          "ms": 14.438899999999999,
+          "points": 33,
+          "runs": 334
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.009090818447614,
+      "fps": 30.009090818447614,
+      "p95_ms": 34.2771,
+      "preview_fps": 30.009090818447614,
+      "requested_fps": 30.009090818447614,
+      "timestamp": 23.3686763,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 702,
+          "mask": null,
+          "ms": 10.326699999999999,
+          "points": 478,
+          "runs": 351
+        },
+        "hands": {
+          "count": 1,
+          "id": 700,
+          "mask": null,
+          "ms": 21.4725,
+          "points": 21,
+          "runs": 350
+        },
+        "pose": {
+          "count": 1,
+          "id": 702,
+          "mask": null,
+          "ms": 12.8702,
+          "points": 33,
+          "runs": 350
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.996102441914964,
+      "fps": 29.996102441914964,
+      "p95_ms": 34.4789,
+      "preview_fps": 29.996102441914964,
+      "requested_fps": 29.996102441914964,
+      "timestamp": 24.4021439,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 732,
+          "mask": null,
+          "ms": 7.955500000000001,
+          "points": 478,
+          "runs": 366
+        },
+        "hands": {
+          "count": 1,
+          "id": 732,
+          "mask": null,
+          "ms": 18.8008,
+          "points": 21,
+          "runs": 366
+        },
+        "pose": {
+          "count": 1,
+          "id": 732,
+          "mask": null,
+          "ms": 11.4982,
+          "points": 33,
+          "runs": 365
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.018473949871474,
+      "fps": 30.018473949871474,
+      "p95_ms": 34.6213,
+      "preview_fps": 30.018473949871474,
+      "requested_fps": 30.018473949871474,
+      "timestamp": 25.4348413,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 764,
+          "mask": null,
+          "ms": 10.045399999999999,
+          "points": 478,
+          "runs": 382
+        },
+        "hands": {
+          "count": 1,
+          "id": 762,
+          "mask": null,
+          "ms": 22.6505,
+          "points": 21,
+          "runs": 381
+        },
+        "pose": {
+          "count": 1,
+          "id": 764,
+          "mask": null,
+          "ms": 14.3926,
+          "points": 33,
+          "runs": 381
+        },
+        "snowman": {
+          "drag": false,
+          "hands": 1,
+          "melting": false,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 389
+        }
+      },
+      "type": "telemetry"
+    }
+  ]
+}

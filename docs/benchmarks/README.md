@@ -1,5 +1,9 @@
 # Đo hiệu năng Mirra
 
+[Snowman trên Rust Core v0.5.0-alpha.2](v0.5.0-snowman.md)
+
+[Christmas Tree trên Rust Core v0.5.0-alpha.1](v0.5.0-tree.md)
+
 [Kết quả mốc v0.3.1 ở 720p](v0.3.1.md)
 
 [Kết quả Rust Core v0.4.0](v0.4.0.md) · [Cách đo worker Rust độc lập](../../native/README.md#đo-hiệu-năng)

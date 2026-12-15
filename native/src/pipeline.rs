@@ -55,7 +55,7 @@ struct Sample {
     frame: u64,
     runs: u64,
     time_ms: f64,
-    result: Detection,
+    result: Arc<Detection>,
 }
 pub struct Pipeline {
     shared: Arc<Shared>,
@@ -72,13 +72,14 @@ impl Pipeline {
         let size = config.size;
         if !config.tracking.is_empty() {
             let rt = Runtime::load()?;
+            let expressions = matches!(config.mode, Some(crate::modes::Mode::Reaction));
             for &kind in &config.tracking {
                 let rt = rt.clone();
                 let latest = Arc::new(Mutex::new(Sample::default()));
                 pipeline.samples.push((kind, latest.clone()));
                 pipeline.spawn(move |shared| {
-                    let det =
-                        Detector::new(rt, kind).with_context(|| format!("Loading {kind:?}"))?;
+                    let det = Detector::new(rt, kind, expressions)
+                        .with_context(|| format!("Loading {kind:?}"))?;
                     let start = Instant::now();
                     let mut next = 1;
                     let mut rgb = vec![];
@@ -92,13 +93,18 @@ impl Pipeline {
                             .max(timestamp + 1);
                         let (w, h) = downsample(&frame.bgra, size, &mut rgb);
                         drop(frame);
-                        let result = det.run(&rgb, w, h, timestamp)?;
+                        let mut result = det.run(&rgb, w, h, timestamp)?;
+                        if expressions && kind == Kind::Face {
+                            result.tongue = crate::modes::reaction::tongue(
+                                &result, &rgb, w as usize, h as usize,
+                            );
+                        }
                         let mut sample = latest.lock().unwrap();
                         *sample = Sample {
                             frame: id,
                             runs: sample.runs + 1,
                             time_ms: before.elapsed().as_secs_f64() * 1000.,
-                            result,
+                            result: Arc::new(result),
                         };
                     }
                     Ok(())
@@ -131,6 +137,12 @@ impl Pipeline {
     pub fn recovering(&self) -> bool {
         self.shared.latest.lock().unwrap().recovering
     }
+    pub fn detections(&self) -> impl Iterator<Item = (Kind, u64, Arc<Detection>)> + '_ {
+        self.samples.iter().map(|(kind, slot)| {
+            let s = slot.lock().unwrap();
+            (*kind, s.frame, s.result.clone())
+        })
+    }
     pub fn diagnostics(&self) -> serde_json::Value {
         let mut out = json!({});
         for (kind, slot) in &self.samples {
@@ -161,15 +173,36 @@ impl Drop for Pipeline {
     }
 }
 fn downsample(bgra: &[u8], (width, height): (u32, u32), out: &mut Vec<u8>) -> (i32, i32) {
-    let w = width.min(512);
+    let w = width.min(640);
     let h = (height * w / width).max(1);
     out.clear();
     out.reserve((w * h * 3) as usize);
-    for y in 0..h {
-        let row = (y * height / h) * width;
-        for x in 0..w {
-            let i = ((row + x * width / w) * 4) as usize;
-            out.extend_from_slice(&[bgra[i + 2], bgra[i + 1], bgra[i]]);
+    if width >= w * 2 && height >= h * 2 {
+        let stride = width as usize * 4;
+        for y in 0..h {
+            let row0 = (y * height / h) as usize * stride;
+            let row1 = row0 + stride;
+            for x in 0..w {
+                let col = (x * width / w) as usize * 4;
+                let (a, b, c, d) = (row0 + col, row0 + col + 4, row1 + col, row1 + col + 4);
+                let avg = |k: usize| {
+                    ((bgra[a + k] as u16
+                        + bgra[b + k] as u16
+                        + bgra[c + k] as u16
+                        + bgra[d + k] as u16
+                        + 2)
+                        >> 2) as u8
+                };
+                out.extend_from_slice(&[avg(2), avg(1), avg(0)]);
+            }
+        }
+    } else {
+        for y in 0..h {
+            let row = (y * height / h) * width;
+            for x in 0..w {
+                let i = ((row + x * width / w) * 4) as usize;
+                out.extend_from_slice(&[bgra[i + 2], bgra[i + 1], bgra[i]]);
+            }
         }
     }
     (w as i32, h as i32)
@@ -367,5 +400,27 @@ mod tests {
         assert_eq!(rgb, [7, 6, 5, 7, 6, 5]);
         slide(&src, &mut dst, 2, 1);
         assert_eq!(dst, [1, 2, 3, 4, 1, 2, 3, 4]);
+    }
+    #[test]
+    fn downsample_averages_2x2_blocks_for_hd_frames() {
+        let (w, h) = (1280usize, 720usize);
+        let mut bgra = vec![0u8; w * h * 4];
+        // Populate top-left 2x2 block with [0, 40, 80, 255] and [4, 44, 84, 255].
+        for (x, y, px) in [
+            (0usize, 0usize, [0u8, 40, 80, 255]),
+            (1, 0, [4, 44, 84, 255]),
+            (0, 1, [0, 40, 80, 255]),
+            (1, 1, [4, 44, 84, 255]),
+        ] {
+            let i = (y * w + x) * 4;
+            bgra[i..i + 4].copy_from_slice(&px);
+        }
+        let mut rgb = vec![];
+        assert_eq!(
+            downsample(&bgra, (w as u32, h as u32), &mut rgb),
+            (640, 360)
+        );
+        assert_eq!(rgb.len(), 640 * 360 * 3);
+        assert_eq!(&rgb[..3], &[82, 42, 2]);
     }
 }

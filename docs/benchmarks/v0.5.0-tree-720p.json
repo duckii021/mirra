@@ -1,0 +1,1257 @@
+{
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16
+  },
+  "exe_sha256": "c0f262b4a970a1539151a085f7e6e9460c9b3636f6859488c208e85a28eb3c64",
+  "worker": {
+    "device": "preview",
+    "gpu": "Intel(R) UHD Graphics",
+    "height": 720,
+    "pixel_aspect": [
+      1,
+      1
+    ],
+    "type": "running_preview",
+    "version": "0.5.0-alpha.1",
+    "vivid": false,
+    "width": 1280
+  },
+  "size": "1280x720",
+  "mode": "christmas_tree",
+  "tracking": "hands,pose,mask",
+  "source": "image",
+  "image_sha256": "c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b",
+  "warmup_s": 5,
+  "duration_s": 20,
+  "fps": 30.0,
+  "preview_fps": 30.0,
+  "unity_requests_fps": 0.0,
+  "preview_continuous": true,
+  "interval_ms": {
+    "n": 600,
+    "p50": 33.350899999999996,
+    "p95": 34.513000000000005
+  },
+  "capture_to_submit_ms": {
+    "n": 600,
+    "p50": 17.180149999999998,
+    "p95": 18.162399999999998
+  },
+  "readback_ms": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "capture_to_send_ms": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "unity_request_interval_ms": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "minute_samples": [
+    {
+      "start_s": 0,
+      "n": 80,
+      "working_mib": 606.64,
+      "private_mib": 592.33,
+      "handles": 622
+    }
+  ],
+  "peak_private_mib": 595.73828125,
+  "max_interval_ms": 38.016,
+  "interruptions": 0,
+  "cpu_percent_of_host": {
+    "n": 79,
+    "p50": 4.289020944957873,
+    "p95": 5.84578471964259
+  },
+  "gpu_busiest_engine_percent": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "peak_working_mib": 610.046875,
+  "frames_over_50ms": 0,
+  "telemetry": [
+    {
+      "capture_fps": 29.944692153592317,
+      "fps": 29.944692153592317,
+      "p95_ms": 34.7023,
+      "preview_fps": 29.944692153592317,
+      "requested_fps": 0.0,
+      "timestamp": 1.001847,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 103,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 945
+        },
+        "hands": {
+          "count": 0,
+          "id": 29,
+          "mask": null,
+          "ms": 13.7529,
+          "points": null,
+          "runs": 15
+        },
+        "mask": {
+          "count": 0,
+          "id": 31,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 3.7817,
+          "points": null,
+          "runs": 16
+        },
+        "pose": {
+          "count": 1,
+          "id": 31,
+          "mask": null,
+          "ms": 13.6247,
+          "points": 33,
+          "runs": 15
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.99554566146927,
+      "fps": 29.99554566146927,
+      "p95_ms": 34.2736,
+      "preview_fps": 29.99554566146927,
+      "requested_fps": 0.0,
+      "timestamp": 2.0019955,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 107,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 968
+        },
+        "hands": {
+          "count": 0,
+          "id": 59,
+          "mask": null,
+          "ms": 11.554,
+          "points": null,
+          "runs": 30
+        },
+        "mask": {
+          "count": 0,
+          "id": 61,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 6.6543,
+          "points": null,
+          "runs": 31
+        },
+        "pose": {
+          "count": 1,
+          "id": 61,
+          "mask": null,
+          "ms": 14.6889,
+          "points": 33,
+          "runs": 30
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.99921702043577,
+      "fps": 29.99921702043577,
+      "p95_ms": 34.3115,
+      "preview_fps": 29.99921702043577,
+      "requested_fps": 0.0,
+      "timestamp": 3.0020216,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 103,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 956
+        },
+        "hands": {
+          "count": 0,
+          "id": 91,
+          "mask": null,
+          "ms": 14.4505,
+          "points": null,
+          "runs": 46
+        },
+        "mask": {
+          "count": 0,
+          "id": 91,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 7.7183,
+          "points": null,
+          "runs": 46
+        },
+        "pose": {
+          "count": 1,
+          "id": 91,
+          "mask": null,
+          "ms": 15.099400000000001,
+          "points": 33,
+          "runs": 45
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.9943790533654,
+      "fps": 29.9943790533654,
+      "p95_ms": 34.6542,
+      "preview_fps": 29.9943790533654,
+      "requested_fps": 0.0,
+      "timestamp": 4.002209,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 114,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 991
+        },
+        "hands": {
+          "count": 0,
+          "id": 119,
+          "mask": null,
+          "ms": 23.828100000000003,
+          "points": null,
+          "runs": 60
+        },
+        "mask": {
+          "count": 0,
+          "id": 121,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 4.7651,
+          "points": null,
+          "runs": 61
+        },
+        "pose": {
+          "count": 1,
+          "id": 121,
+          "mask": null,
+          "ms": 12.7498,
+          "points": 33,
+          "runs": 60
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.998242103012764,
+      "fps": 29.998242103012764,
+      "p95_ms": 34.4956,
+      "preview_fps": 29.998242103012764,
+      "requested_fps": 0.0,
+      "timestamp": 5.0022676,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 101,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 951
+        },
+        "hands": {
+          "count": 0,
+          "id": 151,
+          "mask": null,
+          "ms": 14.9987,
+          "points": null,
+          "runs": 76
+        },
+        "mask": {
+          "count": 0,
+          "id": 151,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 7.3649,
+          "points": null,
+          "runs": 76
+        },
+        "pose": {
+          "count": 1,
+          "id": 151,
+          "mask": null,
+          "ms": 15.984600000000002,
+          "points": 33,
+          "runs": 75
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.99903132160152,
+      "fps": 29.99903132160152,
+      "p95_ms": 34.2685,
+      "preview_fps": 29.99903132160152,
+      "requested_fps": 0.0,
+      "timestamp": 6.0356343,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 102,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 954
+        },
+        "hands": {
+          "count": 0,
+          "id": 181,
+          "mask": null,
+          "ms": 18.7496,
+          "points": null,
+          "runs": 91
+        },
+        "mask": {
+          "count": 0,
+          "id": 181,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 6.3838,
+          "points": null,
+          "runs": 91
+        },
+        "pose": {
+          "count": 1,
+          "id": 181,
+          "mask": null,
+          "ms": 19.6712,
+          "points": 33,
+          "runs": 90
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.015413398899906,
+      "fps": 30.015413398899906,
+      "p95_ms": 34.5185,
+      "preview_fps": 30.015413398899906,
+      "requested_fps": 0.0,
+      "timestamp": 7.068437,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 112,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 986
+        },
+        "hands": {
+          "count": 0,
+          "id": 211,
+          "mask": null,
+          "ms": 19.205199999999998,
+          "points": null,
+          "runs": 106
+        },
+        "mask": {
+          "count": 0,
+          "id": 213,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 6.2556,
+          "points": null,
+          "runs": 107
+        },
+        "pose": {
+          "count": 1,
+          "id": 213,
+          "mask": null,
+          "ms": 14.2527,
+          "points": 33,
+          "runs": 106
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.995419699411904,
+      "fps": 29.995419699411904,
+      "p95_ms": 34.4043,
+      "preview_fps": 29.995419699411904,
+      "requested_fps": 0.0,
+      "timestamp": 8.0685897,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 103,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 952
+        },
+        "hands": {
+          "count": 0,
+          "id": 243,
+          "mask": null,
+          "ms": 13.6228,
+          "points": null,
+          "runs": 122
+        },
+        "mask": {
+          "count": 0,
+          "id": 243,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 7.233,
+          "points": null,
+          "runs": 122
+        },
+        "pose": {
+          "count": 1,
+          "id": 243,
+          "mask": null,
+          "ms": 14.6448,
+          "points": 33,
+          "runs": 121
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.95636854920808,
+      "fps": 29.95636854920808,
+      "p95_ms": 34.3636,
+      "preview_fps": 29.95636854920808,
+      "requested_fps": 0.0,
+      "timestamp": 9.0700462,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 107,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 970
+        },
+        "hands": {
+          "count": 0,
+          "id": 273,
+          "mask": null,
+          "ms": 14.082,
+          "points": null,
+          "runs": 137
+        },
+        "mask": {
+          "count": 0,
+          "id": 273,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 4.7191,
+          "points": null,
+          "runs": 137
+        },
+        "pose": {
+          "count": 1,
+          "id": 273,
+          "mask": null,
+          "ms": 16.927500000000002,
+          "points": 33,
+          "runs": 136
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.01512568688647,
+      "fps": 30.01512568688647,
+      "p95_ms": 34.686099999999996,
+      "preview_fps": 30.01512568688647,
+      "requested_fps": 0.0,
+      "timestamp": 10.1028588,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 105,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 953
+        },
+        "hands": {
+          "count": 0,
+          "id": 303,
+          "mask": null,
+          "ms": 11.567400000000001,
+          "points": null,
+          "runs": 152
+        },
+        "mask": {
+          "count": 0,
+          "id": 303,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 4.5587,
+          "points": null,
+          "runs": 152
+        },
+        "pose": {
+          "count": 1,
+          "id": 303,
+          "mask": null,
+          "ms": 12.6316,
+          "points": 33,
+          "runs": 151
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.013390813172162,
+      "fps": 30.013390813172162,
+      "p95_ms": 34.391400000000004,
+      "preview_fps": 30.013390813172162,
+      "requested_fps": 0.0,
+      "timestamp": 11.1357311,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 105,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 967
+        },
+        "hands": {
+          "count": 0,
+          "id": 335,
+          "mask": null,
+          "ms": 15.984499999999999,
+          "points": null,
+          "runs": 168
+        },
+        "mask": {
+          "count": 0,
+          "id": 335,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 7.9842,
+          "points": null,
+          "runs": 168
+        },
+        "pose": {
+          "count": 1,
+          "id": 335,
+          "mask": null,
+          "ms": 16.915599999999998,
+          "points": 33,
+          "runs": 167
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.9965929676181,
+      "fps": 29.9965929676181,
+      "p95_ms": 34.5766,
+      "preview_fps": 29.9965929676181,
+      "requested_fps": 0.0,
+      "timestamp": 12.1691818,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 111,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 986
+        },
+        "hands": {
+          "count": 0,
+          "id": 365,
+          "mask": null,
+          "ms": 13.0752,
+          "points": null,
+          "runs": 183
+        },
+        "mask": {
+          "count": 0,
+          "id": 365,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 6.552,
+          "points": null,
+          "runs": 183
+        },
+        "pose": {
+          "count": 1,
+          "id": 365,
+          "mask": null,
+          "ms": 14.1374,
+          "points": 33,
+          "runs": 182
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.993696486044946,
+      "fps": 29.993696486044946,
+      "p95_ms": 34.4781,
+      "preview_fps": 29.993696486044946,
+      "requested_fps": 0.0,
+      "timestamp": 13.2027323,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 101,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 939
+        },
+        "hands": {
+          "count": 0,
+          "id": 397,
+          "mask": null,
+          "ms": 15.3597,
+          "points": null,
+          "runs": 199
+        },
+        "mask": {
+          "count": 0,
+          "id": 397,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 7.5764,
+          "points": null,
+          "runs": 199
+        },
+        "pose": {
+          "count": 1,
+          "id": 397,
+          "mask": null,
+          "ms": 16.7163,
+          "points": 33,
+          "runs": 198
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.000932932236992,
+      "fps": 30.000932932236992,
+      "p95_ms": 34.3354,
+      "preview_fps": 30.000932932236992,
+      "requested_fps": 0.0,
+      "timestamp": 14.2360335,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 103,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 956
+        },
+        "hands": {
+          "count": 0,
+          "id": 427,
+          "mask": null,
+          "ms": 15.552200000000001,
+          "points": null,
+          "runs": 214
+        },
+        "mask": {
+          "count": 0,
+          "id": 427,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 7.936800000000001,
+          "points": null,
+          "runs": 214
+        },
+        "pose": {
+          "count": 1,
+          "id": 427,
+          "mask": null,
+          "ms": 16.9366,
+          "points": 33,
+          "runs": 213
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.02516399308724,
+      "fps": 30.02516399308724,
+      "p95_ms": 34.6774,
+      "preview_fps": 30.02516399308724,
+      "requested_fps": 0.0,
+      "timestamp": 15.2685008,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 111,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 985
+        },
+        "hands": {
+          "count": 0,
+          "id": 459,
+          "mask": null,
+          "ms": 12.814499999999999,
+          "points": null,
+          "runs": 230
+        },
+        "mask": {
+          "count": 0,
+          "id": 459,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 6.3671999999999995,
+          "points": null,
+          "runs": 230
+        },
+        "pose": {
+          "count": 1,
+          "id": 459,
+          "mask": null,
+          "ms": 13.8766,
+          "points": 33,
+          "runs": 229
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.956987756978528,
+      "fps": 29.956987756978528,
+      "p95_ms": 34.653200000000005,
+      "preview_fps": 29.956987756978528,
+      "requested_fps": 0.0,
+      "timestamp": 16.2699366,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 98,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 929
+        },
+        "hands": {
+          "count": 0,
+          "id": 487,
+          "mask": null,
+          "ms": 21.1177,
+          "points": null,
+          "runs": 244
+        },
+        "mask": {
+          "count": 0,
+          "id": 489,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 7.1899,
+          "points": null,
+          "runs": 245
+        },
+        "pose": {
+          "count": 1,
+          "id": 489,
+          "mask": null,
+          "ms": 16.022399999999998,
+          "points": 33,
+          "runs": 244
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.01131039159048,
+      "fps": 30.01131039159048,
+      "p95_ms": 34.6868,
+      "preview_fps": 30.01131039159048,
+      "requested_fps": 0.0,
+      "timestamp": 17.3028805,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 89,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 890
+        },
+        "hands": {
+          "count": 0,
+          "id": 519,
+          "mask": null,
+          "ms": 13.228,
+          "points": null,
+          "runs": 260
+        },
+        "mask": {
+          "count": 0,
+          "id": 519,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 6.8092,
+          "points": null,
+          "runs": 260
+        },
+        "pose": {
+          "count": 1,
+          "id": 519,
+          "mask": null,
+          "ms": 14.522200000000002,
+          "points": 33,
+          "runs": 259
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.03049548380097,
+      "fps": 30.03049548380097,
+      "p95_ms": 34.5202,
+      "preview_fps": 30.03049548380097,
+      "requested_fps": 0.0,
+      "timestamp": 18.3351645,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 105,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 955
+        },
+        "hands": {
+          "count": 0,
+          "id": 549,
+          "mask": null,
+          "ms": 20.667499999999997,
+          "points": null,
+          "runs": 275
+        },
+        "mask": {
+          "count": 0,
+          "id": 551,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 6.7158,
+          "points": null,
+          "runs": 276
+        },
+        "pose": {
+          "count": 1,
+          "id": 551,
+          "mask": null,
+          "ms": 14.5534,
+          "points": 33,
+          "runs": 275
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.990606168196994,
+      "fps": 29.990606168196994,
+      "p95_ms": 34.5824,
+      "preview_fps": 29.990606168196994,
+      "requested_fps": 0.0,
+      "timestamp": 19.3688215,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 99,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 936
+        },
+        "hands": {
+          "count": 0,
+          "id": 581,
+          "mask": null,
+          "ms": 22.259600000000002,
+          "points": null,
+          "runs": 291
+        },
+        "mask": {
+          "count": 0,
+          "id": 581,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 6.701300000000001,
+          "points": null,
+          "runs": 291
+        },
+        "pose": {
+          "count": 1,
+          "id": 581,
+          "mask": null,
+          "ms": 14.1915,
+          "points": 33,
+          "runs": 290
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.984527983560483,
+      "fps": 29.984527983560483,
+      "p95_ms": 34.8446,
+      "preview_fps": 29.984527983560483,
+      "requested_fps": 0.0,
+      "timestamp": 20.3693375,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 76,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 815
+        },
+        "hands": {
+          "count": 0,
+          "id": 611,
+          "mask": null,
+          "ms": 16.5961,
+          "points": null,
+          "runs": 306
+        },
+        "mask": {
+          "count": 0,
+          "id": 611,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 8.3789,
+          "points": null,
+          "runs": 306
+        },
+        "pose": {
+          "count": 1,
+          "id": 611,
+          "mask": null,
+          "ms": 18.450000000000003,
+          "points": 33,
+          "runs": 305
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.026408710758023,
+      "fps": 30.026408710758023,
+      "p95_ms": 34.5139,
+      "preview_fps": 30.026408710758023,
+      "requested_fps": 0.0,
+      "timestamp": 21.401762,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 96,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 914
+        },
+        "hands": {
+          "count": 0,
+          "id": 641,
+          "mask": null,
+          "ms": 21.5778,
+          "points": null,
+          "runs": 321
+        },
+        "mask": {
+          "count": 0,
+          "id": 643,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 6.018,
+          "points": null,
+          "runs": 322
+        },
+        "pose": {
+          "count": 1,
+          "id": 643,
+          "mask": null,
+          "ms": 13.5165,
+          "points": 33,
+          "runs": 321
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.985957576067126,
+      "fps": 29.985957576067126,
+      "p95_ms": 34.5862,
+      "preview_fps": 29.985957576067126,
+      "requested_fps": 0.0,
+      "timestamp": 22.4022303,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 101,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 950
+        },
+        "hands": {
+          "count": 0,
+          "id": 671,
+          "mask": null,
+          "ms": 23.9148,
+          "points": null,
+          "runs": 336
+        },
+        "mask": {
+          "count": 0,
+          "id": 673,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 7.6195,
+          "points": null,
+          "runs": 337
+        },
+        "pose": {
+          "count": 1,
+          "id": 671,
+          "mask": null,
+          "ms": 16.5776,
+          "points": 33,
+          "runs": 335
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.991113633030533,
+      "fps": 29.991113633030533,
+      "p95_ms": 34.1237,
+      "preview_fps": 29.991113633030533,
+      "requested_fps": 0.0,
+      "timestamp": 23.4025266,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 101,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 941
+        },
+        "hands": {
+          "count": 0,
+          "id": 701,
+          "mask": null,
+          "ms": 21.9542,
+          "points": null,
+          "runs": 351
+        },
+        "mask": {
+          "count": 0,
+          "id": 703,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 10.7776,
+          "points": null,
+          "runs": 352
+        },
+        "pose": {
+          "count": 1,
+          "id": 701,
+          "mask": null,
+          "ms": 15.1349,
+          "points": 33,
+          "runs": 350
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.02306740062413,
+      "fps": 30.02306740062413,
+      "p95_ms": 34.2931,
+      "preview_fps": 30.02306740062413,
+      "requested_fps": 0.0,
+      "timestamp": 24.435066,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 94,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 913
+        },
+        "hands": {
+          "count": 0,
+          "id": 733,
+          "mask": null,
+          "ms": 25.0887,
+          "points": null,
+          "runs": 367
+        },
+        "mask": {
+          "count": 0,
+          "id": 733,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 8.7623,
+          "points": null,
+          "runs": 367
+        },
+        "pose": {
+          "count": 1,
+          "id": 733,
+          "mask": null,
+          "ms": 18.433,
+          "points": 33,
+          "runs": 366
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.97484211501287,
+      "fps": 29.97484211501287,
+      "p95_ms": 34.4591,
+      "preview_fps": 29.97484211501287,
+      "requested_fps": 0.0,
+      "timestamp": 25.4359053,
+      "tracking": {
+        "christmas_tree": {
+          "bulbs": 107,
+          "dark": false,
+          "drag": false,
+          "hands": 0,
+          "ornaments": 0,
+          "person": true,
+          "sprites": 962
+        },
+        "hands": {
+          "count": 0,
+          "id": 763,
+          "mask": null,
+          "ms": 20.8609,
+          "points": null,
+          "runs": 382
+        },
+        "mask": {
+          "count": 0,
+          "id": 763,
+          "mask": [
+            512,
+            288
+          ],
+          "ms": 6.0663,
+          "points": null,
+          "runs": 382
+        },
+        "pose": {
+          "count": 1,
+          "id": 763,
+          "mask": null,
+          "ms": 14.681700000000001,
+          "points": 33,
+          "runs": 381
+        }
+      },
+      "type": "telemetry"
+    }
+  ]
+}

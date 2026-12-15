@@ -23,7 +23,13 @@ def load_config_spec(app_dir=None) -> dict:
             'save': lambda values: store.save(validate_patch(FogConfig(), values)), 'reset': store.allow_reset}
 
 
-MODE = ModeSpec(id='fog_mirror', name='Fog Mirror',
+def native_worker() -> str | None:
+    from mirra.core.native_worker import find_worker
+
+    return find_worker("hand_landmarker.task")
+
+
+MODE = ModeSpec(native_worker=native_worker, id='fog_mirror', name='Fog Mirror',
     tagline='Một tay tạo sương · hai tay lau · ngón trỏ viết',
     supports_calibration=False, calibration_file=None, assets_subdir=None,
     run_cli=run_cli, load_qt_content=load_qt_content,

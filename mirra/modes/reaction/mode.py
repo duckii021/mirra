@@ -22,7 +22,14 @@ def load_qt_content() -> dict:
     return content()
 
 
+def native_worker() -> str | None:
+    from mirra.core.native_worker import find_worker
+
+    return find_worker("hand_landmarker.task", "pose_landmarker_lite.task", "face_landmarker.task")
+
+
 MODE = ModeSpec(
+    native_worker=native_worker,
     id=MODE_ID,
     name="Reaction",
     tagline="Nhận diện biểu cảm khuôn mặt, tay & dáng — tự động ghép meme lên hình ảnh",

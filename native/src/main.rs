@@ -1,5 +1,6 @@
 mod camera;
 mod gpu;
+mod modes;
 mod pipeline;
 mod tracking;
 mod unity;
@@ -32,6 +33,9 @@ const PERIOD: Duration = Duration::from_nanos(33_333_333);
 #[derive(Clone)]
 struct Config {
     camera: usize,
+    calibrate: bool,
+    root: PathBuf,
+    commands: Arc<std::sync::Mutex<Vec<String>>>,
     size: (u32, u32),
     flip: bool,
     vivid: bool,
@@ -41,17 +45,30 @@ struct Config {
     duration: Option<Duration>,
     image: Option<PathBuf>,
     tracking: Vec<Kind>,
+    mode: Option<modes::Mode>,
     reopen: Arc<AtomicBool>,
+    hud: Arc<AtomicBool>,
 }
 impl Config {
     fn title(&self) -> String {
+        self.window_title(false)
+    }
+    fn window_title(&self, locked: bool) -> String {
         let suffix = if self.vivid { " • Vivid" } else { "" };
-        format!("Mirra Core • {}{suffix}", env!("CARGO_PKG_VERSION"))
+        let lock = if locked { " • Đã khóa" } else { "" };
+        let mode = self.mode.map_or("Mirra Core", modes::Mode::title);
+        format!("{mode} • {}{suffix}{lock}", env!("CARGO_PKG_VERSION"))
     }
 }
 fn parse(args: impl Iterator<Item = String>) -> Result<Config> {
     let mut c = Config {
         camera: 0,
+        calibrate: false,
+        commands: Arc::default(),
+        root: std::env::current_exe()?
+            .parent()
+            .context("Missing executable folder")?
+            .to_owned(),
         size: (1280, 720),
         flip: true,
         vivid: false,
@@ -61,7 +78,9 @@ fn parse(args: impl Iterator<Item = String>) -> Result<Config> {
         duration: None,
         image: None,
         tracking: vec![],
+        mode: None,
         reopen: Arc::default(),
+        hud: Arc::default(),
     };
     let mut args = args;
     while let Some(arg) = args.next() {
@@ -79,6 +98,17 @@ fn parse(args: impl Iterator<Item = String>) -> Result<Config> {
                     (1..=3840).contains(&c.size.0) && (1..=2160).contains(&c.size.1),
                     "Maximum size is 3840x2160"
                 );
+            }
+            "--app-dir" => c.root = value()?.into(),
+            "--calibrate" => c.calibrate = true,
+            "--mode" => {
+                c.mode = Some(match value()?.as_str() {
+                    "christmas_tree" => modes::Mode::ChristmasTree,
+                    "snowman" => modes::Mode::Snowman,
+                    "reaction" => modes::Mode::Reaction,
+                    "fog_mirror" => modes::Mode::Fog,
+                    _ => bail!("Expected reaction, fog_mirror, christmas_tree or snowman"),
+                });
             }
             "--tracking" => {
                 c.tracking.clear();
@@ -111,6 +141,16 @@ fn parse(args: impl Iterator<Item = String>) -> Result<Config> {
             _ => bail!("Unknown flag {arg}. Use --help"),
         }
     }
+    if let Some(mode) = c.mode {
+        c.tracking = mode.tracking();
+    }
+    if c.calibrate {
+        ensure!(
+            matches!(c.mode, Some(modes::Mode::Reaction)) && !c.vcam,
+            "Calibration is a Reaction preview action"
+        );
+        c.tracking = vec![Kind::Face];
+    }
     Ok(c)
 }
 fn emit(data: serde_json::Value) {
@@ -119,9 +159,26 @@ fn emit(data: serde_json::Value) {
     let _ = stdout.flush();
 }
 
+fn atomic_write(path: &std::path::Path, bytes: &[u8]) -> Result<()> {
+    let tmp = path.with_extension(format!("{}.tmp", std::process::id()));
+    let mut f = std::fs::File::create_new(&tmp)?;
+    let result = (|| -> Result<()> {
+        f.write_all(bytes)?;
+        f.sync_all()?;
+        drop(f);
+        std::fs::rename(&tmp, path)?;
+        Ok(())
+    })();
+    if result.is_err() {
+        let _ = std::fs::remove_file(tmp);
+    }
+    result
+}
+
 struct Viewer {
     window: Arc<Window>,
     gpu: gpu::Gpu,
+    effect: Option<Box<dyn modes::Effect>>,
     output: Option<unity::Sender>,
     pipeline: pipeline::Pipeline,
     next: Instant,
@@ -129,7 +186,9 @@ struct Viewer {
     last: Instant,
     previous_id: u64,
     debug: bool,
+    locked: bool,
     reconnecting: bool,
+    custom_title: bool,
     samples: Vec<f64>,
     presented: u32,
     requested: u32,
@@ -147,7 +206,10 @@ impl Viewer {
                     .with_inner_size(PhysicalSize::new(width, (width * h / w).max(1))),
             )?,
         );
-        let gpu = pollster::block_on(gpu::Gpu::new(window.clone(), c.size, c.flip))?;
+        let mut gpu = pollster::block_on(gpu::Gpu::new(window.clone(), c.size, c.flip))?;
+        if let Some(mode) = c.mode {
+            gpu.enable_overlay(mode.atlas())?;
+        }
         let output = if c.vcam {
             Some(unity::Sender::new(c.size)?)
         } else {
@@ -158,6 +220,7 @@ impl Viewer {
         Ok(Self {
             window,
             gpu,
+            effect: c.mode.map(|m| m.create(c)),
             output,
             pipeline,
             next: now,
@@ -165,7 +228,9 @@ impl Viewer {
             last: now,
             previous_id: 0,
             debug: false,
+            locked: false,
             reconnecting: false,
+            custom_title: false,
             samples: vec![],
             presented: 0,
             requested: 0,
@@ -173,7 +238,19 @@ impl Viewer {
             report_id: 0,
         })
     }
+    fn toggle_debug(&mut self, c: &Config) {
+        self.debug = !self.debug;
+        if let Some(effect) = &mut self.effect {
+            effect.set_debug(self.debug);
+        }
+        if !self.debug && !self.reconnecting {
+            self.window.set_title(&c.window_title(self.locked));
+        }
+    }
     fn tick(&mut self, c: &Config) -> Result<bool> {
+        if c.hud.swap(false, Ordering::Relaxed) {
+            self.toggle_debug(c)
+        }
         if let Some(output) = &mut self.output {
             if let Some(export) = self.gpu.poll_export(output)? {
                 self.requested += u32::from(export.requested);
@@ -202,6 +279,9 @@ impl Viewer {
                     self.reconnecting = true;
                     self.window
                         .set_title("Mirra Core • Đang kết nối lại camera…");
+                    if let Some(effect) = &mut self.effect {
+                        effect.reset_tracking()
+                    }
                     self.gpu.clear_preview()?;
                 }
                 self.next = now + Duration::from_millis(50);
@@ -215,10 +295,45 @@ impl Viewer {
             return Ok(true);
         };
         if self.reconnecting {
-            self.window.set_title(&c.title());
+            self.window.set_title(&c.window_title(self.locked));
             self.reconnecting = false;
         }
-        let presented = self.gpu.render(&frame, c.vivid, self.output.as_mut())?;
+        if let Some(effect) = &mut self.effect {
+            for cmd in c.commands.lock().unwrap().drain(..) {
+                effect.command(&cmd);
+            }
+            if effect.done() {
+                return Ok(false);
+            }
+        }
+        let (x, y) = frame.pixel_aspect;
+        let scene = self
+            .effect
+            .as_mut()
+            .map(|effect| effect.tick(&self.pipeline, x as f32 / y as f32));
+        let presented = self
+            .gpu
+            .render(&frame, c.vivid, scene, self.output.as_mut())?;
+        if let Some(effect) = &mut self.effect {
+            if let Some(request) = effect.take_snapshot() {
+                self.gpu.snapshot(request);
+            }
+            let is_locked = effect.locked();
+            let lock_changed = self.locked != is_locked;
+            if lock_changed {
+                self.locked = is_locked;
+                emit(json!({"type":"lock_changed","locked":self.locked}));
+            }
+            if let Some(text) = effect.title() {
+                self.window.set_title(&text);
+                self.custom_title = true;
+            } else if self.custom_title || lock_changed {
+                if !self.debug && !self.reconnecting {
+                    self.window.set_title(&c.window_title(self.locked));
+                }
+                self.custom_title = false;
+            }
+        }
         let done = Instant::now();
         let start = *self.start.get_or_insert_with(|| {
             emit(json!({
@@ -251,13 +366,16 @@ impl Viewer {
         if secs >= 1. {
             let fps = self.samples.len() as f64 / secs;
             let p95 = percentile(&mut self.samples);
-            let tracking = self.pipeline.diagnostics();
+            let mut tracking = self.pipeline.diagnostics();
+            if let Some(effect) = &self.effect {
+                tracking[c.mode.unwrap().name()] = effect.diagnostics();
+            }
             emit(
                 json!({"type":"telemetry","timestamp":elapsed,"fps":fps,"p95_ms":p95,
                 "capture_fps":(frame.id-self.report_id) as f64/secs,"preview_fps":self.presented as f64/secs,
                 "requested_fps":self.requested as f64/secs,"tracking":tracking}),
             );
-            if self.debug {
+            if self.debug && !self.custom_title {
                 let mut title =
                     format!("Mirra Core | {fps:.1} FPS | p95 {p95:.1} ms | {latency:.1} ms");
                 if c.vivid {
@@ -270,6 +388,15 @@ impl Viewer {
                     let name = kind.name();
                     let key = if *kind == Kind::Mask { "mask" } else { "count" };
                     title.push_str(&format!(" | {name} {}", tracking[name][key]));
+                }
+                if let Some(mode) = c.mode {
+                    let info = &tracking[mode.name()];
+                    if let Some(pose) = info["shown"].as_str() {
+                        title.push_str(&format!(" | {pose}"));
+                    }
+                }
+                if self.locked {
+                    title.push_str(" | Đã khóa");
                 }
                 self.window.set_title(&title);
             }
@@ -311,6 +438,11 @@ impl ApplicationHandler for App {
     }
     fn window_event(&mut self, el: &ActiveEventLoop, _: WindowId, event: WindowEvent) {
         let Some(v) = &mut self.viewer else { return };
+        if let Some(effect) = &mut v.effect {
+            if effect.event(&event, v.window.inner_size().into()) {
+                v.toggle_debug(&self.config);
+            }
+        }
         match event {
             WindowEvent::CloseRequested => el.exit(),
             WindowEvent::Resized(s) => v.gpu.resize(s.width, s.height),
@@ -318,16 +450,15 @@ impl ApplicationHandler for App {
                 if event.state == ElementState::Pressed && !event.repeat =>
             {
                 match event.physical_key {
-                    PhysicalKey::Code(KeyCode::Escape) => el.exit(),
+                    PhysicalKey::Code(KeyCode::Escape | KeyCode::KeyQ) => el.exit(),
                     PhysicalKey::Code(KeyCode::KeyO) => {
                         self.config.vivid = !self.config.vivid;
-                        v.window.set_title(&self.config.title());
+                        if !v.debug && !v.reconnecting && !v.custom_title {
+                            v.window.set_title(&self.config.window_title(v.locked));
+                        }
                     }
                     PhysicalKey::Code(KeyCode::KeyD) => {
-                        v.debug = !v.debug;
-                        if !v.debug {
-                            v.window.set_title(&self.config.title());
-                        }
+                        v.toggle_debug(&self.config);
                     }
                     _ => {}
                 }
@@ -362,7 +493,7 @@ impl ApplicationHandler for App {
 fn run() -> Result<()> {
     match std::env::args().nth(1).as_deref() {
         Some("--help" | "-h") => {
-            println!("Mirra Core {} | Windows x64\n--list | [--camera INDEX | --image PATH] [--size 1280x720] [--no-flip] [--vivid] [--vcam] [--tracking hands,face,pose,mask|all] [--duration SECONDS] [--worker] [--benchmark]\nO: toggle vivid colors, D: diagnostics, Esc: quit",env!("CARGO_PKG_VERSION"));
+            println!("Mirra Core {} | Windows x64\n--list | [--camera INDEX | --image PATH] [--size 1280x720] [--no-flip] [--vivid] [--vcam] [--mode reaction|fog_mirror|christmas_tree|snowman] [--app-dir PATH] [--calibrate] [--tracking hands,face,pose,mask|all] [--duration SECONDS] [--worker] [--benchmark]\nO: toggle vivid colors, D: diagnostics, L: lock/unlock tree & snowman, T: room lights / melt snowman, Esc: quit",env!("CARGO_PKG_VERSION"));
             return Ok(());
         }
         Some("--list") => {
@@ -382,10 +513,23 @@ fn run() -> Result<()> {
     if config.worker {
         let stop = stop.clone();
         let reopen = config.reopen.clone();
+        let hud = config.hud.clone();
+        let commands = config.commands.clone();
         std::thread::spawn(move || {
             for line in io::stdin().lock().lines().map_while(Result::ok) {
+                if line.trim() == "hud" {
+                    hud.fetch_xor(true, Ordering::Relaxed);
+                }
                 if line.trim() == "reopen_camera" {
                     reopen.store(true, Ordering::Relaxed);
+                }
+                if line == "lock"
+                    || line == "recalibrate"
+                    || line.starts_with("test:")
+                    || line.starts_with('{')
+                {
+                    commands.lock().unwrap().push(line);
+                    continue;
                 }
                 if line.trim() == "stop" {
                     break;

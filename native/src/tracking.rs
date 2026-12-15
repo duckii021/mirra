@@ -56,6 +56,7 @@ struct Options {
 }
 #[repr(C)]
 union Parameters {
+    face: FaceParameters,
     thresholds: [f32; 4],
     segment: Segment,
 }
@@ -73,6 +74,21 @@ struct List {
     count: u32,
 }
 type Results = [List; 3];
+#[repr(C)]
+struct Category {
+    index: i32,
+    score: f32,
+    name: *const c_char,
+    display: *const c_char,
+}
+#[repr(C)]
+#[derive(Clone, Copy)]
+struct FaceParameters {
+    thresholds: [f32; 3],
+    blendshapes: u8,
+    matrices: u8,
+    padding: [u8; 2],
+}
 #[repr(C)]
 struct Landmark {
     xyz: [f32; 3],
@@ -172,11 +188,15 @@ pub struct Detector {
 }
 #[derive(Default)]
 pub struct Detection {
+    pub scores: std::collections::BTreeMap<String, f32>,
+    pub visible: bool,
+    pub tongue: f32,
+    pub world: Vec<Vec<[f32; 3]>>,
     pub landmarks: Vec<Vec<[f32; 3]>>,
     pub mask: Option<(usize, usize, Vec<f32>)>,
 }
 impl Detector {
-    pub fn new(rt: Arc<Runtime>, kind: Kind) -> Result<Self> {
+    pub fn new(rt: Arc<Runtime>, kind: Kind, expressions: bool) -> Result<Self> {
         let (task, filename) = kind.task();
         let mut path = rt.root.join("models").join(filename);
         if kind == Kind::Mask && !path.exists() {
@@ -198,7 +218,16 @@ impl Detector {
         } else {
             Vec::new()
         };
-        let parameters = if kind == Kind::Mask {
+        let parameters = if kind == Kind::Face && expressions {
+            Parameters {
+                face: FaceParameters {
+                    thresholds: [0.5; 3],
+                    blendshapes: 1,
+                    matrices: 0,
+                    padding: [0; 2],
+                },
+            }
+        } else if kind == Kind::Mask {
             Parameters {
                 segment: Segment {
                     locale: c"en".as_ptr(),
@@ -206,6 +235,10 @@ impl Detector {
                     category: 0,
                     reserved: [0; 6],
                 },
+            }
+        } else if kind == Kind::Hands {
+            Parameters {
+                thresholds: [0.40, 0.38, 0.38, 0.],
             }
         } else {
             Parameters {
@@ -323,18 +356,50 @@ impl Detector {
             }
             out.mask = Some((w as usize, h as usize, pixels));
         } else {
-            let list = &r[usize::from(self.kind != Kind::Face)];
-            ensure!(list.count <= 2, "Invalid landmark count");
-            for i in 0..list.count {
-                ensure!(!list.data.is_null(), "Missing landmarks");
-                let group = &*list.data.cast::<List>().add(i as usize);
+            if self.kind == Kind::Face && r[1].count > 0 {
                 ensure!(
-                    !group.data.is_null() && group.count <= 512,
-                    "Invalid landmarks"
+                    r[1].count == 1 && !r[1].data.is_null(),
+                    "Invalid face categories"
                 );
-                let points =
-                    slice::from_raw_parts(group.data.cast::<Landmark>(), group.count as usize);
-                out.landmarks.push(points.iter().map(|p| p.xyz).collect());
+                let list = &*r[1].data.cast::<List>();
+                ensure!(
+                    !list.data.is_null() && list.count <= 128,
+                    "Invalid face scores"
+                );
+                for cat in slice::from_raw_parts(list.data.cast::<Category>(), list.count as usize)
+                {
+                    if !cat.name.is_null() && cat.score.is_finite() {
+                        out.scores.insert(
+                            CStr::from_ptr(cat.name).to_string_lossy().into_owned(),
+                            cat.score,
+                        );
+                    }
+                }
+            }
+            let mut copy_groups = |index: usize, dest: &mut Vec<Vec<[f32; 3]>>| -> Result<()> {
+                let list = &r[index];
+                ensure!(list.count <= 2, "Invalid landmark count");
+                for i in 0..list.count {
+                    ensure!(!list.data.is_null(), "Missing landmarks");
+                    let group = &*list.data.cast::<List>().add(i as usize);
+                    ensure!(
+                        !group.data.is_null() && group.count <= 512,
+                        "Invalid landmarks"
+                    );
+                    let points =
+                        slice::from_raw_parts(group.data.cast::<Landmark>(), group.count as usize);
+                    if self.kind == Kind::Pose && points.len() > 14 {
+                        out.visible = points[11..15]
+                            .iter()
+                            .all(|p| p.has_visibility == 0 || p.visibility > 0.5);
+                    }
+                    dest.push(points.iter().map(|p| p.xyz).collect());
+                }
+                Ok(())
+            };
+            copy_groups(usize::from(self.kind != Kind::Face), &mut out.landmarks)?;
+            if self.kind == Kind::Hands {
+                copy_groups(2, &mut out.world)?;
             }
         }
         Ok(out)

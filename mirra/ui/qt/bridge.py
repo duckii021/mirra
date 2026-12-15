@@ -48,6 +48,8 @@ class QtController(QObject):
         self._format_request = None
         self._save_request = None
         self._mirror = True
+        self._use_native = False
+        self._locked = False
         self._status = "Sẵn sàng"
         self._logs = []
         self._buffer = b""
@@ -86,6 +88,7 @@ class QtController(QObject):
 
     def _load_content(self):
         data = self._mode.load_qt_content() if self._mode.load_qt_content else {}
+        self._native_path = self._mode.native_worker() if self._mode.native_worker else None
         return {"poses": data.get("poses", []), "guide": data.get("guide", []),
                 "actions": data.get("actions", self._generic_actions())}
 
@@ -175,6 +178,14 @@ class QtController(QObject):
     def supportsCalibration(self):
         return self._mode.supports_calibration
 
+    @Property(bool, notify=stateChanged)
+    def supportsLock(self):
+        return self._mode.supports_lock
+
+    @Property(bool, notify=stateChanged)
+    def locked(self):
+        return self._locked
+
     @Property(str, notify=stateChanged)
     def driverText(self):
         return self._driver.device_name or "Chưa cài driver"
@@ -215,6 +226,7 @@ class QtController(QObject):
         if mode is None:
             return
         self._mode = mode
+        self._locked = False
         self._controls.set_spec(mode.load_config_spec)
         self._content = self._load_content()
         self._calibration = mode.calibration_info(get_app_dir())
@@ -352,11 +364,37 @@ class QtController(QObject):
         self._calibration_skips.add(self.modeId)
         self.startAction(action)
 
+    @Property(bool, notify=contentChanged)
+    def nativeAvailable(self):
+        return bool(self._native_path)
+
+    @Property(bool, notify=stateChanged)
+    def useNative(self):
+        return bool(self._native_path and self._use_native)
+
+    @Slot(bool)
+    def setUseNative(self, enabled):
+        if not self.running and self._native_path:
+            self._use_native = enabled
+            self.stateChanged.emit()
+
     def worker_command(self, action: str) -> list[str]:
         if action not in ("calibrate", "preview", "vcam"):
             raise ValueError(f"Unknown action: {action}")
         if action == "calibrate" and not self.supportsCalibration:
             raise ValueError("This mode does not support calibration")
+        if self.useNative:
+            cmd = [self._native_path, "--mode", self._mode.id, "--worker",
+                   "--camera", str(self._camera), "--size", self._size]
+            if self._mode.supports_calibration or self._mode.load_config_spec:
+                cmd.extend(["--app-dir", get_app_dir()])
+            if action == "calibrate":
+                cmd.append("--calibrate")
+            if not self._mirror:
+                cmd.append("--no-flip")
+            if action == "vcam":
+                cmd.append("--vcam")
+            return cmd
         return build_worker_cmd(self._mode.id, action, self._camera, self._size, self._mirror)
 
     @Slot(str)
@@ -374,6 +412,7 @@ class QtController(QObject):
         self._generation += 1
         self._stopping_generation = None
         self._action = action
+        self._locked = False
         self._save_request = None
         self._format_request = None
         self._controls.worker_finished()
@@ -429,6 +468,12 @@ class QtController(QObject):
                     if kind == 'save_requested' and event.get('session') == self._controls.session.session:
                         self.requestSaveFile('Ảnh PNG (*.png)', 'save_png')
                         continue
+                    if kind == "lock_changed":
+                        locked = bool(event.get("locked"))
+                        if locked != self._locked:
+                            self._locked = locked
+                            self.stateChanged.emit()
+                        continue
                     labels = {"loading_models": "Đang kiểm tra model…", "opening_camera": "Đang mở webcam…",
                               "loading_assets": "Đang nạp ảnh/GIF…", "loading_detectors": "Đang khởi tạo nhận diện…",
                               "running_preview": "Đang chạy Preview", "running_vcam": "Đang phát Camera Ảo",
@@ -441,6 +486,8 @@ class QtController(QObject):
                         self._status = labels[kind]
                         if kind in ('running_preview', 'running_vcam'):
                             self._controls.mark_ready()
+                    if kind == "calibration_finished":
+                        self._status = "Đang phát Camera Ảo" if self._action == "vcam" else "Đang chạy Preview"
                     if kind == "calibrated":
                         self._calibration = self._mode.calibration_info(get_app_dir())
                     self.stateChanged.emit()
@@ -462,6 +509,7 @@ class QtController(QObject):
         self._stopping_generation = None
         self._read_output()
         self._controls.worker_finished()
+        self._locked = False
         self._save_request = None
         self._format_request = None
         if self._buffer:

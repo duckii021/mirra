@@ -10,7 +10,7 @@ use std::{
 use wgpu::*;
 use winit::window::Window;
 
-fn viewport(w: f32, h: f32, aspect: f32) -> (f32, f32, f32, f32) {
+pub(crate) fn viewport(w: f32, h: f32, aspect: f32) -> (f32, f32, f32, f32) {
     let (x, y) = (w.min(h * aspect), h.min(w / aspect));
     ((w - x) * 0.5, (h - y) * 0.5, x, y)
 }
@@ -101,9 +101,12 @@ pub struct Gpu {
     config: SurfaceConfiguration,
     input: Texture,
     output: Texture,
+    fog: Option<crate::modes::Blur>,
+    saving: Option<std::thread::JoinHandle<()>>,
     compose: Pass,
     vivid: Pass,
     preview: Pass,
+    overlay: Option<crate::modes::Renderer>,
     readback: Option<Buffer>,
     pending: Option<Pending>,
     pitch: u32,
@@ -189,12 +192,24 @@ impl Gpu {
             compose,
             vivid,
             preview,
+            overlay: None,
+            fog: None,
+            saving: None,
             pitch,
             readback: None,
             pending: None,
             minimized: false,
             resize_pending: false,
         })
+    }
+    pub fn enable_overlay(&mut self, atlas: &[u8]) -> Result<()> {
+        self.overlay = Some(crate::modes::Renderer::new(
+            &self.device,
+            &self.queue,
+            self.config.format,
+            atlas,
+        )?);
+        Ok(())
     }
     pub fn resize(&mut self, w: u32, h: u32) {
         self.minimized = w == 0 || h == 0;
@@ -244,6 +259,74 @@ impl Gpu {
         frame.present();
         Ok(())
     }
+    // PNGs use a separate, on-demand readback so they never consume Unity's slot.
+    pub fn snapshot(&mut self, request: crate::modes::Snapshot) {
+        use serde_json::json;
+        let crate::modes::Snapshot { session, id, path } = request;
+        if self.saving.as_ref().is_some_and(|t| !t.is_finished()) {
+            crate::emit(
+                json!({"type":"command_error","session":session,"request_id":id,"message":"Đang lưu ảnh trước"}),
+            );
+            return;
+        }
+        let size = self.output.size();
+        let pitch = self.pitch;
+        let buffer = self.device.create_buffer(&BufferDescriptor {
+            label: Some("PNG"),
+            size: (pitch * size.height) as u64,
+            usage: BufferUsages::MAP_READ | BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        let mut encoder = self.device.create_command_encoder(&Default::default());
+        encoder.copy_texture_to_buffer(
+            self.output.as_image_copy(),
+            TexelCopyBufferInfo {
+                buffer: &buffer,
+                layout: TexelCopyBufferLayout {
+                    bytes_per_row: Some(pitch),
+                    ..Default::default()
+                },
+            },
+            size,
+        );
+        let index = self.queue.submit([encoder.finish()]);
+        let device = self.device.clone();
+        self.saving = Some(std::thread::spawn(move || {
+            let save = || -> Result<()> {
+                let (tx, rx) = mpsc::channel();
+                buffer.slice(..).map_async(MapMode::Read, move |r| {
+                    let _ = tx.send(r);
+                });
+                let _ = device.poll(Maintain::WaitForSubmissionIndex(index));
+                rx.recv()??;
+                let view = buffer.slice(..).get_mapped_range();
+                let mut rgba = Vec::with_capacity((size.width * size.height * 4) as usize);
+                for row in view.chunks_exact(pitch as usize) {
+                    rgba.extend_from_slice(&row[..size.width as usize * 4]);
+                }
+                drop(view);
+                buffer.unmap();
+                let mut bytes = std::io::Cursor::new(Vec::new());
+                image::write_buffer_with_format(
+                    &mut bytes,
+                    &rgba,
+                    size.width,
+                    size.height,
+                    image::ColorType::Rgba8,
+                    image::ImageFormat::Png,
+                )?;
+                crate::atomic_write(&path, bytes.get_ref())
+            };
+            crate::emit(match save() {
+                Ok(()) => {
+                    json!({"type":"command_done","session":session,"request_id":id,"name":"save_png","path":path})
+                }
+                Err(e) => {
+                    json!({"type":"command_error","session":session,"request_id":id,"message":e.to_string()})
+                }
+            });
+        }));
+    }
     pub fn pending(&self) -> bool {
         self.pending.is_some()
     }
@@ -272,6 +355,7 @@ impl Gpu {
         &mut self,
         frame: &crate::pipeline::Frame,
         vivid: bool,
+        scene: Option<&crate::modes::Scene>,
         sender: Option<&mut unity::Sender>,
     ) -> Result<bool> {
         let size = self.input.size();
@@ -295,8 +379,21 @@ impl Gpu {
         let (x, y) = frame.pixel_aspect;
         let compose = if vivid { &self.vivid } else { &self.compose };
         compose.draw(&mut encoder, &self.output, aspect * (x as f32 / y as f32));
+        if let (Some(renderer), Some(scene)) = (&mut self.overlay, scene) {
+            if let Some(layer) = scene.fog.as_ref().filter(|l| l.visible) {
+                let fog = self.fog.get_or_insert_with(|| {
+                    crate::modes::Blur::new(&self.device, &self.output, layer)
+                });
+                fog.draw(&self.queue, &mut encoder, &self.output, layer);
+            }
+            renderer.upload(&self.device, &self.queue, scene);
+            renderer.draw(&mut encoder, &self.output, scene, false);
+        }
         if let Some(frame) = &surface {
             self.preview.draw(&mut encoder, &frame.texture, aspect);
+            if let (Some(renderer), Some(scene)) = (&self.overlay, scene) {
+                renderer.draw(&mut encoder, &frame.texture, scene, true);
+            }
         }
         // One staging buffer bounds memory. Skip exports while the GPU is
         // behind instead of blocking Preview or accumulating stale frames.
@@ -361,4 +458,12 @@ fn preserves_camera_shape_and_centers_bars() {
         viewport(720., 576., (720. / 576.) * (16. / 15.)),
         (0., 18., 720., 540.)
     );
+}
+
+impl Drop for Gpu {
+    fn drop(&mut self) {
+        if let Some(job) = self.saving.take() {
+            let _ = job.join();
+        }
+    }
 }

@@ -1,0 +1,129 @@
+"""The native worker stays optional and isolated from legacy modes."""
+
+from dataclasses import replace
+
+import pytest
+
+pytest.importorskip("PySide6")
+
+
+def test_tree_worker_selection(qt_app):
+    from mirra.modes.christmas_tree.mode import MODE
+    from mirra.modes.snowman.mode import MODE as snowman
+    from mirra.ui.qt.bridge import QtController
+
+    tree = replace(MODE, native_worker=lambda: "mirra-core.exe")
+    snow = replace(snowman, native_worker=lambda: "snow/mirra-core.exe")
+    legacy = replace(tree, id="standard", native_worker=None)
+    controller = QtController(mode_specs=(tree, snow, legacy), initial_mode=tree.id)
+    assert controller.nativeAvailable and not controller.useNative
+    default = controller.worker_command("preview")
+    controller.setUseNative(True)
+    controller.setCamera(1)
+    controller.setVideoSize("640x480")
+    controller.setMirror(False)
+    expected = ["mirra-core.exe", "--mode", "christmas_tree", "--worker",
+                "--camera", "1", "--size", "640x480", "--no-flip"]
+    assert controller.worker_command("preview") == expected
+    assert controller.worker_command("vcam") == expected + ["--vcam"]
+    assert default[0] != expected[0]
+    controller.selectMode("snowman")
+    assert controller.nativeAvailable and controller.useNative
+    assert controller.worker_command("preview")[:3] == ["snow/mirra-core.exe", "--mode", "snowman"]
+    controller.setUseNative(False)
+    assert controller.worker_command("preview")[0] == default[0]
+    controller.setUseNative(True)
+    controller.selectMode("standard")
+    assert not controller.nativeAvailable and not controller.useNative
+    assert controller.worker_command("vcam")[0] == default[0]
+
+
+def test_incomplete_installation_falls_back(tmp_path, monkeypatch):
+    from mirra.core import paths
+    from mirra.modes.christmas_tree.mode import native_worker
+    from mirra.modes.snowman.mode import native_worker as snow_worker
+
+    monkeypatch.setattr(paths, "get_app_dir", lambda: str(tmp_path))
+    folder = tmp_path / "MirraCore"
+    (folder / "models").mkdir(parents=True)
+    for name in ("mirra-core.exe", "libmediapipe.dll", "models/hand_landmarker.task",
+                 "models/pose_landmarker_lite.task"):
+        (folder / name).touch()
+    assert native_worker() is None
+    (folder / "models/selfie_segmenter_landscape.tflite").touch()
+    assert native_worker() == str(folder / "mirra-core.exe")
+    assert snow_worker() is None
+    (folder / "models/face_landmarker.task").touch()
+    assert snow_worker() == str(folder / "mirra-core.exe")
+
+
+def test_lock_toolbar_button_visibility_and_two_way_sync(qt_app, monkeypatch):
+    import json
+    from PySide6.QtCore import QMetaObject, QObject
+    from mirra.modes import MODE_REGISTRY
+    from mirra.ui.qt.app import create_engine
+    from mirra.ui.qt.bridge import QtController
+
+    specs = tuple(
+        replace(m, native_worker=(lambda m=m: "mirra-core.exe") if m.supports_lock else m.native_worker)
+        for m in MODE_REGISTRY
+    )
+    controller = QtController(mode_specs=specs, initial_mode="reaction")
+    sent = []
+    monkeypatch.setattr(controller, "sendCommand", sent.append)
+    engine = create_engine(controller)
+    root = engine.rootObjects()[0]
+    try:
+        qt_app.processEvents()
+        button = root.findChild(QObject, "lockButton")
+        assert button is not None
+        assert not controller.supportsLock and not button.property("visible")
+
+        controller.selectMode("fog_mirror")
+        qt_app.processEvents()
+        assert not controller.supportsLock and not button.property("visible")
+
+        controller.selectMode("christmas_tree")
+        qt_app.processEvents()
+        assert controller.supportsLock and button.property("visible")
+        assert not button.property("enabled")
+
+        # Streaming on legacy Python keeps lock disabled.
+        controller._action = "preview"
+        monkeypatch.setattr(type(controller), "running", property(lambda self: True))
+        controller.stateChanged.emit()
+        qt_app.processEvents()
+        assert not button.property("enabled")
+
+        # Switching on Rust Core enables Khóa (L) and dispatches "lock".
+        controller._use_native = True
+        controller.stateChanged.emit()
+        qt_app.processEvents()
+        assert button.property("enabled")
+        assert button.property("text") == "Khóa (L)"
+        assert QMetaObject.invokeMethod(button, "clicked")
+        qt_app.processEvents()
+        assert sent == ["lock"]
+
+        # Rust event updates Qt button state and color immediately.
+        controller.consume_output(('@@EVENT:' + json.dumps({"type": "lock_changed", "locked": True}) + '\n').encode())
+        qt_app.processEvents()
+        assert controller.locked and button.property("text") == "Mở khóa (L)"
+        assert str(button.property("tone").name()).lower() == "#d97706"
+
+        controller.consume_output(('@@EVENT:' + json.dumps({"type": "lock_changed", "locked": False}) + '\n').encode())
+        qt_app.processEvents()
+        assert not controller.locked and button.property("text") == "Khóa (L)"
+        assert str(button.property("tone").name()).lower() == "#1e293b"
+
+        # Switching to snowman preserves supportsLock=True and resets locked=False.
+        controller.consume_output(('@@EVENT:' + json.dumps({"type": "lock_changed", "locked": True}) + '\n').encode())
+        controller._finished(0, 0)
+        controller.selectMode("snowman")
+        qt_app.processEvents()
+        assert controller.supportsLock and not controller.locked
+    finally:
+        root.close()
+        controller.shutdown()
+        engine.deleteLater()
+        qt_app.processEvents()

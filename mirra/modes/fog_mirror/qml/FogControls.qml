@@ -88,7 +88,7 @@ ColumnLayout {
     Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: "#2b3a53" }
     Label { text: "Nhận diện cử chỉ"; font.pixelSize: 16; font.bold: true; color: "#f1f5f9" }
     Label {
-        text: "Mở một bàn tay để phủ sương toàn màn hình. Mở cả hai tay rồi di chuyển để lau. Duỗi ngón trỏ trong 0,1 giây để viết, nắm tay để nghỉ."
+        text: "Mở một bàn tay để phủ sương toàn màn hình. Mở cả hai tay rồi di chuyển để lau. Duỗi ngón trỏ trong 0,1 giây để viết, nắm tay để nghỉ. Trên cửa sổ Preview (Rust Core), kéo chuột trái để viết và kéo chuột phải để lau ngay cả khi tắt cử chỉ tay."
         color: "#94a3b8"; wrapMode: Text.WordWrap; Layout.fillWidth: true; font.pixelSize: 12
     }
     component GestureSwitch: Mirra.MirrorSwitch {

@@ -16,7 +16,9 @@ class ModeSpec:
     load_calibration_info: Callable[[str], dict] | None = None
     load_qt_content: Callable[[], dict] | None = None
     load_qt_controls: Callable[[], str] | None = None
+    native_worker: Callable[[], str | None] | None = None
     load_config_spec: Callable[[], dict] | None = None
+    supports_lock: bool = False
 
     def calibration_info(self, app_dir: str) -> dict:
         if self.supports_calibration and self.load_calibration_info is not None:

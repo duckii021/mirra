@@ -1,5 +1,6 @@
 param(
-    [switch]$CreateZip
+    [switch]$CreateZip,
+    [switch]$WithCore
 )
 
 $ErrorActionPreference = "Stop"
@@ -78,6 +79,17 @@ try {
         Copy-Item -Path $src -Destination $dst -Recurse -Force
     }
 
+    if ($WithCore) {
+        & (Join-Path $root 'build_core.ps1')
+        $core = Join-Path $root 'dist-native\MirraCore'
+        $targetCore = Join-Path $stagedPortable 'MirraCore'
+        New-Item -ItemType Directory -Force -Path (Join-Path $targetCore 'models') | Out-Null
+        foreach ($name in @('mirra-core.exe','libmediapipe.dll','models\hand_landmarker.task',
+                            'models\pose_landmarker_lite.task','models\face_landmarker.task',
+                            'models\selfie_segmenter_landscape.tflite')) {
+            Copy-Item -LiteralPath (Join-Path $core $name) -Destination (Join-Path $targetCore $name)
+        }
+    }
     Copy-Item -LiteralPath (Join-Path $root "LICENSE") -Destination $stagedPortable -Force
 
     # Dam bao khong dinh file calibration mau cua may build

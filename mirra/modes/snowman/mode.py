@@ -7,6 +7,11 @@ def run_cli(argv: list[str] | None = None) -> None:
     main(argv, mode_id="snowman", title="Snowman", track_face=True)
 
 
+def native_worker() -> str | None:
+    from mirra.core.native_worker import find_worker
+    return find_worker("hand_landmarker.task", "pose_landmarker_lite.task", "face_landmarker.task")
+
+
 def load_qt_content() -> dict:
     return {"actions": [
         {"actionId": "preview", "tag": "THỬ TRƯỚC", "title": "Xem trước",
@@ -19,8 +24,8 @@ def load_qt_content() -> dict:
         {"title": "Tạo người tuyết", "body": "Đứng lùi để camera thấy rõ mặt và vai. Thử nghiêng đầu hoặc xoay người để người tuyết chuyển động theo bạn."},
         {"title": "Trang trí", "body": "Đưa một trong hai tay tới món đồ bên cạnh. Chụm cả 5 đầu ngón hướng vào camera, kéo đến điểm gắn rồi xòe tay. Bạn cũng có thể kéo bằng chuột hoặc dùng phím mũi tên và phím cách."},
         {"title": "Thêm tuyết và làm tan", "body": "Kéo quả cầu tuyết lên người tuyết để thay đổi hình dáng. Bấm mặt trời để làm tan và bắt đầu lại."},
-        {"title": "Thông số", "body": "Nhấn D hoặc bấm nút D ở góc trên bên phải để xem FPS và số tay nhận diện được. Bảng chỉ hiện trên màn hình của bạn."},
-        {"title": "Camera Ảo", "body": "Chọn Unity Video Capture hoặc OBS Virtual Camera trong ứng dụng họp. Giữ cửa sổ người tuyết mở khi phát."},
+        {"title": "Thông số", "body": "Nhấn D hoặc bấm nút D ở góc trên bên phải để xem FPS và số tay nhận diện được. Thông số chỉ hiện trên màn hình của bạn. Bản Rust hiển thị ở thanh tiêu đề."},
+        {"title": "Camera Ảo", "body": "Chọn Unity Video Capture hoặc OBS Virtual Camera trong ứng dụng họp. Bản Rust dùng Unity Video Capture. Giữ cửa sổ người tuyết mở khi phát."},
     ]}
 
 
@@ -28,5 +33,6 @@ MODE = ModeSpec(
     id="snowman", name="Snowman",
     tagline="Trang trí người tuyết bằng cử chỉ tay",
     supports_calibration=False, calibration_file=None, assets_subdir=None,
-    run_cli=run_cli, load_qt_content=load_qt_content,
+    run_cli=run_cli, load_qt_content=load_qt_content, native_worker=native_worker,
+    supports_lock=True,
 )

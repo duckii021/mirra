@@ -1,7 +1,8 @@
-# Mirra Core v0.4.0
+# Mirra Core v0.5.0-alpha.2
 
 Worker thử nghiệm chạy riêng trên Windows 10/11 x64, cần GPU DirectX 12.
-Ứng dụng Qt vẫn khởi chạy bằng `app.py`. Bốn mode sẽ chuyển dần từ v0.5.0.
+Ứng dụng Qt vẫn khởi chạy bằng `app.py`. Cả bốn mode có thể dùng Rust
+để đọc webcam, nhận diện, dựng hình và phát qua Unity Video Capture.
 
 Nếu đã tải ZIP, giải nén cả thư mục `MirraCore` rồi mở `mirra-core.exe`.
 Trong PowerShell tại thư mục vừa giải nén, chạy
@@ -19,9 +20,81 @@ Build Tools và Windows SDK. Đóng gói cần `.venv` theo `requirements.txt`
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build_core.ps1
 $core = ".\dist-native\MirraCore\mirra-core.exe"
 & $core --list
+& $core --mode reaction --camera 0 --size 1280x720
+& $core --mode fog_mirror --camera 0 --size 1280x720
+& $core --mode christmas_tree --camera 0 --size 1280x720
+& $core --mode snowman --camera 0 --size 1280x720
 & $core --camera 0 --size 1280x720 --tracking all
 & $core --camera 0 --size 1280x720 --tracking hands,pose,mask --vcam
 ```
+
+Sau khi build Core, mở Mirra từ mã nguồn và bật **Dùng Rust Core (thử nghiệm)**
+trong mode muốn thử. Để đóng gói cả Qt lẫn Core, chạy
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\build_portable.ps1 -WithCore`.
+Tắt công tắc để so sánh với engine cũ hoặc khi máy thiếu DX12. Nếu thiếu
+worker, DLL hoặc model, Qt chỉ hiện lựa chọn cũ.
+
+## Reaction
+
+Nhấn `C` để hiệu chỉnh trong 7 giây. Giữ mặt tự nhiên. Có thể chạy
+`--mode reaction --calibrate` để hiệu chỉnh rồi thoát. Qt và Rust dùng chung
+`calibration_reaction.json`. Các phím `1234567890-=[]` lần lượt thử 14 biểu
+cảm trong hai giây. Ảnh PNG, JPEG và GIF nằm ở `assets/reaction/`.
+
+## Fog Mirror
+
+Xòe một tay để tạo sương, xòe hai tay rồi di chuyển để lau. Giữ ngón trỏ
+0,1 giây để viết. Trong Preview, có thể kéo chuột trái để viết/vẽ trực tiếp
+lên vùng đã có sương và kéo chuột phải để lau rộng (độc lập với công tắc cử
+chỉ tay, giữ nguyên con trỏ Windows mặc định). Phím cách tạo sương, `Z` hoàn
+tác nét viết, `C` xóa sạch, `F` phủ lại và `S` mở hộp thoại lưu PNG khi chạy qua
+Qt. Con trỏ tay và khung xương tay chỉ hiển thị trong Preview. Thay đổi thiết
+lập ngay trong Qt khi đang chạy. Qt lưu vào `fog_mirror_config.json` sau khi
+Core xác nhận.
+
+Khi chạy riêng, Core tìm ảnh và cấu hình cạnh file EXE. Dùng
+`--app-dir "D:\Code\App\Mirra"` để chỉ định thư mục khác. Chọn đúng
+độ phân giải trong `--list`. Nếu không có kích thước đã chọn, Core báo lỗi.
+
+## Christmas Tree
+
+`--mode christmas_tree` tự bật nhận diện hai tay, tư thế và mặt nạ người.
+Chụm năm đầu ngón để gắp, xòe tay để thả. Kéo ngang ở vùng trống để xoay.
+Có thể dùng chuột hoặc các phím mũi tên và Space, giữ Shift để di chuyển chậm.
+Chụm tay tại công tắc bên phải và giữ 0,3 giây để bật hoặc tắt đèn.
+Vòng tiến độ chỉ hiện trong Preview. Nhấp chuột hoặc nhấn `T` để đổi ngay.
+Nhấn `L` (hoặc bấm **Khóa (L)** trong Qt) để khóa/mở khóa trạng thái hiện tại
+và ẩn công tắc cùng dãy đồ hai bên trong khi đèn vẫn nhấp nháy.
+Phím D và nút HUD
+của Qt hiện số đo trên tiêu đề Preview. Vòng tay và chỉ báo thả không xuất
+ra Unity. Dùng `--vcam` với Unity Video Capture.
+
+GPU vẽ cành, dây và đèn bằng wgpu. Rust nhúng `src/modes/tree/atlas.png` lúc build.
+Kim tuyến ở cả hai mode phản sáng theo thời gian. Các mẫu trang trí khác
+dùng phản chiếu cố định. Để giữ độ nét, công cụ dựng từng nhóm tối đa
+1024 × 1024 px. Chỉ khi cần tạo lại bộ hình
+từ tài nguyên web mới cần chạy `python tools/build_tree_atlas.py` tại gốc
+dự án bằng môi trường riêng có Playwright và Edge. Kiểm tra lại tên các
+module JS trong công cụ nếu thay bản web.
+
+## Snowman
+
+`--mode snowman` tự bật nhận diện mặt, vai và hai tay. Lùi lại để khung hình
+chứa cả đầu và vai. Chụm năm ngón để gắp, đưa món đồ tới điểm gắn và xòe
+tay để thả. Gắn cành trước khi thêm găng tay. Có thể dùng chuột hoặc phím
+mũi tên và Space. Bấm mặt trời hoặc nhấn `T` để làm tan và tạo lại người tuyết.
+Nhấn `L` (hoặc bấm **Khóa (L)** trong Qt) để khóa/mở khóa trạng thái và ẩn
+mặt trời cùng dãy phụ kiện hai bên.
+
+Hai mode dùng chung bộ vẽ, điều khiển và nhận diện tay ở `src/modes/`.
+Mũ và chụp tai khi đội dùng ô ảnh 512 px. Khăn quàng có hai lớp nằm trước
+và sau thân tuyết. Khi thay mô hình, kiểm tra đường viền khăn trong
+`scarf_mesh()` và bố cục ảnh trong `render.wgsl`.
+Để tạo lại hình và tọa độ đầu cành từ tài nguyên
+web, chạy `python tools/build_snowman_atlas.py` trong môi trường có Playwright
+và Edge. Thêm `--mode snowman` khi chạy `tools/benchmark_core.py` để đo mode này.
+
+## Tham số chung
 
 Thêm `-CreateZip` vào lệnh build để tạo ZIP và SHA-256 trong `dist-native`.
 
@@ -43,9 +116,10 @@ Thêm `-CreateZip` vào lệnh build để tạo ZIP và SHA-256 trong `dist-nat
   tỷ lệ, nên ảnh mẫu khác tỷ lệ sẽ có bố cục khác các số đo đầu v0.4.0.
 - `--vcam` xuất thêm sang Unity Video Capture. Mở thiết bị đó trong
   ứng dụng nhận. `requested_fps` bằng 0 nếu chưa có bên nhận.
-- `--worker` đọc `stop` từ stdin và dừng khi pipe đóng. Stdout phát JSON
+- `--worker` đọc `hud`, `lock`, `recalibrate`, `test:<pose>`, JSON lệnh,
+  `reopen_camera` và `stop` từ stdin, dừng khi pipe đóng. Stdout phát JSON
   `@@EVENT:` gồm `opening_camera`, `running_preview` hoặc `running_vcam`,
-  `telemetry`, `error` và `stopped`. MediaPipe ghi log riêng vào stderr.
+  `lock_changed`, `telemetry`, `error` và `stopped`. MediaPipe ghi log riêng vào stderr.
 
 ## Luồng khung hình
 
@@ -90,6 +164,7 @@ Chỉ lưu số đo, không ghi hình hoặc lưu tọa độ.
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
 & $py tools/benchmark_core.py --gpu --output .pytest_cache/run1/preview.json
+& $py tools/benchmark_core.py --mode christmas_tree --image .pytest_cache/bench-fixtures/christmas_tree.jpg --output .pytest_cache/run1/tree.json
 & $py tools/benchmark_core.py --gpu --vcam --ffmpeg ffmpeg.exe --output .pytest_cache/run1/unity.json
 ```
 

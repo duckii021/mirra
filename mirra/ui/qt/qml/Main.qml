@@ -171,6 +171,21 @@ ApplicationWindow {
                         Label { text: "● " + bridge.status; color: "#34d399"; Layout.fillWidth: true; elide: Text.ElideRight }
                         ActionButton { text: "HUD (d)"; enabled: bridge.streaming; onClicked: bridge.sendCommand("hud") }
                         ActionButton { text: "Đo lại (c)"; visible: bridge.supportsCalibration; enabled: bridge.streaming; onClicked: bridge.sendCommand("recalibrate") }
+                        ActionButton {
+                            id: lockButton
+                            objectName: "lockButton"
+                            text: bridge.locked ? "Mở khóa (L)" : "Khóa (L)"
+                            tone: bridge.locked ? "#d97706" : "#1e293b"
+                            visible: bridge.supportsLock
+                            enabled: bridge.streaming && bridge.useNative
+                            onClicked: bridge.sendCommand("lock")
+                            Shortcut {
+                                sequence: "L"
+                                autoRepeat: false
+                                enabled: lockButton.visible && lockButton.enabled
+                                onActivated: bridge.sendCommand("lock")
+                            }
+                        }
                         ActionButton { text: "Dừng"; tone: "#dc2626"; enabled: bridge.running; onClicked: bridge.stop() }
                     }
                     ScrollView {
@@ -183,6 +198,15 @@ ApplicationWindow {
                         ColumnLayout {
                             width: dashboard.availableWidth
                             spacing: 16
+                            MirrorSwitch {
+                                objectName: "nativeEngine"
+                                ToolTip.text: checked ? "Chuyển về bản cũ" : "Thử chế độ này trên Rust Core"
+                                visible: bridge.nativeAvailable
+                                enabled: !bridge.running
+                                checked: bridge.useNative
+                                text: "Dùng Rust Core (thử nghiệm)  ·  Camera Ảo qua Unity Video Capture"
+                                onToggled: bridge.setUseNative(checked)
+                            }
                             RowLayout {
                                 Layout.fillWidth: true; spacing: 12
                                 Repeater {

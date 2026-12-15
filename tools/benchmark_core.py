@@ -38,7 +38,9 @@ def measure(args: argparse.Namespace) -> dict:
         command.extend(["--image", str(args.image)])
     else:
         command.extend(["--camera", str(args.camera)])
-    if args.tracking:
+    if args.mode:
+        command.extend(["--mode", args.mode])
+    elif args.tracking:
         command.extend(["--tracking", args.tracking])
     if args.vcam:
         command.append("--vcam")
@@ -128,7 +130,9 @@ def measure(args: argparse.Namespace) -> dict:
         "host": {"os": platform.platform(), "logical_cpus": os.cpu_count()},
         "exe_sha256": hashlib.sha256(args.exe.read_bytes()).hexdigest(),
         "worker": next(e for e in events if e["type"].startswith("running_")),
-        "size": args.size, "tracking": args.tracking,
+        "size": args.size, "mode": args.mode,
+        "tracking": {"christmas_tree": "hands,pose,mask", "snowman": "hands,pose,face",
+                     "reaction": "hands,pose,face", "fog_mirror": "hands"}.get(args.mode, args.tracking),
         "source": "image" if args.image else f"webcam {args.camera}",
         "image_sha256": hashlib.sha256(args.image.read_bytes()).hexdigest() if args.image else None,
         "warmup_s": args.warmup, "duration_s": args.seconds,
@@ -162,7 +166,9 @@ def main() -> None:
     parser.add_argument("--size", default="1280x720")
     parser.add_argument("--image", type=Path)
     parser.add_argument("--camera", type=int, default=0)
-    parser.add_argument("--tracking", default="all")
+    detectors = parser.add_mutually_exclusive_group()
+    detectors.add_argument("--tracking", default="all")
+    detectors.add_argument("--mode", choices=["christmas_tree", "snowman", "reaction", "fog_mirror"])
     parser.add_argument("--vcam", action="store_true")
     parser.add_argument("--ffmpeg", type=Path, help="Optional DirectShow receiver for --vcam")
     parser.add_argument("--gpu", action="store_true")

@@ -2,9 +2,11 @@
 
 [Lộ trình chuyển dần sang Rust và GPU native](TODO.md)
 
-**Rust Core v0.4.0 đang thử nghiệm riêng trên Windows x64.** Xem
-[cách build và chạy](native/README.md) và [số đo hiệu năng](docs/benchmarks/v0.4.0.md).
-Giao diện Qt và bốn mode hiện tại vẫn dùng engine cũ.
+**Cả bốn mode có bản thử Rust Core trên Windows x64.** Trong bản có kèm Core,
+chọn mode và bật **Dùng Rust Core (thử nghiệm)**
+trước khi mở Preview hoặc Camera Ảo. Mặc định vẫn dùng engine cũ.
+Xem [cách build và chạy](native/README.md), [kết quả thử Christmas Tree](docs/benchmarks/v0.5.0-tree.md),
+[kết quả thử Snowman](docs/benchmarks/v0.5.0-snowman.md) và [số đo Core v0.4.0](docs/benchmarks/v0.4.0.md).
 
 [Cách đo FPS, CPU, GPU và RAM cho cả bốn mode](docs/benchmarks/README.md)
 

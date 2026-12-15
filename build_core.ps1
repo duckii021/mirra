@@ -25,6 +25,11 @@ foreach ($resource in @(
 )) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $resource) -Destination $models -Force
 }
+$art = Join-Path $dest 'assets\reaction'
+New-Item -ItemType Directory -Force -Path $art | Out-Null
+$images = Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'assets\reaction') -File |
+    Where-Object { $_.Extension -in '.gif', '.png', '.jpg', '.jpeg' }
+$images | Copy-Item -Destination $art -Force
 Write-Output "Mirra Core: $dest\mirra-core.exe"
 
 if ($CreateZip) {
@@ -42,6 +47,9 @@ if ($CreateZip) {
     }
     foreach ($name in @('face_landmarker.task','hand_landmarker.task','pose_landmarker_lite.task','selfie_segmenter_landscape.tflite')) {
         $files["models/$name"] = Join-Path $models $name
+    }
+    foreach ($item in $images) {
+        $files["assets/reaction/$($item.Name)"] = Join-Path $art $item.Name
     }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     if (Test-Path -LiteralPath $zip) { throw "Archive already exists: $zip" }
