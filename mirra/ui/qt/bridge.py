@@ -375,6 +375,9 @@ class QtController(QObject):
     def requestAction(self, action):
         if self.running or self._probe_busy or self._driver_busy:
             return
+        if self._mode.native_only and not self._native_path:
+            self._report_missing_native()
+            return
         self.worker_command(action)
         if action == "vcam" and not detect_virtual_camera_driver().installed:
             self.startAction(action)
@@ -394,20 +397,34 @@ class QtController(QObject):
         return bool(self._native_path)
 
     @Property(bool, notify=stateChanged)
+    def nativeOnly(self):
+        return self._mode.native_only
+
+    @Property(bool, notify=stateChanged)
     def useNative(self):
+        if self._mode.native_only:
+            return bool(self._native_path)
         return bool(self._native_path and self._use_native)
 
     @Slot(bool)
     def setUseNative(self, enabled):
-        if not self.running and self._native_path:
+        if not self.running and self._native_path and not self._mode.native_only:
             self._use_native = enabled
             self.stateChanged.emit()
+
+    def _report_missing_native(self):
+        self._status = "Chế độ này cần MirraCore (Rust Core). Hãy build MirraCore hoặc dùng bản phát hành có kèm MirraCore."
+        self._log(self._status)
+        self.stateChanged.emit()
+        self.errorRaised.emit(self._status)
 
     def worker_command(self, action: str) -> list[str]:
         if action not in ("calibrate", "preview", "vcam"):
             raise ValueError(f"Unknown action: {action}")
         if action == "calibrate" and not self.supportsCalibration:
             raise ValueError("This mode does not support calibration")
+        if self._mode.native_only and not self._native_path:
+            raise RuntimeError("Chế độ này cần MirraCore (Rust Core). Hãy build MirraCore hoặc dùng bản phát hành có kèm MirraCore.")
         if self.useNative:
             cmd = [self._native_path, "--mode", self._mode.id, "--worker",
                    "--camera", str(self._camera), "--size", self._size]
@@ -425,6 +442,9 @@ class QtController(QObject):
     @Slot(str)
     def startAction(self, action):
         if self.running or self._probe_busy or self._driver_busy:
+            return
+        if self._mode.native_only and not self._native_path:
+            self._report_missing_native()
             return
         command = self.worker_command(action)
         if action == "vcam" and not detect_virtual_camera_driver().installed:

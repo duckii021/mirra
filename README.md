@@ -2,9 +2,9 @@
 
 [Lộ trình chuyển dần sang Rust và GPU native](TODO.md)
 
-**Cả bốn mode đều chạy mặc định bằng Rust Core trên Windows x64** từ **v0.5.0**
-khi `MirraCore` có mặt trong bản cài đặt; vẫn có thể tắt công tắc
-**Dùng Rust Core (thử nghiệm)** trong Qt Quick để chuyển về engine Python cũ khi cần đối chiếu hoặc thiếu DX12.
+**Cả bốn mode đều chạy bằng Rust Core trên Windows x64** từ **v0.5.0**:
+**Christmas Tree** và **Snowman** chạy trực tiếp trên Rust Core (đã gỡ Qt WebEngine để thu gọn gói portable),
+còn **Reaction** và **Fog Mirror** mặc định bật **Dùng Rust Core** và giữ tùy chọn chuyển về engine Python cũ khi cần đối chiếu hoặc thiếu DX12.
 Xem [cách build và chạy](native/README.md), số đo v0.5.0 ([Reaction](docs/benchmarks/v0.5.0-reaction.md),
 [Fog Mirror](docs/benchmarks/v0.5.0-fog.md), [Christmas Tree](docs/benchmarks/v0.5.0-tree.md),
 [Snowman](docs/benchmarks/v0.5.0-snowman.md), [soak Preview 10 phút](docs/benchmarks/v0.5.0-soak.md))
@@ -53,7 +53,6 @@ mirra/
   platform/windows.py       Phát hiện và cài driver camera ảo Windows
   ui/qt/                    Shell Qt Quick, QML và adapter QProcess
   ui/worker.py              Lệnh và giao thức worker dùng chung
-  core/web_camera/          Camera, MediaPipe và WebEngine của hai mode mùa đông
   modes/
     base.py                 ModeSpec và giao tiếp giữa view với shell
     registry.py             Danh sách mode, nạp CLI / view theo nhu cầu
@@ -67,11 +66,8 @@ mirra/
       assets.py             Đọc ảnh / GIF và ghép lên frame
       catalog.py            Thông tin 14 biểu cảm và phím tắt
       qt.py                 Nội dung Dashboard/biểu cảm cho Qt
-assets/shared/              Điều khiển bằng tay, bảng FPS, camera và thư viện web
-assets/christmas_tree/      Hiệu ứng cây thông
-assets/snowman/             Hiệu ứng người tuyết
 assets/reaction/            Meme & GIF cho Reaction
-models/                     Model MediaPipe (.task)
+models/                     Model MediaPipe (.task, .tflite)
 driver/                     DLL UnityCapture và script cài / gỡ
 tests/                      Test chia theo core, platform, mode, UI, integration
 tools/benchmark_qt.py        Đo phản hồi Qt khi chưa bật camera

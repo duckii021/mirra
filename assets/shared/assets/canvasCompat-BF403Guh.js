@@ -1,1 +1,0 @@
-function u(T,o,n,a,e,l){if(typeof T.roundRect=="function"){T.roundRect(o,n,a,e,l);return}const r=Math.min(l,a/2,e/2);T.moveTo(o+r,n),T.lineTo(o+a-r,n),T.arcTo(o+a,n,o+a,n+r,r),T.lineTo(o+a,n+e-r),T.arcTo(o+a,n+e,o+a-r,n+e,r),T.lineTo(o+r,n+e),T.arcTo(o,n+e,o,n+e-r,r),T.lineTo(o,n+r),T.arcTo(o,n,o+r,n,r),T.closePath()}export{u as r};

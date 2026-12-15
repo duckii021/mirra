@@ -59,8 +59,8 @@ Giữ toàn bộ dữ liệu [v0.3.1](docs/benchmarks/v0.3.1.md) để so sánh.
 - [x] Benchmark chung bốn mode ở 720p ([Tree](docs/benchmarks/v0.5.0-tree.md),
   [Snowman](docs/benchmarks/v0.5.0-snowman.md), [Reaction](docs/benchmarks/v0.5.0-reaction.md),
   [Fog Mirror](docs/benchmarks/v0.5.0-fog.md)), giữ toàn bộ số liệu [v0.3.1](docs/benchmarks/v0.3.1.md).
-- [ ] Đã bật mặc định **Dùng Rust Core** từ v0.5.0; hoàn tất kiểm thử `1080p`,
-  bản portable cuối và phiên chạy dài trên máy người dùng trước khi xét gỡ Qt WebEngine dự phòng.
+- [x] Đã bật mặc định **Dùng Rust Core** từ v0.5.0 và gỡ **Qt WebEngine** + bản web Three.js cũ khỏi gói portable (`Christmas Tree` và `Snowman` chạy thuần trên Rust Core; `Reaction` và `Fog Mirror` vẫn giữ dự phòng Python).
+- [ ] Hoàn tất kiểm thử `1080p` và kiểm tra máy Windows 10 x64 sạch trước khi rút nốt engine Python dự phòng.
 
 ## Sau v0.5.0 · Hướng tới ứng dụng Rust
 

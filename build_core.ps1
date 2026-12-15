@@ -21,7 +21,7 @@ foreach ($resource in @(
     'models\face_landmarker.task',
     'models\pose_landmarker_lite.task',
     'models\hand_landmarker.task',
-    'assets\christmas_tree\mediapipe\models\selfie_segmenter_landscape.tflite'
+    'models\selfie_segmenter_landscape.tflite'
 )) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $resource) -Destination $models -Force
 }

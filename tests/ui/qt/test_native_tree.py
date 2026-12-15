@@ -1,4 +1,4 @@
-"""The native worker stays optional and isolated from legacy modes."""
+"""Christmas Tree and Snowman run exclusively on Mirra Rust Core."""
 
 from dataclasses import replace
 
@@ -14,12 +14,13 @@ def test_tree_worker_selection(qt_app):
 
     tree = replace(MODE, native_worker=lambda: "mirra-core.exe")
     snow = replace(snowman, native_worker=lambda: "snow/mirra-core.exe")
-    legacy = replace(tree, id="standard", native_worker=None)
-    controller = QtController(mode_specs=(tree, snow, legacy), initial_mode=tree.id)
-    assert controller.nativeAvailable and controller.useNative
+    missing = replace(MODE, id="missing_tree", native_worker=lambda: None)
+    legacy = replace(tree, id="standard", native_worker=None, native_only=False)
+    controller = QtController(mode_specs=(tree, snow, missing, legacy), initial_mode=tree.id)
+    assert controller.nativeOnly and controller.nativeAvailable and controller.useNative
+    # Native-only modes cannot be toggled back to Python.
     controller.setUseNative(False)
-    default = controller.worker_command("preview")
-    controller.setUseNative(True)
+    assert controller.useNative
     controller.setCamera(1)
     controller.setVideoSize("640x480")
     controller.setMirror(False)
@@ -27,16 +28,25 @@ def test_tree_worker_selection(qt_app):
                 "--camera", "1", "--size", "640x480", "--no-flip"]
     assert controller.worker_command("preview") == expected
     assert controller.worker_command("vcam") == expected + ["--vcam"]
-    assert default[0] != expected[0]
+
     controller.selectMode("snowman")
-    assert controller.nativeAvailable and controller.useNative
+    assert controller.nativeOnly and controller.nativeAvailable and controller.useNative
     assert controller.worker_command("preview")[:3] == ["snow/mirra-core.exe", "--mode", "snowman"]
     controller.setUseNative(False)
-    assert controller.worker_command("preview")[0] == default[0]
-    controller.setUseNative(True)
+    assert controller.useNative
+
+    controller.selectMode("missing_tree")
+    assert controller.nativeOnly and not controller.nativeAvailable and not controller.useNative
+    with pytest.raises(RuntimeError, match="MirraCore"):
+        controller.worker_command("preview")
+    errors = []
+    controller.errorRaised.connect(errors.append)
+    controller.requestAction("preview")
+    assert errors and "MirraCore" in errors[-1] and not controller.running
+
     controller.selectMode("standard")
-    assert not controller.nativeAvailable and not controller.useNative
-    assert controller.worker_command("vcam")[0] == default[0]
+    assert not controller.nativeOnly and not controller.nativeAvailable and not controller.useNative
+    assert controller.worker_command("vcam")[0] != expected[0]
 
 
 def test_incomplete_installation_falls_back(tmp_path, monkeypatch):
@@ -77,7 +87,9 @@ def test_lock_toolbar_button_visibility_and_two_way_sync(qt_app, monkeypatch):
     try:
         qt_app.processEvents()
         button = root.findChild(QObject, "lockButton")
-        assert button is not None
+        toggle = root.findChild(QObject, "nativeEngine")
+        missing_banner = root.findChild(QObject, "nativeMissingBanner")
+        assert button is not None and toggle is not None and missing_banner is not None
         assert not controller.supportsLock and not button.property("visible")
 
         controller.selectMode("fog_mirror")
@@ -87,19 +99,14 @@ def test_lock_toolbar_button_visibility_and_two_way_sync(qt_app, monkeypatch):
         controller.selectMode("christmas_tree")
         qt_app.processEvents()
         assert controller.supportsLock and button.property("visible")
+        assert not toggle.property("visible")
+        assert not missing_banner.property("visible")
         assert not button.property("enabled")
 
-        # Streaming on legacy Python keeps lock disabled.
+        # Streaming on Rust Core enables Khóa (L) and dispatches "lock".
         running = True
-        controller._use_native = False
         controller._action = "preview"
         monkeypatch.setattr(type(controller), "running", property(lambda self: running))
-        controller.stateChanged.emit()
-        qt_app.processEvents()
-        assert not button.property("enabled")
-
-        # Switching on Rust Core enables Khóa (L) and dispatches "lock".
-        controller._use_native = True
         controller.stateChanged.emit()
         qt_app.processEvents()
         assert button.property("enabled")
@@ -144,7 +151,7 @@ def test_lock_toolbar_button_visibility_and_two_way_sync(qt_app, monkeypatch):
         controller._action = "preview"
         controller.stateChanged.emit()
         qt_app.processEvents()
-        assert controller.supportsLock and not controller.locked
+        assert controller.supportsLock and not controller.locked and not toggle.property("visible")
         assert shortcut.property("text") == "Làm tan (T)" and shortcut.property("enabled")
         controller.consume_output(('@@EVENT:' + json.dumps({"type": "shortcut_state", "active": True}) + '\n').encode())
         qt_app.processEvents()
@@ -154,3 +161,13 @@ def test_lock_toolbar_button_visibility_and_two_way_sync(qt_app, monkeypatch):
         controller.shutdown()
         engine.deleteLater()
         qt_app.processEvents()
+
+
+def test_native_cli_reports_missing_core_cleanly(tmp_path, monkeypatch):
+    from mirra.core import paths
+    from mirra.modes.christmas_tree.mode import run_cli
+
+    monkeypatch.setattr(paths, "get_app_dir", lambda: str(tmp_path))
+    with pytest.raises(SystemExit) as exc:
+        run_cli(["--no-vcam"])
+    assert "MirraCore" in str(exc.value)

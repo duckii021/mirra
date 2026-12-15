@@ -57,75 +57,6 @@ class Capture:
             self.capture.release()
 
 
-WEB_HOOK = """
-(() => {
-    const records = [];
-    let stamp = -1, started, received;
-    const drawImage = CanvasRenderingContext2D.prototype.drawImage;
-    CanvasRenderingContext2D.prototype.drawImage = function(source, ...args) {
-        if (this.canvas.id === "c" && source?.id === "cam") started = performance.now();
-        return drawImage.call(this, source, ...args);
-    };
-    function wrap(name, observe) {
-        let wrapped;
-        Object.defineProperty(window, name, {configurable: true,
-            get: () => wrapped,
-            set(fn) {
-                wrapped = (...args) => {
-                    const start = performance.now();
-                    const value = fn(...args);
-                    observe(start, value, ...args);
-                    return value;
-                };
-            }});
-    }
-    wrap("mirraDraw", start => {
-        const camera = document.querySelector("#cam");
-        records.push(["render", start, start - started]);
-        if (stamp !== camera.currentTime)
-            records.push(["unique", start, received === undefined ? null : start - received]);
-        stamp = camera.currentTime;
-    });
-    wrap("mirraTracking", start => {
-        received = start;
-    });
-    wrap("mirraFrame", (start, value) => {
-        if (value) records.push(["jpeg", start, performance.now() - start]);
-    });
-    window.benchmarkDrain = () => [performance.now(), records.splice(0)];
-})();
-"""
-
-
-def add_web_hooks(engine, stack):
-    from PySide6.QtCore import QTimer
-    from PySide6.QtWebEngineCore import QWebEngineScript
-
-    class BenchmarkPage(engine.QWebEnginePage):
-        def __init__(self, parent):
-            super().__init__(parent)
-            script = QWebEngineScript()
-            script.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
-            script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
-            script.setSourceCode(WEB_HOOK)
-            self.scripts().insert(script)
-            self.timer = QTimer(self)
-            self.timer.timeout.connect(self.poll)
-            self.timer.start(500)
-
-        def poll(self):
-            def record(value):
-                if value:
-                    now, rows = json.loads(value)
-                    received = time.perf_counter()
-                    for metric, stamp, duration in rows:
-                        event(metric, received - (now - stamp) / 1000, duration, timeline=stamp / 1000)
-
-            self.runJavaScript("JSON.stringify(window.benchmarkDrain?.())", record)
-
-    stack.enter_context(patch.object(engine, "QWebEnginePage", BenchmarkPage))
-
-
 def add_inference_hooks(stack):
     from mediapipe.tasks.python import vision
 
@@ -152,8 +83,8 @@ def run(mode, scenario, size, index, rate, fixture):
     from mirra.modes import get_mode
 
     if mode in ("christmas_tree", "snowman"):
-        from mirra.core.web_camera import engine
-    elif mode == "fog_mirror":
+        sys.exit("Christmas Tree and Snowman run only on Mirra Rust Core; use tools/benchmark_core.py.")
+    if mode == "fog_mirror":
         from mirra.modes.fog_mirror import engine
     else:
         from mirra.modes.reaction import engine
@@ -192,18 +123,7 @@ def run(mode, scenario, size, index, rate, fixture):
         stack.enter_context(patch.object(engine, "open_camera", open_camera))
         stack.enter_context(patch.object(cv2, "imshow", show))
         stack.enter_context(patch.object(pyvirtualcam.Camera, "send", send))
-        if mode in ("christmas_tree", "snowman"):
-            add_web_hooks(engine, stack)
-            original_encode = cv2.imencode
-
-            def encode(*args, **kwargs):
-                start = time.perf_counter()
-                result = original_encode(*args, **kwargs)
-                event("input_jpeg", ms=(time.perf_counter() - start) * 1000)
-                return result
-
-            stack.enter_context(patch.object(cv2, "imencode", encode))
-        elif mode == "fog_mirror":
+        if mode == "fog_mirror":
             from mirra.modes.fog_mirror.renderer import FogRenderer
 
             original_render = FogRenderer.render

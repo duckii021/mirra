@@ -216,11 +216,24 @@ ApplicationWindow {
                             MirrorSwitch {
                                 objectName: "nativeEngine"
                                 ToolTip.text: checked ? "Chuyển về engine cũ (Python)" : "Chạy bằng Rust Core (mặc định)"
-                                visible: bridge.nativeAvailable
+                                visible: bridge.nativeAvailable && !bridge.nativeOnly
                                 enabled: !bridge.running
                                 checked: bridge.useNative
                                 text: "Dùng Rust Core  ·  Camera Ảo qua Unity Video Capture"
                                 onToggled: bridge.setUseNative(checked)
+                            }
+                            Rectangle {
+                                objectName: "nativeMissingBanner"
+                                visible: bridge.nativeOnly && !bridge.nativeAvailable
+                                Layout.fillWidth: true
+                                implicitHeight: nativeMissingLabel.implicitHeight + 20
+                                color: "#2b1d12"; border.color: "#d97706"; radius: 10
+                                Label {
+                                    id: nativeMissingLabel
+                                    anchors.fill: parent; anchors.margins: 10
+                                    text: "Chế độ này chạy trên Mirra Rust Core nhưng chưa tìm thấy MirraCore/mirra-core.exe hoặc model đi kèm. Hãy chạy build_core.ps1 hoặc dùng bản phát hành có kèm MirraCore."
+                                    color: "#fcd34d"; font.pixelSize: 12; wrapMode: Text.WordWrap
+                                }
                             }
                             RowLayout {
                                 Layout.fillWidth: true; spacing: 12
@@ -232,7 +245,7 @@ ApplicationWindow {
                                         actionId: modelData.actionId
                                         tag: modelData.tag; heading: modelData.title; description: modelData.description
                                         buttonText: modelData.buttonText; accent: modelData.accent
-                                        available: !bridge.running && !bridge.probeBusy && !bridge.driverBusy
+                                        available: !bridge.running && !bridge.probeBusy && !bridge.driverBusy && (!bridge.nativeOnly || bridge.nativeAvailable)
                                         onClicked: window.runAction(modelData.actionId)
                                     }
                                 }

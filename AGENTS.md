@@ -11,7 +11,7 @@ Mirra is a Windows desktop virtual-camera application targeting Python 3.14.10 x
 - `mirra/modes/<mode_id>/` owns each mode's metadata, processing, calibration, and optional view. Register modes in `mirra/modes/registry.py` using `ModeSpec`.
 - `assets/<mode_id>/`, `models/`, `driver/`, and `build_assets/` contain runtime resources. Tests mirror responsibilities under `tests/`; architecture guidance is in `docs/architecture.md`.
 
-Christmas Tree and Snowman share `mirra/core/web_camera/` and `assets/shared/`. Test both modes when changing their camera worker, loopback routes or common scripts. Keep the 30 FPS cap and preview-only diagnostics.
+Christmas Tree and Snowman run exclusively on Mirra Rust Core (`native/src/modes/tree/`, `native/src/modes/snowman/`, `native_only=True`) without Qt WebEngine; all MediaPipe models including `selfie_segmenter_landscape.tflite` live in `models/`. Keep the 30 FPS cap and preview-only diagnostics.
 
 Keep mode-specific imports out of the shared shell. Registry imports must remain lightweight; load engines and views lazily. Provide Qt actions, guides, and expressions through `ModeSpec.load_qt_content`; calibration metadata must not import camera libraries.
 

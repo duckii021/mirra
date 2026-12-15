@@ -31,6 +31,13 @@ excludes = [
     "PyQt5",
     "PyQt6",
     "PySide2",
+    "PySide6.QtWebEngineCore",
+    "PySide6.QtWebEngineWidgets",
+    "PySide6.QtWebEngineQuick",
+    "PySide6.QtWebChannel",
+    "PySide6.QtPositioning",
+    "PySide6.QtPdf",
+    "PySide6.QtPdfWidgets",
 ]
 
 a = Analysis(

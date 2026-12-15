@@ -149,12 +149,9 @@ tra thêm lệnh Dừng trong một phiên camera và ghi rõ phần kiểm tra 
 
 ## Christmas Tree và Snowman
 
-Mỗi mode chọn cấu hình trong `mode.py`, nạp `mirra/core/web_camera/engine.py`
-khi mở camera và chạy trong tiến trình riêng. `tracking.py` dùng MediaPipe
-cho hai tay, vai và một trong hai tác vụ tách nền hoặc nhận diện mặt.
-`server.py` chỉ phục vụ thư mục của mode đang chạy và `assets/shared/`
-trên loopback. Tệp dùng chung ưu tiên hơn bản cũ còn sót trong thư mục portable.
-
-`entry.js` của mỗi mode nạp `host.js` và renderer riêng. Giữ `hand.js`,
-`tracking.js`, `camera.js`, `debug.js`, CSS điều khiển và thư viện dùng chung
-trong `assets/shared/`. Khi thay thư viện web, kiểm tra cả hai mode.
+Hai chế độ này chạy hoàn toàn trên **Mirra Rust Core** (`native_only=True`,
+dùng `mirra-core.exe` với `wgpu`/DX12 và MediaPipe C), không còn dùng Qt WebEngine
+hay thư mục JS cũ. Các model MediaPipe (bao gồm `selfie_segmenter_landscape.tflite`)
+được gom chung trong `models/` và đóng gói vào `MirraCore/models/`.
+Khóa trạng thái (`L`) và phím tắt (`T`: bật/tắt đèn hoặc làm tan) được đồng bộ hai chiều
+giữa Qt Quick và cửa sổ Preview qua stdin và sự kiện `@@EVENT:`.

@@ -22,6 +22,7 @@ class ModeSpec:
     shortcut_label: str | None = None
     shortcut_active_label: str | None = None
     shortcut_one_shot: bool = False
+    native_only: bool = False
 
     def calibration_info(self, app_dir: str) -> dict:
         if self.supports_calibration and self.load_calibration_info is not None:

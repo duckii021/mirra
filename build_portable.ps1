@@ -107,7 +107,8 @@ MIRRA PORTABLE - HUONG DAN NHANH
 2. CHAY UNG DUNG:
    - Nhap dup "Mirra.exe" de mo giao dien Qt Quick.
    - Chon che do o thanh ben trai: Reaction, Fog Mirror, Christmas Tree hoac Snowman.
-   - "Dung Rust Core (thu nghiem)" duoc bat mac dinh khi ban goi co MirraCore (co the tat de doi chieu engine cu hoac khi thieu DX12).
+   - Christmas Tree va Snowman chay truc tiep tren Mirra Rust Core (DirectX 12).
+   - Reaction va Fog Mirror mac dinh bat "Dung Rust Core" neu co MirraCore (co the tat de dung engine Python cu khi thieu DX12).
    - Trong Christmas Tree va Snowman: chum 5 dau ngon tay de gap, xoe tay de tha.
      * Bam D de xem HUD/FPS, bam L (hoac nut Khoa (L) tren Qt) de khoa/mo khoa trang thai cay hoac nguoi tuyet.
      * Bam T (hoac nut Bat/Tat den (T) / Lam tan (T) tren Qt) de bat/tat den phong hoac lam tan nguoi tuyet.
@@ -151,11 +152,17 @@ https://code.qt.io/pyside/pyside-setup.git/
             }
         }
     }
-    # These generated release documents are no longer part of the portable package.
+    # These generated release documents and removed WebEngine assets are no longer part of the portable package.
     foreach ($obsoleteDoc in @("CHANGELOG.md", "VERSION.txt")) {
         $obsoletePath = Join-Path $distDir $obsoleteDoc
         if (Test-Path -LiteralPath $obsoletePath -PathType Leaf) {
             Remove-Item -LiteralPath $obsoletePath -Force
+        }
+    }
+    foreach ($obsoleteAssetDir in @("assets\shared", "assets\christmas_tree", "assets\snowman")) {
+        $obsoleteAssetPath = Join-Path $distDir $obsoleteAssetDir
+        if (Test-Path -LiteralPath $obsoleteAssetPath -PathType Container) {
+            Remove-Item -LiteralPath $obsoleteAssetPath -Recurse -Force
         }
     }
 

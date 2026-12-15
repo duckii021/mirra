@@ -198,13 +198,7 @@ pub struct Detection {
 impl Detector {
     pub fn new(rt: Arc<Runtime>, kind: Kind, expressions: bool) -> Result<Self> {
         let (task, filename) = kind.task();
-        let mut path = rt.root.join("models").join(filename);
-        if kind == Kind::Mask && !path.exists() {
-            path = rt
-                .root
-                .join("assets/christmas_tree/mediapipe/models")
-                .join(filename);
-        }
+        let path = rt.root.join("models").join(filename);
         // Let MediaPipe open models directly instead of retaining another
         // full copy. Keep the buffer fallback for non-ASCII Windows paths.
         ensure!(path.is_file(), "Missing {}", path.display());
