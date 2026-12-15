@@ -263,9 +263,14 @@ fn lock_hides_ui_and_blocks_changes_while_keeping_blinking_lights() {
     assert!(tree.scene.sprites[..split].iter().any(|v| v[6] == 62.));
     assert!(tree.dark && tree.hanging.len() == 1);
 
-    // Effect::command("lock") toggles lock over worker stdin.
+    // Effect::command("lock") and Effect::command("shortcut") sync over stdin.
+    assert_eq!(Effect::shortcut_active(&tree), Some(true));
+    tree.command("shortcut");
+    assert_eq!(Effect::shortcut_active(&tree), Some(false));
     tree.command("lock");
     assert!(Effect::locked(&tree));
+    tree.command("shortcut");
+    assert_eq!(Effect::shortcut_active(&tree), Some(false));
     tree.command("lock");
     assert!(!Effect::locked(&tree));
 }

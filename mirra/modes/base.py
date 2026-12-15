@@ -19,6 +19,9 @@ class ModeSpec:
     native_worker: Callable[[], str | None] | None = None
     load_config_spec: Callable[[], dict] | None = None
     supports_lock: bool = False
+    shortcut_label: str | None = None
+    shortcut_active_label: str | None = None
+    shortcut_one_shot: bool = False
 
     def calibration_info(self, app_dir: str) -> dict:
         if self.supports_calibration and self.load_calibration_info is not None:

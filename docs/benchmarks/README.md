@@ -1,5 +1,9 @@
 # Đo hiệu năng Mirra
 
+[Soak test Preview liên tục 10 phút trên Rust Core v0.5.0](v0.5.0-soak.md)
+
+[Reaction trên Rust Core v0.5.0](v0.5.0-reaction.md) · [Fog Mirror trên Rust Core v0.5.0](v0.5.0-fog.md)
+
 [Snowman trên Rust Core v0.5.0-alpha.2](v0.5.0-snowman.md)
 
 [Christmas Tree trên Rust Core v0.5.0-alpha.1](v0.5.0-tree.md)

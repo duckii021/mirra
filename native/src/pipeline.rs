@@ -236,7 +236,7 @@ fn capture(shared: &Shared, config: &Config) -> Result<()> {
         let devices = active.devices()?;
         let device = devices
             .get(config.camera)
-            .context("Unknown camera. Use --list")?;
+            .with_context(|| format!("Unknown camera {}. Use --list", config.camera))?;
         link = camera::identity(device)?;
         cam = Some(camera::Camera::open(device, config.size)?);
         session = Some(active);

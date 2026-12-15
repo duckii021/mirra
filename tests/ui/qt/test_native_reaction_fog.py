@@ -16,6 +16,8 @@ def test_native_reaction_and_fog_worker_commands(qt_app, tmp_path, monkeypatch):
     monkeypatch.setattr(bridge, "get_app_dir", lambda: str(tmp_path))
     modes = tuple(replace(m, native_worker=lambda: "test-core.exe") for m in (reaction, fog))
     ui = bridge.QtController(mode_specs=modes, initial_mode="reaction")
+    assert ui.useNative
+    ui.setUseNative(False)
     original = ui.worker_command("calibrate")
     ui.setUseNative(True)
     cmd = ui.worker_command("calibrate")

@@ -1,4 +1,4 @@
-# Mirra Core v0.5.0-alpha.2
+# Mirra Core v0.5.0
 
 Worker thử nghiệm chạy riêng trên Windows 10/11 x64, cần GPU DirectX 12.
 Ứng dụng Qt vẫn khởi chạy bằng `app.py`. Cả bốn mode có thể dùng Rust
@@ -28,8 +28,8 @@ $core = ".\dist-native\MirraCore\mirra-core.exe"
 & $core --camera 0 --size 1280x720 --tracking hands,pose,mask --vcam
 ```
 
-Sau khi build Core, mở Mirra từ mã nguồn và bật **Dùng Rust Core (thử nghiệm)**
-trong mode muốn thử. Để đóng gói cả Qt lẫn Core, chạy
+Sau khi build Core, mở Mirra từ mã nguồn: công tắc **Dùng Rust Core (thử nghiệm)**
+sẽ được bật mặc định khi tìm thấy `MirraCore`. Để đóng gói cả Qt lẫn Core, chạy
 `powershell -NoProfile -ExecutionPolicy Bypass -File .\build_portable.ps1 -WithCore`.
 Tắt công tắc để so sánh với engine cũ hoặc khi máy thiếu DX12. Nếu thiếu
 worker, DLL hoặc model, Qt chỉ hiện lựa chọn cũ.
@@ -116,10 +116,10 @@ Thêm `-CreateZip` vào lệnh build để tạo ZIP và SHA-256 trong `dist-nat
   tỷ lệ, nên ảnh mẫu khác tỷ lệ sẽ có bố cục khác các số đo đầu v0.4.0.
 - `--vcam` xuất thêm sang Unity Video Capture. Mở thiết bị đó trong
   ứng dụng nhận. `requested_fps` bằng 0 nếu chưa có bên nhận.
-- `--worker` đọc `hud`, `lock`, `recalibrate`, `test:<pose>`, JSON lệnh,
+- `--worker` đọc `hud`, `lock`, `shortcut`, `recalibrate`, `test:<pose>`, JSON lệnh,
   `reopen_camera` và `stop` từ stdin, dừng khi pipe đóng. Stdout phát JSON
   `@@EVENT:` gồm `opening_camera`, `running_preview` hoặc `running_vcam`,
-  `lock_changed`, `telemetry`, `error` và `stopped`. MediaPipe ghi log riêng vào stderr.
+  `lock_changed`, `shortcut_state`, `telemetry`, `error` và `stopped`. MediaPipe ghi log riêng vào stderr.
 
 ## Luồng khung hình
 

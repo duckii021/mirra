@@ -2,17 +2,17 @@
 
 [Lộ trình chuyển dần sang Rust và GPU native](TODO.md)
 
-**Cả bốn mode có bản thử Rust Core trên Windows x64.** Trong bản có kèm Core,
-chọn mode và bật **Dùng Rust Core (thử nghiệm)**
-trước khi mở Preview hoặc Camera Ảo. Mặc định vẫn dùng engine cũ.
-Xem [cách build và chạy](native/README.md), [kết quả thử Christmas Tree](docs/benchmarks/v0.5.0-tree.md),
-[kết quả thử Snowman](docs/benchmarks/v0.5.0-snowman.md) và [số đo Core v0.4.0](docs/benchmarks/v0.4.0.md).
+**Cả bốn mode đều chạy mặc định bằng Rust Core trên Windows x64** từ **v0.5.0**
+khi `MirraCore` có mặt trong bản cài đặt; vẫn có thể tắt công tắc
+**Dùng Rust Core (thử nghiệm)** trong Qt Quick để chuyển về engine Python cũ khi cần đối chiếu hoặc thiếu DX12.
+Xem [cách build và chạy](native/README.md), số đo v0.5.0 ([Reaction](docs/benchmarks/v0.5.0-reaction.md),
+[Fog Mirror](docs/benchmarks/v0.5.0-fog.md), [Christmas Tree](docs/benchmarks/v0.5.0-tree.md),
+[Snowman](docs/benchmarks/v0.5.0-snowman.md), [soak Preview 10 phút](docs/benchmarks/v0.5.0-soak.md))
+và [số đo Core v0.4.0](docs/benchmarks/v0.4.0.md).
 
-[Cách đo FPS, CPU, GPU và RAM cho cả bốn mode](docs/benchmarks/README.md)
+[Cách đo FPS, CPU, GPU và RAM cho cả bốn mode](docs/benchmarks/README.md) · [Changelog](CHANGELOG.md) · [Mốc Python/Qt v0.3.1](docs/benchmarks/v0.3.1.md).
 
-**v0.3.1** bổ sung công cụ và số liệu benchmark trước khi chuyển sang Rust. [Kết quả đo](docs/benchmarks/v0.3.1.md) · [Changelog](CHANGELOG.md).
-
-Bản Windows portable hiện có là **v0.3.0**. [Tải bản portable](https://github.com/duckii021/mirra/releases/tag/v0.3.0).
+Bản Windows portable trước đó là **v0.3.0**; bản **v0.5.0** đang chuẩn bị gói phát hành. [Trang Releases](https://github.com/duckii021/mirra/releases).
 
 Từ v0.1.2, Mirra dùng **PySide6 + Qt Quick** cho toàn bộ giao diện, thay thế Tk.
 Xem [giao diện Qt và cách kiểm tra](docs/qt-ui.md).

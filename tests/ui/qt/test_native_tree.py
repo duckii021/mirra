@@ -16,7 +16,8 @@ def test_tree_worker_selection(qt_app):
     snow = replace(snowman, native_worker=lambda: "snow/mirra-core.exe")
     legacy = replace(tree, id="standard", native_worker=None)
     controller = QtController(mode_specs=(tree, snow, legacy), initial_mode=tree.id)
-    assert controller.nativeAvailable and not controller.useNative
+    assert controller.nativeAvailable and controller.useNative
+    controller.setUseNative(False)
     default = controller.worker_command("preview")
     controller.setUseNative(True)
     controller.setCamera(1)
@@ -89,8 +90,10 @@ def test_lock_toolbar_button_visibility_and_two_way_sync(qt_app, monkeypatch):
         assert not button.property("enabled")
 
         # Streaming on legacy Python keeps lock disabled.
+        running = True
+        controller._use_native = False
         controller._action = "preview"
-        monkeypatch.setattr(type(controller), "running", property(lambda self: True))
+        monkeypatch.setattr(type(controller), "running", property(lambda self: running))
         controller.stateChanged.emit()
         qt_app.processEvents()
         assert not button.property("enabled")
@@ -116,12 +119,36 @@ def test_lock_toolbar_button_visibility_and_two_way_sync(qt_app, monkeypatch):
         assert not controller.locked and button.property("text") == "Khóa (L)"
         assert str(button.property("tone").name()).lower() == "#1e293b"
 
-        # Switching to snowman preserves supportsLock=True and resets locked=False.
+        # Shortcut (T) button toggles lights on Tree, disables while locked, and one-shots melt on Snowman.
+        shortcut = root.findChild(QObject, "shortcutButton")
+        assert shortcut is not None and shortcut.property("visible") and shortcut.property("enabled")
+        assert shortcut.property("text") == "Bật đèn (T)"
+        assert QMetaObject.invokeMethod(shortcut, "clicked")
+        qt_app.processEvents()
+        assert sent[-1] == "shortcut"
+
+        controller.consume_output(('@@EVENT:' + json.dumps({"type": "shortcut_state", "active": True}) + '\n').encode())
+        qt_app.processEvents()
+        assert controller.shortcutActive and shortcut.property("text") == "Tắt đèn (T)"
+        assert shortcut.property("enabled")
+
         controller.consume_output(('@@EVENT:' + json.dumps({"type": "lock_changed", "locked": True}) + '\n').encode())
+        qt_app.processEvents()
+        assert not shortcut.property("enabled")
+
+        # Switching to snowman preserves supportsLock/supportsShortcut and disables Làm tan (T) while melting.
+        running = False
         controller._finished(0, 0)
         controller.selectMode("snowman")
+        running = True
+        controller._action = "preview"
+        controller.stateChanged.emit()
         qt_app.processEvents()
         assert controller.supportsLock and not controller.locked
+        assert shortcut.property("text") == "Làm tan (T)" and shortcut.property("enabled")
+        controller.consume_output(('@@EVENT:' + json.dumps({"type": "shortcut_state", "active": True}) + '\n').encode())
+        qt_app.processEvents()
+        assert shortcut.property("text") == "Đang tan…" and not shortcut.property("enabled")
     finally:
         root.close()
         controller.shutdown()

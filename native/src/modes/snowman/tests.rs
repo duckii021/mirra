@@ -331,9 +331,14 @@ fn lock_hides_belt_and_sun_and_blocks_grab_or_melt() {
     let split = snow.scene.split as usize;
     assert!(snow.scene.sprites[..split].iter().any(|v| v[6] == 12.));
 
-    // Effect::command("lock") toggles lock over worker stdin.
+    // Effect::command("lock") and Effect::command("shortcut") sync over stdin.
+    assert_eq!(Effect::shortcut_active(&snow), Some(false));
     snow.command("lock");
     assert!(Effect::locked(&snow));
+    snow.command("shortcut");
+    assert_eq!(Effect::shortcut_active(&snow), Some(false));
     snow.command("lock");
     assert!(!Effect::locked(&snow));
+    snow.command("shortcut");
+    assert_eq!(Effect::shortcut_active(&snow), Some(true));
 }

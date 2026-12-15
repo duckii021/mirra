@@ -1,0 +1,1132 @@
+{
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16
+  },
+  "exe_sha256": "0568b4a74569519a473d91c58cfddc15c8b07e1c309a3441ef2df62b9f14982a",
+  "worker": {
+    "device": "preview",
+    "gpu": "Intel(R) UHD Graphics",
+    "height": 720,
+    "pixel_aspect": [
+      1,
+      1
+    ],
+    "type": "running_preview",
+    "version": "0.5.0",
+    "vivid": false,
+    "width": 1280
+  },
+  "size": "1280x720",
+  "mode": "reaction",
+  "tracking": "hands,pose,face",
+  "source": "image",
+  "image_sha256": "2bf7d498db5a0ef59759a8c3c697a35f4d3a214e11638317411b4932dba5cfe8",
+  "warmup_s": 5,
+  "duration_s": 20,
+  "fps": 30.0,
+  "preview_fps": 30.0,
+  "unity_requests_fps": 0.0,
+  "preview_continuous": true,
+  "interval_ms": {
+    "n": 600,
+    "p50": 33.32825,
+    "p95": 34.6942
+  },
+  "capture_to_submit_ms": {
+    "n": 600,
+    "p50": 20.1199,
+    "p95": 21.699199999999998
+  },
+  "readback_ms": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "capture_to_send_ms": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "unity_request_interval_ms": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "minute_samples": [
+    {
+      "start_s": 0,
+      "n": 80,
+      "working_mib": 629.73,
+      "private_mib": 616.63,
+      "handles": 629
+    }
+  ],
+  "peak_private_mib": 631.66015625,
+  "max_interval_ms": 37.7275,
+  "interruptions": 0,
+  "cpu_percent_of_host": {
+    "n": 79,
+    "p50": 4.677773972358679,
+    "p95": 6.632522710332408
+  },
+  "gpu_busiest_engine_percent": {
+    "n": 7,
+    "p50": 5,
+    "p95": 5
+  },
+  "peak_working_mib": 636.03515625,
+  "frames_over_50ms": 0,
+  "telemetry": [
+    {
+      "capture_fps": 30.913732139092648,
+      "fps": 29.916514973315465,
+      "p95_ms": 36.534400000000005,
+      "preview_fps": 29.916514973315465,
+      "requested_fps": 0.0,
+      "timestamp": 1.0027906,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 31,
+          "mask": null,
+          "ms": 10.279,
+          "points": 478,
+          "runs": 16
+        },
+        "hands": {
+          "count": 1,
+          "id": 31,
+          "mask": null,
+          "ms": 20.8318,
+          "points": 21,
+          "runs": 16
+        },
+        "pose": {
+          "count": 1,
+          "id": 30,
+          "mask": null,
+          "ms": 14.4635,
+          "points": 33,
+          "runs": 14
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.009855485521256924,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.037511037574117,
+      "fps": 30.037511037574117,
+      "p95_ms": 36.3879,
+      "preview_fps": 30.037511037574117,
+      "requested_fps": 0.0,
+      "timestamp": 2.0348335,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 63,
+          "mask": null,
+          "ms": 13.4305,
+          "points": 478,
+          "runs": 32
+        },
+        "hands": {
+          "count": 1,
+          "id": 61,
+          "mask": null,
+          "ms": 22.7584,
+          "points": 21,
+          "runs": 31
+        },
+        "pose": {
+          "count": 1,
+          "id": 62,
+          "mask": null,
+          "ms": 11.7552,
+          "points": 33,
+          "runs": 30
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.02527802810072899,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.962157794705288,
+      "fps": 29.962157794705288,
+      "p95_ms": 35.4729,
+      "preview_fps": 29.962157794705288,
+      "requested_fps": 0.0,
+      "timestamp": 3.0360965,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 93,
+          "mask": null,
+          "ms": 7.6676,
+          "points": 478,
+          "runs": 47
+        },
+        "hands": {
+          "count": 1,
+          "id": 91,
+          "mask": null,
+          "ms": 22.1692,
+          "points": 21,
+          "runs": 46
+        },
+        "pose": {
+          "count": 1,
+          "id": 92,
+          "mask": null,
+          "ms": 13.1516,
+          "points": 33,
+          "runs": 45
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.025228548794984818,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.037563426495318,
+      "fps": 30.037563426495318,
+      "p95_ms": 35.5415,
+      "preview_fps": 30.037563426495318,
+      "requested_fps": 0.0,
+      "timestamp": 4.0681376,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 123,
+          "mask": null,
+          "ms": 9.042,
+          "points": 478,
+          "runs": 62
+        },
+        "hands": {
+          "count": 1,
+          "id": 123,
+          "mask": null,
+          "ms": 20.1115,
+          "points": 21,
+          "runs": 62
+        },
+        "pose": {
+          "count": 1,
+          "id": 124,
+          "mask": null,
+          "ms": 11.2178,
+          "points": 33,
+          "runs": 61
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.0081093218177557,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.921497572883943,
+      "fps": 29.921497572883943,
+      "p95_ms": 35.856899999999996,
+      "preview_fps": 29.921497572883943,
+      "requested_fps": 0.0,
+      "timestamp": 5.104182,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 155,
+          "mask": null,
+          "ms": 19.7487,
+          "points": 478,
+          "runs": 78
+        },
+        "hands": {
+          "count": 1,
+          "id": 153,
+          "mask": null,
+          "ms": 18.686600000000002,
+          "points": 21,
+          "runs": 77
+        },
+        "pose": {
+          "count": 1,
+          "id": 154,
+          "mask": null,
+          "ms": 13.4207,
+          "points": 33,
+          "runs": 76
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.028540899977087975,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.0776070178237,
+      "fps": 30.0776070178237,
+      "p95_ms": 34.929899999999996,
+      "preview_fps": 30.0776070178237,
+      "requested_fps": 0.0,
+      "timestamp": 6.1348491,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 185,
+          "mask": null,
+          "ms": 9.6556,
+          "points": 478,
+          "runs": 93
+        },
+        "hands": {
+          "count": 1,
+          "id": 185,
+          "mask": null,
+          "ms": 23.6217,
+          "points": 21,
+          "runs": 93
+        },
+        "pose": {
+          "count": 1,
+          "id": 186,
+          "mask": null,
+          "ms": 11.2384,
+          "points": 33,
+          "runs": 92
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.024441048502922058,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.002007231064425,
+      "fps": 30.002007231064425,
+      "p95_ms": 35.3799,
+      "preview_fps": 30.002007231064425,
+      "requested_fps": 0.0,
+      "timestamp": 7.1681133,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 217,
+          "mask": null,
+          "ms": 9.815900000000001,
+          "points": 478,
+          "runs": 109
+        },
+        "hands": {
+          "count": 1,
+          "id": 215,
+          "mask": null,
+          "ms": 23.785400000000003,
+          "points": 21,
+          "runs": 108
+        },
+        "pose": {
+          "count": 1,
+          "id": 216,
+          "mask": null,
+          "ms": 11.6013,
+          "points": 33,
+          "runs": 107
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.009298407472670078,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.97805007173747,
+      "fps": 29.97805007173747,
+      "p95_ms": 34.918,
+      "preview_fps": 29.97805007173747,
+      "requested_fps": 0.0,
+      "timestamp": 8.1688455,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 247,
+          "mask": null,
+          "ms": 10.217,
+          "points": 478,
+          "runs": 124
+        },
+        "hands": {
+          "count": 1,
+          "id": 245,
+          "mask": null,
+          "ms": 20.465400000000002,
+          "points": 21,
+          "runs": 123
+        },
+        "pose": {
+          "count": 1,
+          "id": 246,
+          "mask": null,
+          "ms": 14.601799999999999,
+          "points": 33,
+          "runs": 122
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.029215287417173386,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.944052532248747,
+      "fps": 29.944052532248747,
+      "p95_ms": 36.0554,
+      "preview_fps": 29.944052532248747,
+      "requested_fps": 0.0,
+      "timestamp": 9.1707139,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 277,
+          "mask": null,
+          "ms": 9.193,
+          "points": 478,
+          "runs": 139
+        },
+        "hands": {
+          "count": 1,
+          "id": 277,
+          "mask": null,
+          "ms": 22.1812,
+          "points": 21,
+          "runs": 139
+        },
+        "pose": {
+          "count": 1,
+          "id": 276,
+          "mask": null,
+          "ms": 12.2795,
+          "points": 33,
+          "runs": 137
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.02013429068028927,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.07822278454484,
+      "fps": 30.07822278454484,
+      "p95_ms": 34.4424,
+      "preview_fps": 30.07822278454484,
+      "requested_fps": 0.0,
+      "timestamp": 10.2013599,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 307,
+          "mask": null,
+          "ms": 10.6065,
+          "points": 478,
+          "runs": 154
+        },
+        "hands": {
+          "count": 1,
+          "id": 307,
+          "mask": null,
+          "ms": 24.7711,
+          "points": 21,
+          "runs": 154
+        },
+        "pose": {
+          "count": 1,
+          "id": 308,
+          "mask": null,
+          "ms": 10.962100000000001,
+          "points": 33,
+          "runs": 153
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.01052357628941536,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.928032061302186,
+      "fps": 29.928032061302186,
+      "p95_ms": 36.398399999999995,
+      "preview_fps": 29.928032061302186,
+      "requested_fps": 0.0,
+      "timestamp": 11.2037646,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 337,
+          "mask": null,
+          "ms": 9.4395,
+          "points": 478,
+          "runs": 169
+        },
+        "hands": {
+          "count": 1,
+          "id": 337,
+          "mask": null,
+          "ms": 19.7592,
+          "points": 21,
+          "runs": 169
+        },
+        "pose": {
+          "count": 1,
+          "id": 336,
+          "mask": null,
+          "ms": 12.113900000000001,
+          "points": 33,
+          "runs": 167
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.029247593134641647,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.054815135255875,
+      "fps": 30.054815135255875,
+      "p95_ms": 36.5111,
+      "preview_fps": 30.054815135255875,
+      "requested_fps": 0.0,
+      "timestamp": 12.2352133,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 369,
+          "mask": null,
+          "ms": 7.7763,
+          "points": 478,
+          "runs": 185
+        },
+        "hands": {
+          "count": 1,
+          "id": 369,
+          "mask": null,
+          "ms": 19.859,
+          "points": 21,
+          "runs": 185
+        },
+        "pose": {
+          "count": 1,
+          "id": 368,
+          "mask": null,
+          "ms": 12.973,
+          "points": 33,
+          "runs": 183
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.017064247280359268,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.010386497959246,
+      "fps": 30.010386497959246,
+      "p95_ms": 33.8722,
+      "preview_fps": 30.010386497959246,
+      "requested_fps": 0.0,
+      "timestamp": 13.268189,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 399,
+          "mask": null,
+          "ms": 8.1925,
+          "points": 478,
+          "runs": 200
+        },
+        "hands": {
+          "count": 1,
+          "id": 399,
+          "mask": null,
+          "ms": 22.0149,
+          "points": 21,
+          "runs": 200
+        },
+        "pose": {
+          "count": 1,
+          "id": 400,
+          "mask": null,
+          "ms": 10.5774,
+          "points": 33,
+          "runs": 199
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.014369215816259384,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.990864782587224,
+      "fps": 29.990864782587224,
+      "p95_ms": 33.627900000000004,
+      "preview_fps": 29.990864782587224,
+      "requested_fps": 0.0,
+      "timestamp": 14.2684936,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 429,
+          "mask": null,
+          "ms": 12.8142,
+          "points": 478,
+          "runs": 215
+        },
+        "hands": {
+          "count": 1,
+          "id": 429,
+          "mask": null,
+          "ms": 25.400599999999997,
+          "points": 21,
+          "runs": 215
+        },
+        "pose": {
+          "count": 1,
+          "id": 430,
+          "mask": null,
+          "ms": 12.461599999999999,
+          "points": 33,
+          "runs": 214
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.029642920941114426,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.008373304163904,
+      "fps": 30.008373304163904,
+      "p95_ms": 33.846399999999996,
+      "preview_fps": 30.008373304163904,
+      "requested_fps": 0.0,
+      "timestamp": 15.3015386,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 461,
+          "mask": null,
+          "ms": 9.391399999999999,
+          "points": 478,
+          "runs": 231
+        },
+        "hands": {
+          "count": 1,
+          "id": 461,
+          "mask": null,
+          "ms": 19.381800000000002,
+          "points": 21,
+          "runs": 231
+        },
+        "pose": {
+          "count": 1,
+          "id": 460,
+          "mask": null,
+          "ms": 11.391,
+          "points": 33,
+          "runs": 229
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.013666706159710884,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.967227839634578,
+      "fps": 29.967227839634578,
+      "p95_ms": 34.6862,
+      "preview_fps": 29.967227839634578,
+      "requested_fps": 0.0,
+      "timestamp": 16.3026322,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 491,
+          "mask": null,
+          "ms": 12.3201,
+          "points": 478,
+          "runs": 246
+        },
+        "hands": {
+          "count": 1,
+          "id": 489,
+          "mask": null,
+          "ms": 19.2006,
+          "points": 21,
+          "runs": 245
+        },
+        "pose": {
+          "count": 1,
+          "id": 490,
+          "mask": null,
+          "ms": 13.0697,
+          "points": 33,
+          "runs": 244
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.020910583436489105,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.022357940497237,
+      "fps": 30.022357940497237,
+      "p95_ms": 33.984,
+      "preview_fps": 30.022357940497237,
+      "requested_fps": 0.0,
+      "timestamp": 17.335196,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 521,
+          "mask": null,
+          "ms": 8.062100000000001,
+          "points": 478,
+          "runs": 261
+        },
+        "hands": {
+          "count": 1,
+          "id": 521,
+          "mask": null,
+          "ms": 21.3398,
+          "points": 21,
+          "runs": 261
+        },
+        "pose": {
+          "count": 1,
+          "id": 522,
+          "mask": null,
+          "ms": 10.6319,
+          "points": 33,
+          "runs": 260
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.028772326186299324,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.00271282593713,
+      "fps": 30.00271282593713,
+      "p95_ms": 34.1875,
+      "preview_fps": 30.00271282593713,
+      "requested_fps": 0.0,
+      "timestamp": 18.3684359,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 553,
+          "mask": null,
+          "ms": 9.9427,
+          "points": 478,
+          "runs": 277
+        },
+        "hands": {
+          "count": 1,
+          "id": 553,
+          "mask": null,
+          "ms": 19.556,
+          "points": 21,
+          "runs": 277
+        },
+        "pose": {
+          "count": 1,
+          "id": 552,
+          "mask": null,
+          "ms": 10.9829,
+          "points": 33,
+          "runs": 275
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.01091800443828106,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.003775636411536,
+      "fps": 30.003775636411536,
+      "p95_ms": 33.9883,
+      "preview_fps": 30.003775636411536,
+      "requested_fps": 0.0,
+      "timestamp": 19.401639199999998,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 583,
+          "mask": null,
+          "ms": 10.054799999999998,
+          "points": 478,
+          "runs": 292
+        },
+        "hands": {
+          "count": 1,
+          "id": 583,
+          "mask": null,
+          "ms": 21.3691,
+          "points": 21,
+          "runs": 292
+        },
+        "pose": {
+          "count": 1,
+          "id": 584,
+          "mask": null,
+          "ms": 10.6347,
+          "points": 33,
+          "runs": 291
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.020911339670419693,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.996723583675667,
+      "fps": 29.996723583675667,
+      "p95_ms": 33.8254,
+      "preview_fps": 29.996723583675667,
+      "requested_fps": 0.0,
+      "timestamp": 20.4350854,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 615,
+          "mask": null,
+          "ms": 8.1768,
+          "points": 478,
+          "runs": 308
+        },
+        "hands": {
+          "count": 1,
+          "id": 615,
+          "mask": null,
+          "ms": 18.2929,
+          "points": 21,
+          "runs": 308
+        },
+        "pose": {
+          "count": 1,
+          "id": 614,
+          "mask": null,
+          "ms": 12.2563,
+          "points": 33,
+          "runs": 306
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.029650311917066574,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.00485885133657,
+      "fps": 30.00485885133657,
+      "p95_ms": 33.998599999999996,
+      "preview_fps": 30.00485885133657,
+      "requested_fps": 0.0,
+      "timestamp": 21.4682514,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 645,
+          "mask": null,
+          "ms": 13.3127,
+          "points": 478,
+          "runs": 323
+        },
+        "hands": {
+          "count": 1,
+          "id": 645,
+          "mask": null,
+          "ms": 23.8647,
+          "points": 21,
+          "runs": 323
+        },
+        "pose": {
+          "count": 1,
+          "id": 646,
+          "mask": null,
+          "ms": 10.7574,
+          "points": 33,
+          "runs": 322
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.011212881654500961,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.991212574715604,
+      "fps": 29.991212574715604,
+      "p95_ms": 33.8294,
+      "preview_fps": 29.991212574715604,
+      "requested_fps": 0.0,
+      "timestamp": 22.4685444,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 675,
+          "mask": null,
+          "ms": 9.8599,
+          "points": 478,
+          "runs": 338
+        },
+        "hands": {
+          "count": 1,
+          "id": 675,
+          "mask": null,
+          "ms": 20.8234,
+          "points": 21,
+          "runs": 338
+        },
+        "pose": {
+          "count": 1,
+          "id": 676,
+          "mask": null,
+          "ms": 12.5241,
+          "points": 33,
+          "runs": 337
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.02267855778336525,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.013149632203376,
+      "fps": 30.013149632203376,
+      "p95_ms": 33.617000000000004,
+      "preview_fps": 30.013149632203376,
+      "requested_fps": 0.0,
+      "timestamp": 23.501425,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 707,
+          "mask": null,
+          "ms": 10.9577,
+          "points": 478,
+          "runs": 354
+        },
+        "hands": {
+          "count": 1,
+          "id": 705,
+          "mask": null,
+          "ms": 20.1342,
+          "points": 21,
+          "runs": 353
+        },
+        "pose": {
+          "count": 1,
+          "id": 706,
+          "mask": null,
+          "ms": 11.1639,
+          "points": 33,
+          "runs": 352
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.02669731341302395,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 29.985382126213473,
+      "fps": 29.985382126213473,
+      "p95_ms": 33.928399999999996,
+      "preview_fps": 29.985382126213473,
+      "requested_fps": 0.0,
+      "timestamp": 24.5019125,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 737,
+          "mask": null,
+          "ms": 9.0008,
+          "points": 478,
+          "runs": 369
+        },
+        "hands": {
+          "count": 1,
+          "id": 737,
+          "mask": null,
+          "ms": 19.5871,
+          "points": 21,
+          "runs": 369
+        },
+        "pose": {
+          "count": 1,
+          "id": 736,
+          "mask": null,
+          "ms": 11.6144,
+          "points": 33,
+          "runs": 367
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.007905651815235615,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "capture_fps": 30.004005050738705,
+      "fps": 30.004005050738705,
+      "p95_ms": 33.8711,
+      "preview_fps": 30.004005050738705,
+      "requested_fps": 0.0,
+      "timestamp": 25.5351079,
+      "tracking": {
+        "face": {
+          "count": 1,
+          "id": 767,
+          "mask": null,
+          "ms": 10.8599,
+          "points": 478,
+          "runs": 384
+        },
+        "hands": {
+          "count": 1,
+          "id": 767,
+          "mask": null,
+          "ms": 22.011200000000002,
+          "points": 21,
+          "runs": 384
+        },
+        "pose": {
+          "count": 1,
+          "id": 768,
+          "mask": null,
+          "ms": 10.5672,
+          "points": 33,
+          "runs": 383
+        },
+        "reaction": {
+          "calibrated": false,
+          "channels": 52,
+          "energy": 0.025994863361120224,
+          "raw": null,
+          "shown": null
+        }
+      },
+      "type": "telemetry"
+    }
+  ]
+}

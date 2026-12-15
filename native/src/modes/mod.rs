@@ -70,6 +70,9 @@ pub trait Effect {
     fn locked(&self) -> bool {
         false
     }
+    fn shortcut_active(&self) -> Option<bool> {
+        None
+    }
     fn set_debug(&mut self, _enabled: bool) {}
     fn take_snapshot(&mut self) -> Option<Snapshot> {
         None

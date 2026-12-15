@@ -172,6 +172,21 @@ ApplicationWindow {
                         ActionButton { text: "HUD (d)"; enabled: bridge.streaming; onClicked: bridge.sendCommand("hud") }
                         ActionButton { text: "Đo lại (c)"; visible: bridge.supportsCalibration; enabled: bridge.streaming; onClicked: bridge.sendCommand("recalibrate") }
                         ActionButton {
+                            id: shortcutButton
+                            objectName: "shortcutButton"
+                            text: bridge.shortcutText
+                            tone: bridge.shortcutActive ? "#6366f1" : "#1e293b"
+                            visible: bridge.supportsShortcut
+                            enabled: bridge.shortcutEnabled
+                            onClicked: bridge.sendCommand("shortcut")
+                            Shortcut {
+                                sequence: "T"
+                                autoRepeat: false
+                                enabled: shortcutButton.visible && shortcutButton.enabled
+                                onActivated: bridge.sendCommand("shortcut")
+                            }
+                        }
+                        ActionButton {
                             id: lockButton
                             objectName: "lockButton"
                             text: bridge.locked ? "Mở khóa (L)" : "Khóa (L)"
@@ -200,11 +215,11 @@ ApplicationWindow {
                             spacing: 16
                             MirrorSwitch {
                                 objectName: "nativeEngine"
-                                ToolTip.text: checked ? "Chuyển về bản cũ" : "Thử chế độ này trên Rust Core"
+                                ToolTip.text: checked ? "Chuyển về engine cũ (Python)" : "Chạy bằng Rust Core (mặc định)"
                                 visible: bridge.nativeAvailable
                                 enabled: !bridge.running
                                 checked: bridge.useNative
-                                text: "Dùng Rust Core (thử nghiệm)  ·  Camera Ảo qua Unity Video Capture"
+                                text: "Dùng Rust Core  ·  Camera Ảo qua Unity Video Capture"
                                 onToggled: bridge.setUseNative(checked)
                             }
                             RowLayout {

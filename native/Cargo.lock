@@ -848,7 +848,7 @@ dependencies = [
 
 [[package]]
 name = "mirra-core"
-version = "0.5.0-alpha.2"
+version = "0.5.0"
 dependencies = [
  "anyhow",
  "bytemuck",

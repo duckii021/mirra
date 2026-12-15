@@ -187,12 +187,17 @@ impl Snowman {
 
 impl Effect for Snowman {
     fn command(&mut self, line: &str) {
-        if line.trim() == "lock" {
-            self.toggle_lock();
+        match line.trim() {
+            "lock" => self.toggle_lock(),
+            "shortcut" => self.shortcut(),
+            _ => {}
         }
     }
     fn locked(&self) -> bool {
         self.locked
+    }
+    fn shortcut_active(&self) -> Option<bool> {
+        Some(self.melt.is_some())
     }
     fn diagnostics(&self) -> serde_json::Value {
         serde_json::json!({"person":self.body.is_some(),"melting":self.melt.is_some(),

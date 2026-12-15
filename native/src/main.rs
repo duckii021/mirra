@@ -187,6 +187,7 @@ struct Viewer {
     previous_id: u64,
     debug: bool,
     locked: bool,
+    shortcut_active: Option<bool>,
     reconnecting: bool,
     custom_title: bool,
     samples: Vec<f64>,
@@ -229,6 +230,7 @@ impl Viewer {
             previous_id: 0,
             debug: false,
             locked: false,
+            shortcut_active: None,
             reconnecting: false,
             custom_title: false,
             samples: vec![],
@@ -323,6 +325,13 @@ impl Viewer {
             if lock_changed {
                 self.locked = is_locked;
                 emit(json!({"type":"lock_changed","locked":self.locked}));
+            }
+            let active = effect.shortcut_active();
+            if self.shortcut_active != active {
+                self.shortcut_active = active;
+                if let Some(active) = active {
+                    emit(json!({"type":"shortcut_state","active":active}));
+                }
             }
             if let Some(text) = effect.title() {
                 self.window.set_title(&text);
@@ -524,6 +533,7 @@ fn run() -> Result<()> {
                     reopen.store(true, Ordering::Relaxed);
                 }
                 if line == "lock"
+                    || line == "shortcut"
                     || line == "recalibrate"
                     || line.starts_with("test:")
                     || line.starts_with('{')

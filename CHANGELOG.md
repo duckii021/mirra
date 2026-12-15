@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 - 2026-12-15
+
+- Switch **Dùng Rust Core (thử nghiệm)** to ON by default across all four modes (`reaction`, `fog_mirror`, `christmas_tree`, `snowman`) whenever `MirraCore` (`v0.5.0`) is present, keeping automatic fallback to Python workers when missing or toggled off.
+- Port all four camera modes natively to `mirra-core` (`wgpu`/DX12 + MediaPipe C), including hardware GPU rendering, mirror flipping, Vivid mode (`O`), HUD (`D`), and Unity Video Capture output (`30.0 FPS` at 720p in benchmarks and 10-minute continuous Preview soak test).
+- Stabilize Rust Reaction gesture recognition for two-hand `talking_to_wall` (sustained entry threshold + hold while hands remain raised, looping GIFs reliably) and one-hand/crossed `time_out` (`jesus` cross pose surviving brief face/hand occlusion).
+- Add left-mouse drawing and right-mouse wiping to Rust Fog Mirror with undo (`Z` / Qt Undo button) without accidental palm auto-fog interference while drawing.
+- Add Lock (`L`) and Qt toolbar controls (`Khóa (L)` / `Mở khóa (L)`, plus `Bật đèn (T)` / `Tắt đèn (T)` for Christmas Tree and `Làm tan (T)` / `Đang tan…` for Snowman) synchronized two-way between Qt and the Preview window, hiding UI overlays/falling props while locked and preserving twinkling lights on the tree.
+- Add `v0.5.0` 720p benchmarks for Reaction and Fog Mirror and a 10-minute continuous Preview soak test (`docs/benchmarks/v0.5.0-reaction.md`, `v0.5.0-fog.md`, `v0.5.0-soak.md`), plus updated Qt mode guides and `HUONG_DAN.txt`.
+
 ## 0.3.1
 
 - Add a repeatable benchmark for preview and virtual camera across all four modes.

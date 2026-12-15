@@ -107,15 +107,17 @@ MIRRA PORTABLE - HUONG DAN NHANH
 2. CHAY UNG DUNG:
    - Nhap dup "Mirra.exe" de mo giao dien Qt Quick.
    - Chon che do o thanh ben trai: Reaction, Fog Mirror, Christmas Tree hoac Snowman.
+   - "Dung Rust Core (thu nghiem)" duoc bat mac dinh khi ban goi co MirraCore (co the tat de doi chieu engine cu hoac khi thieu DX12).
    - Trong Christmas Tree va Snowman: chum 5 dau ngon tay de gap, xoe tay de tha.
-     * Bam D de xem FPS. Bam mat troi de lam tan nguoi tuyet.
+     * Bam D de xem HUD/FPS, bam L (hoac nut Khoa (L) tren Qt) de khoa/mo khoa trang thai cay hoac nguoi tuyet.
+     * Bam T (hoac nut Bat/Tat den (T) / Lam tan (T) tren Qt) de bat/tat den phong hoac lam tan nguoi tuyet.
      * Giu cua so hieu ung mo khi phat camera ao.
    - Trong Reaction:
      * Buoc 1: Hieu chinh khuon mat (nhin thang webcam 7 giay, giu mat binh thuong).
      * Buoc 2: Preview (thu truoc tren man hinh).
      * Buoc 3: Bat Camera Ao (chay that -> chon "Unity Video Capture" trong Zoom / Google Meet / Discord).
    - Trong Fog Mirror: chon do phan giai truoc khi chay Preview / Camera Ao.
-     * Duoi rieng ngon tro de viet, nam tay de nghi. Mo ca hai ban tay roi di chuyen de lau.
+     * Duoi rieng ngon tro (hoac giu chuot trai) de viet chu, nam tay de nghi. Mo ca hai ban tay (hoac giu chuot phai) de lau suong.
      * Bat dau voi camera ro. Mo mot ban tay de phu suong toan man hinh, khong can micro.
      * Chinh thong so truc tiep, giu nut tao suong, xoa/phu lai va bam Luu PNG trong app.
      * Bam Z de hoan tac net viet gan nhat.

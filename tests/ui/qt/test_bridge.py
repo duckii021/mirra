@@ -103,7 +103,11 @@ def test_qt_content_and_settings_use_existing_modes(qt_app):
     command = controller.worker_command("preview")
     assert command[command.index("--camera") + 1] == "2"
     assert command[command.index("--size") + 1] == "640x480"
-    assert "--no-flip" in command and "--no-vcam" in command
+    assert "--no-flip" in command and "--vcam" not in command
+    if controller.nativeAvailable:
+        controller.setUseNative(False)
+        assert "--no-vcam" in controller.worker_command("preview")
+        controller.setUseNative(True)
     with pytest.raises(ValueError):
         controller.worker_command("unknown")
 

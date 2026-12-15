@@ -48,8 +48,9 @@ class QtController(QObject):
         self._format_request = None
         self._save_request = None
         self._mirror = True
-        self._use_native = False
+        self._use_native = True
         self._locked = False
+        self._shortcut_active = False
         self._status = "Sẵn sàng"
         self._logs = []
         self._buffer = b""
@@ -186,6 +187,29 @@ class QtController(QObject):
     def locked(self):
         return self._locked
 
+    @Property(bool, notify=stateChanged)
+    def supportsShortcut(self):
+        return bool(self._mode.shortcut_label)
+
+    @Property(str, notify=stateChanged)
+    def shortcutText(self):
+        if self._shortcut_active and self._mode.shortcut_active_label:
+            return self._mode.shortcut_active_label
+        return self._mode.shortcut_label or ""
+
+    @Property(bool, notify=stateChanged)
+    def shortcutActive(self):
+        return self._shortcut_active
+
+    @Property(bool, notify=stateChanged)
+    def shortcutEnabled(self):
+        return (
+            self.streaming
+            and self.useNative
+            and not self._locked
+            and not (self._mode.shortcut_one_shot and self._shortcut_active)
+        )
+
     @Property(str, notify=stateChanged)
     def driverText(self):
         return self._driver.device_name or "Chưa cài driver"
@@ -227,6 +251,7 @@ class QtController(QObject):
             return
         self._mode = mode
         self._locked = False
+        self._shortcut_active = False
         self._controls.set_spec(mode.load_config_spec)
         self._content = self._load_content()
         self._calibration = mode.calibration_info(get_app_dir())
@@ -413,6 +438,7 @@ class QtController(QObject):
         self._stopping_generation = None
         self._action = action
         self._locked = False
+        self._shortcut_active = False
         self._save_request = None
         self._format_request = None
         self._controls.worker_finished()
@@ -474,6 +500,12 @@ class QtController(QObject):
                             self._locked = locked
                             self.stateChanged.emit()
                         continue
+                    if kind == "shortcut_state":
+                        active = bool(event.get("active"))
+                        if active != self._shortcut_active:
+                            self._shortcut_active = active
+                            self.stateChanged.emit()
+                        continue
                     labels = {"loading_models": "Đang kiểm tra model…", "opening_camera": "Đang mở webcam…",
                               "loading_assets": "Đang nạp ảnh/GIF…", "loading_detectors": "Đang khởi tạo nhận diện…",
                               "running_preview": "Đang chạy Preview", "running_vcam": "Đang phát Camera Ảo",
@@ -510,6 +542,7 @@ class QtController(QObject):
         self._read_output()
         self._controls.worker_finished()
         self._locked = False
+        self._shortcut_active = False
         self._save_request = None
         self._format_request = None
         if self._buffer:

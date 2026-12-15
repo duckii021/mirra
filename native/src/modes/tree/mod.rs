@@ -183,12 +183,17 @@ impl Tree {
 }
 impl Effect for Tree {
     fn command(&mut self, line: &str) {
-        if line.trim() == "lock" {
-            self.toggle_lock();
+        match line.trim() {
+            "lock" => self.toggle_lock(),
+            "shortcut" => self.shortcut(),
+            _ => {}
         }
     }
     fn locked(&self) -> bool {
         self.locked
+    }
+    fn shortcut_active(&self) -> Option<bool> {
+        Some(self.dark)
     }
     fn event(&mut self, event: &WindowEvent, size: (u32, u32)) -> bool {
         self.handle_event(event, size)

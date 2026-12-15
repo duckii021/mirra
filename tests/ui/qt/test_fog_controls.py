@@ -20,7 +20,7 @@ def test_real_worker_handshake_updates_and_saves_controls(qt_app, monkeypatch, t
     from mirra.ui.qt.app import create_engine
     mode = get_mode('fog_mirror')
     factory = mode.load_config_spec
-    mode = replace(mode, load_config_spec=lambda: factory(tmp_path))
+    mode = replace(mode, native_worker=None, load_config_spec=lambda: factory(tmp_path))
     script = tmp_path / 'worker.py'
     script.write_text('''import json,sys
 print('@@EVENT:'+json.dumps({'type':'worker_ready','session':'test-worker'}),flush=True)

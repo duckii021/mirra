@@ -18,7 +18,7 @@ Giữ toàn bộ dữ liệu [v0.3.1](docs/benchmarks/v0.3.1.md) để so sánh.
 - [x] Đọc GPU bất đồng bộ với một buffer, đo riêng thời gian gửi Unity.
 - [x] [Đo 10 phút với Unity](docs/benchmarks/v0.4.0-soak.md), ghi bộ nhớ
   riêng, working set và số handle theo phút.
-- [ ] Đo lại 10 phút khi Preview hiển thị liên tục.
+- [x] [Đo lại 10 phút khi Preview hiển thị liên tục](docs/benchmarks/v0.5.0-soak.md) (`30.0 FPS`, `18.000` frame, `0` ngắt quãng).
 - [x] Tự tìm lại đúng webcam khi mất luồng ảnh. Kiểm tra bằng thao tác
   đóng và mở lại webcam qua worker.
 - [ ] Rút và cắm lại webcam USB thật, kiểm tra driver chậm, đổi DPI,
@@ -48,17 +48,19 @@ Giữ toàn bộ dữ liệu [v0.3.1](docs/benchmarks/v0.3.1.md) để so sánh.
   Xem [kết quả kiểm tra](docs/benchmarks/v0.5.0-snowman.md).
 - [ ] Kiểm tra độ bám khi quay đầu, gắp bằng cả hai tay và so sánh
   hình ảnh với Snowman bản web trước khi đổi mặc định.
-- [x] Reaction có bản thử Rust với 14 biểu cảm, ảnh/GIF và hiệu chỉnh dùng
-  chung dữ liệu với Qt. Đã kiểm tra đọc và ghi hiệu chỉnh bằng ảnh mẫu.
-- [x] Fog Mirror có bản thử Rust với cử chỉ, hoàn tác, lưu PNG, bộ lọc wgpu
-  và cấu hình thời gian thực qua Qt.
+- [x] Reaction có bản Rust Core ổn định với 14 biểu cảm, ảnh/GIF và hiệu chỉnh
+  dùng chung dữ liệu với Qt. Đã kiểm tra đọc/ghi hiệu chỉnh bằng ảnh mẫu và
+  [đo hiệu năng 720p](docs/benchmarks/v0.5.0-reaction.md).
+- [x] Fog Mirror có bản Rust Core với cử chỉ tay, vẽ/lau bằng chuột trái/phải,
+  hoàn tác, lưu PNG, bộ lọc wgpu, cấu hình thời gian thực qua Qt và
+  [số đo 720p](docs/benchmarks/v0.5.0-fog.md).
 - [ ] Thử webcam thật với 14 biểu cảm và cử chỉ Fog Mirror, bao gồm ngón
   trỏ hướng vào camera, hai tay đổi vị trí và mất dấu giữa nét.
-- [ ] Benchmark chung bốn mode sau khi thử tính năng. So sánh cùng nguồn
-  và kích thước với v0.3.1, giữ toàn bộ kết quả cũ.
-- [ ] Chỉ chuyển mặc định từng mode khi đủ tính năng và đạt hiệu năng với
-  cùng nguồn 720p/1080p, cả Preview và Camera Ảo. Kiểm tra bản portable,
-  pytest, Cargo và phiên chạy dài, sau đó mới xét gỡ Qt WebEngine.
+- [x] Benchmark chung bốn mode ở 720p ([Tree](docs/benchmarks/v0.5.0-tree.md),
+  [Snowman](docs/benchmarks/v0.5.0-snowman.md), [Reaction](docs/benchmarks/v0.5.0-reaction.md),
+  [Fog Mirror](docs/benchmarks/v0.5.0-fog.md)), giữ toàn bộ số liệu [v0.3.1](docs/benchmarks/v0.3.1.md).
+- [ ] Đã bật mặc định **Dùng Rust Core** từ v0.5.0; hoàn tất kiểm thử `1080p`,
+  bản portable cuối và phiên chạy dài trên máy người dùng trước khi xét gỡ Qt WebEngine dự phòng.
 
 ## Sau v0.5.0 · Hướng tới ứng dụng Rust
 
