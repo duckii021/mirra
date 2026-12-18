@@ -1,31 +1,29 @@
 # Mirra
 
-[Lộ trình chuyển dần sang Rust và GPU native](TODO.md)
+[Lộ trình chuyển sang Rust và GPU native](TODO.md)
 
-**Cả bốn mode đều chạy bằng Rust Core trên Windows x64** từ **v0.5.0**:
-**Christmas Tree** và **Snowman** chạy trực tiếp trên Rust Core (đã gỡ Qt WebEngine để thu gọn gói portable),
-còn **Reaction** và **Fog Mirror** mặc định bật **Dùng Rust Core** và giữ tùy chọn chuyển về engine Python cũ khi cần đối chiếu hoặc thiếu DX12.
-Xem [cách build và chạy](native/README.md), số đo v0.5.0 ([Reaction](docs/benchmarks/v0.5.0-reaction.md),
+Từ **v0.6.0**, Mirra phát hành dưới dạng **ứng dụng desktop thuần Rust độc lập trên Windows x64** (`Mirra.exe` dùng `eframe`/`wgpu` DirectX 12 và `MirraCore/mirra-core.exe`, **không cần Python hay Qt khi chạy**). Cả bốn mode đều xử lý camera, MediaPipe C, shader GPU DX12 và xuất Camera Ảo UnityCapture hoàn toàn bằng Rust:
+
+- Giao diện **Studio Console** thống nhất bảng màu Carbon + Pine Emerald, chọn chế độ (`Reaction`, `Fog Mirror`, `Christmas Tree`, `Snowman`), tab `Biểu cảm (14)` nạp ảnh bất đồng bộ, tab `Hướng dẫn` và ngăn Nhật ký thu gọn.
+- Bản nguồn Qt Quick + Python cũ (`app.py`, `mirra/`) và bộ test `pytest` vẫn được giữ trong repo để tham chiếu và đối chiếu trong lúc người dùng hoàn tất kiểm thử phần cứng `v0.6.0`.
+
+Xem [cách build và chạy bản Rust](native/README.md), [đo CPU/RAM/GPU v0.6.0 (Idle + 4 mode)](docs/benchmarks/v0.6.0-resources.md), số đo v0.5.0 ([Reaction](docs/benchmarks/v0.5.0-reaction.md),
 [Fog Mirror](docs/benchmarks/v0.5.0-fog.md), [Christmas Tree](docs/benchmarks/v0.5.0-tree.md),
 [Snowman](docs/benchmarks/v0.5.0-snowman.md), [soak Preview 10 phút](docs/benchmarks/v0.5.0-soak.md))
 và [số đo Core v0.4.0](docs/benchmarks/v0.4.0.md).
 
-[Cách đo FPS, CPU, GPU và RAM cho cả bốn mode](docs/benchmarks/README.md) · [Changelog](CHANGELOG.md) · [Mốc Python/Qt v0.3.1](docs/benchmarks/v0.3.1.md).
+[Cách đo FPS, CPU, GPU và RAM cho cả bốn mode](docs/benchmarks/README.md) · [Changelog](CHANGELOG.md) · [Mốc Python/Qt v0.3.1](docs/benchmarks/v0.3.1.md) · [Trang Releases](https://github.com/duckii021/mirra/releases).
 
-Bản Windows portable trước đó là **v0.3.0**; bản **v0.5.0** đang chuẩn bị gói phát hành. [Trang Releases](https://github.com/duckii021/mirra/releases).
+Bản phát hành mới nhất là **v0.6.0** (`Mirra_Native_Portable`, `132.8 MB` giải nén / `71.50 MB` ZIP); các mốc trước đó có sẵn trong GitHub Releases.
 
-Từ v0.1.2, Mirra dùng **PySide6 + Qt Quick** cho toàn bộ giao diện, thay thế Tk.
-Xem [giao diện Qt và cách kiểm tra](docs/qt-ui.md).
-
-**Christmas Tree** dùng hiệu ứng từ [Unknown Reality Archive](https://unknownrealityarchive.com/?content=ChristmasTree).
+**Christmas Tree** lấy cảm hứng hiệu ứng từ [Unknown Reality Archive](https://unknownrealityarchive.com/?content=ChristmasTree).
 Chọn Xem trước hoặc Camera Ảo và đứng lùi để camera thấy phần thân. Chụm cả 5 đầu ngón hướng vào camera
-để kéo đồ trang trí, xòe tay để thả. Kéo ngang ở vùng trống để xoay cây hoặc bấm công tắc để đổi ánh sáng.
-Giữ cửa sổ hiệu ứng mở khi phát. Mirra chạy MediaPipe trên máy và dùng Qt WebEngine để vẽ hiệu ứng.
-Đầu vào webcam và khung hình đã xử lý chỉ trao đổi qua địa chỉ loopback trên máy.
+để kéo đồ trang trí, xòe tay để thả. Kéo ngang ở vùng trống để xoay cây, nhấn công tắc hoặc phím **T** để đổi ánh sáng và phím **L** để khóa trạng thái hiện tại (ẩn UI phụ hai bên trong khi đèn vẫn nhấp nháy).
+Toàn bộ nhận diện MediaPipe và dựng cảnh 3D đều chạy cục bộ bằng Rust Core + `wgpu`/DX12.
 
-**Snowman** dùng hiệu ứng từ [Unknown Reality Archive](https://unknownrealityarchive.com/?content=Snowman).
+**Snowman** lấy cảm hứng hiệu ứng từ [Unknown Reality Archive](https://unknownrealityarchive.com/?content=Snowman).
 Để camera thấy mặt và vai. Gắp mũ, khăn hoặc quả cầu tuyết bằng tay hoặc chuột.
-Bấm mặt trời để làm tan người tuyết và bắt đầu lại.
+Bấm mặt trời hoặc phím **T** để làm tan người tuyết và bắt đầu lại, hoặc nhấn **L** để khóa nguyên trạng thái.
 
 Cả [Christmas Tree](docs/christmas-tree.md) và [Snowman](docs/snowman.md) hỗ trợ
 hai tay, mỗi lần gắp một món. Nhấn **D** để xem FPS và **Esc** để đóng.
@@ -121,26 +119,28 @@ Mirra có bốn mode gồm Reaction, Fog Mirror, Christmas Tree và Snowman. Cá
 Truyền riêng `--mode <id>` vẫn mở GUI với mode đó được chọn. Để chạy CLI, dùng
 thêm cờ như `--camera 0`, `--no-vcam` hoặc `--calibrate` như các ví dụ trên.
 
-### Dùng bản portable
+### Dùng bản portable thuần Rust (`v0.6.0`)
 
-Mở `dist\Mirra_Portable\Mirra.exe`; bản này đã kèm Python và các thư viện.
+Mở `dist-native\Mirra_Native_Portable\Mirra.exe`; gói này chạy độc lập bằng Rust + DirectX 12 và không cần Python hay Qt.
 Preview dùng được ngay khi webcam khả dụng. Để phát sang ứng dụng họp, cần driver
-UnityCapture hoặc OBS Virtual Camera: dùng nút **Cài Driver** trong Mirra nếu cần
-(Windows yêu cầu quyền Administrator), rồi bật Camera ảo và chọn thiết bị đó
-trong ứng dụng họp. Nếu không mở được camera ảo, Mirra chuyển sang Preview và ghi
-lý do vào Logs.
+UnityCapture hoặc OBS Virtual Camera: dùng nút **Cài** trong Mirra hoặc chạy `driver\install_driver.bat` bằng quyền Administrator,
+rồi bật **Bật Camera Ảo** và chọn `Unity Video Capture` trong ứng dụng họp. Nếu không mở được camera ảo, Mirra báo lỗi rõ ràng qua Logs.
 
-Driver UnityCapture đăng ký đường dẫn đến DLL trong thư mục portable. Hãy gỡ
-driver bằng `driver\uninstall_driver.bat` trước khi di chuyển hoặc xóa thư mục đó.
+Driver UnityCapture đăng ký đường dẫn đến `UnityCaptureFilter64.dll` trong thư mục portable đã cài. Hãy gỡ
+driver bằng nút **Gỡ** (hoặc `driver\uninstall_driver.bat`) trước khi di chuyển hoặc xóa thư mục đó.
 
-### Phím tắt trên cửa sổ xem trước (Reaction)
+### Phím tắt chính
 
-| Phím | Tác dụng |
-|---|---|
-| `q` | Thoát |
-| `d` | Bật / tắt HUD thông số |
-| `c` | Hiệu chỉnh lại khuôn mặt (7s) |
-| `1`–`9` `0` `-` `=` `[` `]` | Ép hiển thị thử từng meme trong 2 giây |
+| Phím | Nơi dùng | Tác dụng |
+|---|---|---|
+| `d` | GUI / Preview | Bật / tắt HUD chẩn đoán & FPS trên tiêu đề Preview |
+| `L` | GUI / Preview | Khóa / mở khóa trạng thái Christmas Tree & Snowman |
+| `T` | GUI / Preview | Bật/tắt đèn (Christmas Tree) hoặc làm tan (Snowman) |
+| `Z` | GUI / Preview | Hoàn tác nét vẽ gần nhất trong Fog Mirror |
+| `c` | GUI / Preview | Hiệu chỉnh lại khuôn mặt 7s (Reaction) |
+| `O` | Preview | Bật / tắt màu Vivid trong phiên chạy |
+| `1`–`9` `0` `-` `=` `[` `]` | Preview (Reaction) | Ép hiển thị thử từng meme trong 2 giây |
+| `Esc` / `q` | Preview | Đóng cửa sổ Preview |
 
 ---
 
@@ -170,22 +170,26 @@ driver bằng `driver\uninstall_driver.bat` trước khi di chuyển hoặc xóa
 ## Kiểm thử & Đóng gói Portable
 
 ```powershell
-# Chạy unit test & smoke test GUI
-.\.venv\Scripts\python.exe -m pytest -v tests
+# Kiểm tra và build bộ ứng dụng thuần Rust (v0.6.0)
+cargo fmt --manifest-path native/Cargo.toml --check
+cargo test --manifest-path native/Cargo.toml --release --locked
+cargo clippy --manifest-path native/Cargo.toml --release --locked --all-targets -- -D warnings
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build_native_portable.ps1 -CreateZip
+.\dist-native\Mirra_Native_Portable\Mirra.exe --check-ui
 
-# Build thư mục portable tại dist\Mirra_Portable\ (thêm -CreateZip để xuất file .zip)
-powershell -NoProfile -ExecutionPolicy Bypass -File build_portable.ps1
+# Chạy toàn bộ test Python đối chiếu / parity
+.\.venv\Scripts\python.exe -m pytest -v tests
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-Test GUI cần phiên desktop Windows; test suy luận dùng model trong `models/`.
+Test GUI cần phiên desktop Windows; test suy luận dùng model trong `models/` và DLL MediaPipe 1.3.0.
 Test worker với chỉ số camera không hợp lệ kiểm tra sự kiện khởi động/lỗi, không
 thay thế việc thử webcam, lệnh Dừng và camera ảo trong ứng dụng họp thực tế.
 
-Build được tạo ở thư mục tạm trước khi cập nhật `dist\Mirra_Portable`. Các file
-không đổi được giữ nguyên, kể cả DLL UnityCapture đang được Windows dùng.
-Đóng Mirra trước khi build lại để Windows không khóa file `.exe` cần cập nhật.
-`-CreateZip` nén bản build sạch ở thư mục tạm để không kèm dữ liệu hiệu chỉnh cá
-nhân trong bản portable đang sử dụng.
+`build_native_portable.ps1` staging sạch trước khi cập nhật `dist-native\Mirra_Native_Portable`. Các file
+không đổi được giữ nguyên, kể cả DLL driver đang được Windows dùng.
+Đóng `Mirra.exe` trước khi build lại để Windows không khóa file `.exe` cần cập nhật.
+`-CreateZip` nén bản build sạch tạo `dist-native\Mirra_Native_Portable-0.6.0-windows-x64.zip` kèm `.sha256` không lẫn file hiệu chỉnh cá nhân.
 
 Hướng dẫn đóng góp: [AGENTS.md](AGENTS.md). Tóm tắt dự án: [docs/context.md](docs/context.md).
 

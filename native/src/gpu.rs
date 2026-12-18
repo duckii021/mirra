@@ -230,7 +230,7 @@ impl Gpu {
         }
         match self.surface.get_current_texture() {
             Ok(frame) => Ok(Some(frame)),
-            Err(SurfaceError::Lost | SurfaceError::Outdated) => {
+            Err(SurfaceError::Lost | SurfaceError::Outdated | SurfaceError::Other) => {
                 self.resize_pending = true;
                 Ok(None)
             }
@@ -336,20 +336,22 @@ impl Gpu {
         };
         let _ = self.device.poll(Maintain::Poll);
         match pending.result.try_recv() {
-            Err(TryRecvError::Empty) => return Ok(None),
-            other => other??,
+            Err(TryRecvError::Empty) => Ok(None),
+            other => {
+                let pending = self.pending.take().unwrap();
+                other??;
+                let readback_ms = pending.submitted.elapsed().as_secs_f64() * 1000.;
+                let buffer = self.readback.as_ref().unwrap();
+                let result = sender.send(&buffer.slice(..).get_mapped_range(), self.pitch as usize);
+                buffer.unmap();
+                Ok(Some(Export {
+                    id: pending.id,
+                    requested: result?,
+                    readback_ms,
+                    capture_to_send_ms: pending.captured.elapsed().as_secs_f64() * 1000.,
+                }))
+            }
         }
-        let pending = self.pending.take().unwrap();
-        let readback_ms = pending.submitted.elapsed().as_secs_f64() * 1000.;
-        let buffer = self.readback.as_ref().unwrap();
-        let result = sender.send(&buffer.slice(..).get_mapped_range(), self.pitch as usize);
-        buffer.unmap();
-        Ok(Some(Export {
-            id: pending.id,
-            requested: result?,
-            readback_ms,
-            capture_to_send_ms: pending.captured.elapsed().as_secs_f64() * 1000.,
-        }))
     }
     pub fn render(
         &mut self,

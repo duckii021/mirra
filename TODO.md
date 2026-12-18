@@ -62,13 +62,15 @@ Giữ toàn bộ dữ liệu [v0.3.1](docs/benchmarks/v0.3.1.md) để so sánh.
 - [x] Đã bật mặc định **Dùng Rust Core** từ v0.5.0 và gỡ **Qt WebEngine** + bản web Three.js cũ khỏi gói portable (`Christmas Tree` và `Snowman` chạy thuần trên Rust Core; `Reaction` và `Fog Mirror` vẫn giữ dự phòng Python).
 - [ ] Hoàn tất kiểm thử `1080p` và kiểm tra máy Windows 10 x64 sạch trước khi rút nốt engine Python dự phòng.
 
-## Sau v0.5.0 · Hướng tới ứng dụng Rust
+## v0.6.0 · Ứng dụng Desktop Thuần Rust
 
-- [ ] Chuyển cấu hình, registry, quản lý model, driver và vòng đời worker.
-- [ ] Xây lại giao diện sau khi core ổn định. Kiểm tra DPI, phím tắt,
-  bản dịch, khả năng đọc cấu hình cũ và mức dùng tài nguyên khi rảnh.
-- [ ] Đóng gói độc lập với Python/Qt, giữ các thư viện native cần thiết.
-  Đánh giá backend cho nền tảng khác sau khi Windows đạt yêu cầu.
+- [x] Chuyển cấu hình, registry, quản lý model, driver và vòng đời worker sang Rust (`native/src/app/`: `config`, `registry`, `models`, `driver`, `worker`, `ModeSession`), kèm CLI `--inspect` / `--driver-status` / `--driver-install` / `--driver-uninstall` / `--fog-config-*` và nối dò camera/độ phân giải Qt sang `mirra-core --list`.
+- [x] Xây lại giao diện desktop thuần Rust (`native/src/ui/` với `eframe`/`wgpu` DX12 + `rfd`, binary `mirra-app` xuất thành `Mirra.exe`): bảng màu Carbon + Pine Emerald thống nhất, nạp font Windows `Segoe UI` / `Cascadia Mono`, nhúng icon Win32 cho cả `Mirra.exe` / `mirra-core.exe` (`native/build.rs`) và cửa sổ Preview (`winit`), hỗ trợ `calibration_reaction.json`, `fog_mirror_config.json`, phím tắt `D`/`L`/`T`/`Z`, tab `Biểu cảm (14)` bất đồng bộ và tab `Hướng dẫn`.
+- [x] Đóng gói độc lập hoàn toàn không cần Python/Qt qua `build_native_portable.ps1 -CreateZip` (`Mirra_Native_Portable`: `132.8 MB` giải nén, `71.50 MB` ZIP).
+- [x] Đo tài nguyên bản thuần Rust v0.6.0 ([v0.6.0-resources.md](docs/benchmarks/v0.6.0-resources.md)): `Mirra.exe` rảnh `0.06–0.09%` CPU, `~255 MiB` USS (`~386 MiB` RSS), `0%` GPU; cả 4 mode `720p` Preview trên `MirraCore v0.6.0`.
+- [x] Người dùng kiểm thử thực tế bản `v0.6.0` (4 mode trên webcam thật & Camera Ảo trong ứng dụng họp) và xác nhận sửa xong các lỗi phát sinh trước khi phát hành tag `v0.6.0`.
+- [ ] Kiểm thử bổ sung DPI đa màn hình và máy Windows 10 x64 sạch trước khi rút hẳn gói Python/Qt cũ (`mirra/`).
+- [ ] Đánh giá backend cho nền tảng khác (macOS/Linux) sau khi Windows đạt mọi kiểm thử thực tế.
 
 ## Nhịp bàn giao
 

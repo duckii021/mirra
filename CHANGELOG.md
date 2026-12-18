@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.6.0 - 2026-12-18
+
+### Added
+- **Pure-Rust Standalone Desktop App (`Mirra.exe` via `mirra-app`)**: Replace the Python/Qt runtime requirement with a native `eframe` + `wgpu` (DX12) desktop application (`native/src/app/`, `native/src/ui/`) and standalone packager (`build_native_portable.ps1` emitting `dist-native/Mirra_Native_Portable`, `132.8 MB` extracted / `71.50 MB` ZIP).
+- **Unified Studio Console UI**: Matte Carbon (`#0B0C0E`) & Pine Emerald (`#24B474`) design with Soft Mint (`#7CDCB0`) accents, real Windows typography (`Segoe UI`, `Segoe UI Bold`, `Cascadia Mono`), custom painted controls (`mode_tile`, `hero_button`, `studio_slider`, `toggle_switch`, `hotkey_button`, `badge_pill`), segmented `Studio | Biểu cảm | Hướng dẫn` navigation, and a collapsible unread-error-aware Logs drawer.
+- **Win32 App & Preview Window Icons**: Embed regenerated obsidian-lens `build_assets/app.ico` into both `Mirra.exe` and `mirra-core.exe` via `native/build.rs`, and attach both resized titlebar (`32×32`) and Windows taskbar (`64×64`) icons to the `winit` Preview window.
+- **Infrastructure & Diagnostics Parity**: Add pure-Rust config persistence (`calibration_reaction.json`, `fog_mirror_config.json`), camera/resolution probing via `mirra-core --list`, elevated UnityCapture install/uninstall, `--inspect`, `--driver-*`, `--fog-config-*`, and native `--check-ui` smoke validation.
+- **Resource Benchmark Report (`v0.6.0-resources.md`)**: Record `Mirra.exe` idle CPU/RAM (`0.06–0.09%` CPU, `~255 MiB` USS / `~386 MiB` RSS, `0.0%` GPU) and 720p Preview metrics across all four modes on `MirraCore v0.6.0`.
+
+### Improved
+- **UI Responsiveness & Layout Alignment**: Eliminate per-frame ~50 MB `libmediapipe.dll` SHA-256 hashing (`models::has_mediapipe_dll` + cached readiness), decode the 14 reaction thumbnails asynchronously on a background thread, switch to floating scrollbars for consistent Hero button widths across modes, and sync card/row heights accurately without vertical over-expansion.
+
+### Fixed
+- **Fog Mirror Undo Telemetry Blinking**: Merge incremental JSON keys into `fog_telemetry` inside `MirraUiState` instead of overwriting the whole object, preventing generic 1 Hz core telemetry (`fps`/`tracking`) from erasing `canUndo` and blinking the `Z Hoàn tác nét` button.
+- **Preview & Virtual Camera Popup Icon Reliability**: Resize logo icons to 32×32 / 64×64 and re-apply `set_window_icon` and `set_taskbar_icon` after DX12 surface creation so the popup window consistently displays the Mirra icon.
+- **Diagnostics Logging & Worker Crash Reporting**: Pipe `mirra-core.exe` stderr (filtering MediaPipe startup noise), install a panic hook emitting `@@EVENT:{"type":"error",...}`, record full worker lifecycle/disconnect/command events in Logs, and surface non-zero worker exit codes via the unread error badge and modal.
+- **Virtual Camera Stability**: Recover cleanly in `UnityCapture` (`ready`/`send`) when consumers reconnect or provide smaller initial shared-memory buffers, and treat DX12 `SurfaceError::Other` like `Lost | Outdated` instead of terminating `mirra-core.exe`.
+- Clean up `Mirra_Portable` Qt/WebEngine packaging leftovers while retaining legacy `mirra/` Python/Qt modules and tests as reference/parity checks.
+
 ## 0.5.0 - 2026-12-15
 
 - Switch **Dùng Rust Core (thử nghiệm)** to ON by default across all four modes (`reaction`, `fog_mirror`, `christmas_tree`, `snowman`) whenever `MirraCore` (`v0.5.0`) is present, keeping automatic fallback to Python workers when missing or toggled off.

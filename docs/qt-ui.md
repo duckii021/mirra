@@ -1,6 +1,8 @@
 # Giao diện Qt Quick
 
-Từ **v0.1.2**, Qt Quick là giao diện duy nhất của Mirra. Bản phát hành
+> Ghi chú v0.6.0: Gói phát hành chính [Mirra_Native_Portable](../native/README.md) hiện dùng giao diện desktop thuần Rust (`eframe`/`wgpu`). Tài liệu này được giữ cho shell Qt Quick dự phòng (`app.py` / `mirra/ui/qt/`).
+
+Từ **v0.1.2**, Qt Quick là giao diện duy nhất của bản Python. Bản phát hành
 **v0.1.1** trước đó dùng Tk và được giữ nguyên. Engine xử lý camera dùng
 Python như trước; preview/hiệu chỉnh vẫn mở cửa sổ OpenCV riêng. Chưa chuyển Rust.
 

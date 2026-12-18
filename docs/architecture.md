@@ -11,12 +11,12 @@ chạy worker; CLI gọi `run_cli()` của mode được chọn.
 | `mirra/core` | Đường dẫn source/portable, webcam, IPC, tải model và đồng hồ |
 | `mirra/platform` | Tích hợp riêng với hệ điều hành, hiện có driver Windows |
 | `mirra/ui` | Shell, sidebar, thiết lập webcam, logs, theme và worker |
-| `mirra/modes/<id>` | Metadata, thuật toán, hiệu chỉnh và UI riêng của mode |
-| `native/` | Worker Rust độc lập cho webcam, nhận diện, dựng hình DX12 và UnityCapture |
+| `mirra/modes/<id>` | Metadata, thuật toán, hiệu chỉnh và UI dự phòng Python của mode |
+| `native/` | Toàn bộ lõi xử lý và giao diện desktop thuần Rust (`wgpu`/DX12, `eframe`, MediaPipe C, UnityCapture) |
+| `native/src/app/` | Cấu hình, registry 4 mode + 14 biểu cảm, kiểm tra model, driver Windows và giao thức worker |
+| `native/src/ui/` | Giao diện Studio Console (`eframe`/`wgpu`), bảng màu Carbon + Pine Emerald, Fog controls, Pose thumbnails bất đồng bộ |
 
-[Rust Core v0.4.0](../native/README.md) có điểm vào riêng ở
-`native/src/main.rs`. Qt chưa gọi worker này. Bản build của core nằm trong
-`dist-native/MirraCore`, tách khỏi gói ứng dụng hiện hành.
+Từ **v0.6.0**, [ứng dụng desktop thuần Rust](../native/README.md) gồm `mirra-app.exe` (`Mirra.exe`) và `mirra-core.exe` chạy độc lập hoàn toàn không cần Python/Qt trong `dist-native/Mirra_Native_Portable` (đóng gói qua `build_native_portable.ps1`). Bản Qt Quick + Python (`app.py`, `mirra/`) vẫn bật Rust Core mặc định từ v0.5.0 và được giữ trong repo để chạy đối chiếu trong lúc hoàn tất kiểm thử phần cứng.
 
 `core` không import mode hoặc UI. Registry chỉ import metadata nhẹ, không import
 CustomTkinter, OpenCV hoặc MediaPipe. Các entry point nạp engine/view theo nhu cầu.

@@ -29,6 +29,9 @@ impl Kind {
             Self::Mask => "mask",
         }
     }
+    pub(crate) fn filename(self) -> &'static str {
+        self.task().1
+    }
     fn task(self) -> (&'static str, &'static str) {
         match self {
             Self::Hands => ("HandLandmarker", "hand_landmarker.task"),
@@ -114,6 +117,16 @@ type MakeImage =
 type ImageSize = unsafe extern "C" fn(Handle) -> i32;
 type FloatData = unsafe extern "C" fn(Handle, *mut *const f32, *mut Error) -> i32;
 
+pub(crate) const MEDIAPIPE_SHA256: &str =
+    "18987559ca8c666e379bba11cb769c2ef37d1eea29bf5dbf2b48808598a9de0b";
+
+pub(crate) fn sha256_file(path: &std::path::Path) -> Result<String> {
+    let mut file = fs::File::open(path).with_context(|| format!("Missing {}", path.display()))?;
+    let mut hash = Sha256::new();
+    std::io::copy(&mut file, &mut hash)?;
+    Ok(format!("{:x}", hash.finalize()))
+}
+
 pub struct Runtime {
     lib: Library,
     root: PathBuf,
@@ -141,13 +154,8 @@ impl Runtime {
             } else {
                 (dir.clone(), dir.join("libmediapipe.dll"))
             };
-        let mut file =
-            fs::File::open(&path).with_context(|| format!("Missing {}", path.display()))?;
-        let mut hash = Sha256::new();
-        std::io::copy(&mut file, &mut hash)?;
         ensure!(
-            format!("{:x}", hash.finalize())
-                == "18987559ca8c666e379bba11cb769c2ef37d1eea29bf5dbf2b48808598a9de0b",
+            sha256_file(&path)? == MEDIAPIPE_SHA256,
             "Unsupported MediaPipe DLL. Use the pinned Windows x64 build."
         );
         // Function pointers cannot outlive lib, owned by the shared runtime.

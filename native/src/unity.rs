@@ -34,6 +34,7 @@ pub struct Sender {
     channel: Option<Channel>,
     size: (u32, u32),
     idle: u32,
+    warned_small_buffer: bool,
 }
 impl Sender {
     pub fn new(size: (u32, u32)) -> Result<Self> {
@@ -63,30 +64,45 @@ impl Sender {
             channel: None,
             size,
             idle: 0,
+            warned_small_buffer: false,
         })
+    }
+    fn warn_buffer_once(&mut self) {
+        if !self.warned_small_buffer {
+            self.warned_small_buffer = true;
+            crate::emit(serde_json::json!({
+                "type": "warning",
+                "message": format!(
+                    "Ứng dụng nhận Camera Ảo đang cấp bộ đệm nhỏ hơn {}x{} hoặc vừa ngắt kết nối; đang chờ đồng bộ lại…",
+                    self.size.0, self.size.1
+                )
+            }));
+        }
     }
     pub fn ready(&mut self) -> Result<bool> {
         if self.channel.is_some() {
             return Ok(true);
         }
         unsafe {
-            let sent = match OpenEventA(EVENT_MODIFY_STATE, false, s!("UnityCapture_Sent")) {
-                Ok(h) => Owned(h),
-                Err(e) if e.code() == ERROR_FILE_NOT_FOUND.to_hresult() => return Ok(false),
-                Err(e) => return Err(e.into()),
+            let Ok(sent) =
+                OpenEventA(EVENT_MODIFY_STATE, false, s!("UnityCapture_Sent")).map(Owned)
+            else {
+                return Ok(false);
             };
-            let mutex = Owned(CreateMutexA(None, false, s!("UnityCapture_Mutx"))?);
-            let file = match OpenFileMappingA(FILE_MAP_WRITE.0, false, s!("UnityCapture_Data")) {
-                Ok(h) => Owned(h),
-                Err(e) if e.code() == ERROR_FILE_NOT_FOUND.to_hresult() => return Ok(false),
-                Err(e) => return Err(e.into()),
+            let Ok(mutex) = CreateMutexA(None, false, s!("UnityCapture_Mutx")).map(Owned) else {
+                return Ok(false);
+            };
+            let Ok(file) =
+                OpenFileMappingA(FILE_MAP_WRITE.0, false, s!("UnityCapture_Data")).map(Owned)
+            else {
+                return Ok(false);
             };
             let bytes = 32 + (self.size.0 * self.size.1 * 4) as usize;
             let view = MapViewOfFile(file.0, FILE_MAP_WRITE, 0, 0, bytes);
-            ensure!(
-                !view.Value.is_null(),
-                "UnityCapture: cannot map {bytes} bytes"
-            );
+            if view.Value.is_null() {
+                self.warn_buffer_once();
+                return Ok(false);
+            }
             self.channel = Some(Channel {
                 mutex,
                 sent,
@@ -111,7 +127,11 @@ impl Sender {
             match WaitForSingleObject(c.mutex.0, 2) {
                 WAIT_TIMEOUT => return Ok(false),
                 WAIT_OBJECT_0 | WAIT_ABANDONED => {}
-                _ => anyhow::bail!("UnityCapture mutex failed"),
+                _ => {
+                    self.channel = None;
+                    self.idle = 0;
+                    return Ok(false);
+                }
             }
             // Mapping length is checked in ready(). First DWORD belongs to the filter.
             let addr = c.view.Value.cast::<u32>();
@@ -123,9 +143,19 @@ impl Sender {
                     std::slice::from_raw_parts_mut(addr.add(8).cast::<u8>(), row * h as usize);
                 pack_rows(rgba, pitch, dest, row);
             }
-            ReleaseMutex(c.mutex.0)?;
-            ensure!(fits, "UnityCapture shared memory too small");
-            SetEvent(c.sent.0)?;
+            let _ = ReleaseMutex(c.mutex.0);
+            if !fits {
+                self.channel = None;
+                self.idle = 0;
+                self.warn_buffer_once();
+                return Ok(false);
+            }
+            if SetEvent(c.sent.0).is_err() {
+                self.channel = None;
+                self.idle = 0;
+                return Ok(false);
+            }
+            self.warned_small_buffer = false;
             let requested = WaitForSingleObject(self.want.0, 0) == WAIT_OBJECT_0;
             self.idle = if requested { 0 } else { self.idle + 1 };
             if self.idle >= 30 {
@@ -151,4 +181,17 @@ fn unity_bottom_up_no_padding() {
     let mut dest = [0u8; 8];
     pack_rows(&[1, 2, 3, 255, 0, 0, 4, 5, 6, 255, 0, 0], 6, &mut dest, 4);
     assert_eq!(dest, [4, 5, 6, 255, 1, 2, 3, 255]);
+}
+
+#[test]
+fn send_without_channel_is_non_fatal() {
+    let mut sender = Sender {
+        want: Owned(HANDLE::default()),
+        channel: None,
+        size: (2, 2),
+        idle: 0,
+        warned_small_buffer: false,
+    };
+    let frame = [0u8; 16];
+    assert!(!sender.send(&frame, 8).unwrap());
 }

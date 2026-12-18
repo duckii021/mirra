@@ -1,14 +1,11 @@
-# Mirra Core v0.5.0
+# Mirra Core & Desktop App v0.6.0
 
-Worker thử nghiệm chạy riêng trên Windows 10/11 x64, cần GPU DirectX 12.
-Ứng dụng Qt vẫn khởi chạy bằng `app.py`. Cả bốn mode có thể dùng Rust
-để đọc webcam, nhận diện, dựng hình và phát qua Unity Video Capture.
+Ứng dụng desktop & worker xử lý thuần Rust trên Windows 10/11 x64 (`wgpu` DirectX 12 + MediaPipe C, không phụ thuộc Python hay Qt lúc chạy). Cả hai binary (`mirra-app.exe` đóng gói thành `Mirra.exe` và `mirra-core.exe`) đều nhúng icon Win32 từ [app.ico](../build_assets/app.ico) qua [build.rs](build.rs).
 
-Nếu đã tải ZIP, giải nén cả thư mục `MirraCore` rồi mở `mirra-core.exe`.
-Trong PowerShell tại thư mục vừa giải nén, chạy
-`.\mirra-core.exe --tracking all --vcam` để dùng cả bốn detector và phát
-sang driver Unity Video Capture đã cài từ bản Mirra Qt. Gói này không cài
-driver. Để kiểm tra mà không phát hình, bỏ `--vcam`.
+- `mirra-app` ([src/bin/mirra_app.rs](src/bin/mirra_app.rs), [src/ui/](src/ui/mod.rs), [src/app/](src/app/mod.rs)): giao diện desktop `eframe` / `wgpu` DX12 phong cách Studio Console (Carbon + Pine Emerald), quản lý webcam, cấu hình `calibration_reaction.json` & `fog_mirror_config.json`, cài/gỡ driver UnityCapture và tiến trình worker. Hỗ trợ `--check-ui` để smoke test UI không mở cửa sổ.
+- `mirra-core` ([src/main.rs](src/main.rs), [src/lib.rs](src/lib.rs), [src/modes/](src/modes/mod.rs)): worker camera, MediaPipe C, dựng hình GPU DX12, cửa sổ Preview `winit` (gắn icon titlebar & taskbar) và xuất sang `Unity Video Capture`.
+
+Nếu tải bản standalone `Mirra_Native_Portable-0.6.0-windows-x64.zip`, giải nén rồi chạy trực tiếp `Mirra.exe`. Nếu tải riêng gói worker `MirraCore`, chạy `.\mirra-core.exe --tracking all --vcam` trong PowerShell.
 
 ## Build và chạy
 
@@ -18,8 +15,11 @@ Build Tools và Windows SDK. Đóng gói cần `.venv` theo `requirements.txt`
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build_core.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build_native_portable.ps1 -CreateZip
 $core = ".\dist-native\MirraCore\mirra-core.exe"
 & $core --list
+& $core --driver-status
+& $core --inspect --app-dir .
 & $core --mode reaction --camera 0 --size 1280x720
 & $core --mode fog_mirror --camera 0 --size 1280x720
 & $core --mode christmas_tree --camera 0 --size 1280x720
@@ -28,11 +28,7 @@ $core = ".\dist-native\MirraCore\mirra-core.exe"
 & $core --camera 0 --size 1280x720 --tracking hands,pose,mask --vcam
 ```
 
-Sau khi build Core, mở Mirra từ mã nguồn: công tắc **Dùng Rust Core (thử nghiệm)**
-sẽ được bật mặc định khi tìm thấy `MirraCore`. Để đóng gói cả Qt lẫn Core, chạy
-`powershell -NoProfile -ExecutionPolicy Bypass -File .\build_portable.ps1 -WithCore`.
-Tắt công tắc để so sánh với engine cũ hoặc khi máy thiếu DX12. Nếu thiếu
-worker, DLL hoặc model, Qt chỉ hiện lựa chọn cũ.
+`build_native_portable.ps1 -CreateZip` đóng gói bộ ứng dụng thuần Rust **không cần Python/Qt** (`Mirra.exe` từ `mirra-app` + `MirraCore/` + `driver/` + `assets/reaction/`) tại `dist-native/Mirra_Native_Portable` (**132.8 MB** giải nén, **71.50 MB** ZIP). Bản nguồn Qt Quick + Python dự phòng (`app.py`, `mirra/`) vẫn được giữ trong repo để đối chiếu; khi cần build kèm Qt, chạy `powershell -NoProfile -ExecutionPolicy Bypass -File .\build_portable.ps1 -WithCore`.
 
 ## Reaction
 

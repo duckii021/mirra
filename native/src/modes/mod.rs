@@ -1,7 +1,8 @@
 mod controls;
 mod fog;
 pub(crate) mod reaction;
-pub(crate) use fog::Blur;
+pub(crate) use fog::{Blur, Settings};
+pub(crate) use reaction::Baseline;
 mod hands;
 mod renderer;
 mod snowman;

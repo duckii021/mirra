@@ -7,7 +7,7 @@ use gesture::{Action, Sample, Tracker};
 pub(crate) use gpu::Blur;
 use mask::Mask;
 use serde_json::{json, Value};
-use settings::Settings;
+pub(crate) use settings::Settings;
 use winit::{
     event::{ElementState, MouseButton},
     keyboard::{KeyCode, PhysicalKey},

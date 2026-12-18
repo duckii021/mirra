@@ -1,0 +1,2210 @@
+{
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16
+  },
+  "exe_sha256": "35a5cce9e17167f5942b977e864a6df87e79f84f7e3a70e2bc801eefbd0ea624",
+  "worker": {
+    "device": "preview",
+    "gpu": "Intel(R) UHD Graphics",
+    "height": 1080,
+    "pixel_aspect": [
+      1,
+      1
+    ],
+    "type": "running_preview",
+    "version": "0.5.0",
+    "vivid": false,
+    "width": 1920
+  },
+  "size": "1920x1080",
+  "mode": "fog_mirror",
+  "tracking": "hands",
+  "source": "image",
+  "image_sha256": "4b5134daa4cb60465535239535f9f74c2842aba3aa5fd30bf04ef5678f93d87f",
+  "warmup_s": 5,
+  "duration_s": 20,
+  "fps": 29.7,
+  "preview_fps": 29.7,
+  "unity_requests_fps": 0.0,
+  "preview_continuous": true,
+  "interval_ms": {
+    "n": 594,
+    "p50": 33.361450000000005,
+    "p95": 54.4996
+  },
+  "capture_to_submit_ms": {
+    "n": 594,
+    "p50": 30.500700000000002,
+    "p95": 44.176100000000005
+  },
+  "readback_ms": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "capture_to_send_ms": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "unity_request_interval_ms": {
+    "n": 0,
+    "p50": null,
+    "p95": null
+  },
+  "minute_samples": [
+    {
+      "start_s": 0,
+      "n": 80,
+      "working_mib": 539.23,
+      "private_mib": 525.02,
+      "handles": 545
+    }
+  ],
+  "peak_private_mib": 539.90625,
+  "max_interval_ms": 74.8287,
+  "interruptions": 0,
+  "cpu_percent_of_host": {
+    "n": 79,
+    "p50": 5.828068945297427,
+    "p95": 8.935540484696647
+  },
+  "gpu_busiest_engine_percent": {
+    "n": 6,
+    "p50": 13.0,
+    "p95": 16
+  },
+  "peak_working_mib": 545.14453125,
+  "frames_over_50ms": 39,
+  "telemetry": [
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 18.649566650390625,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.93308448791504,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.00005531311035,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.035659790039062,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.965726852416992,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.907582579072404,
+      "fps": 29.907582579072404,
+      "p95_ms": 37.734700000000004,
+      "preview_fps": 29.907582579072404,
+      "requested_fps": 0.0,
+      "timestamp": 1.0030901,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 31,
+          "mask": null,
+          "ms": 22.3755,
+          "points": 21,
+          "runs": 16
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.8865909576416,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.10029411315918,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.989242553710938,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.019752502441406,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.801356080907105,
+      "fps": 29.801356080907105,
+      "p95_ms": 36.2914,
+      "preview_fps": 29.801356080907105,
+      "requested_fps": 0.0,
+      "timestamp": 2.0097557,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 59,
+          "mask": null,
+          "ms": 59.6552,
+          "points": 21,
+          "runs": 30
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.00260353088379,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.993520736694336,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.011159896850586,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.974802017211914,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.00220489501953,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 30.188541072532644,
+      "fps": 30.188541072532644,
+      "p95_ms": 36.2153,
+      "preview_fps": 30.188541072532644,
+      "requested_fps": 0.0,
+      "timestamp": 3.0366354,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 91,
+          "mask": null,
+          "ms": 23.3352,
+          "points": 21,
+          "runs": 46
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.039255142211914,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.96034812927246,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.034400939941406,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.96402359008789,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.92803192138672,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.722010040094993,
+      "fps": 29.722010040094993,
+      "p95_ms": 42.808699999999995,
+      "preview_fps": 29.722010040094993,
+      "requested_fps": 0.0,
+      "timestamp": 4.0459884,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 121,
+          "mask": null,
+          "ms": 56.5234,
+          "points": 21,
+          "runs": 61
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.013399124145508,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 24.127613067626953,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 25.467357635498047,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 28.00253677368164,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 30.15939434488007,
+      "fps": 27.240743279246516,
+      "p95_ms": 79.22269999999999,
+      "preview_fps": 27.240743279246516,
+      "requested_fps": 0.0,
+      "timestamp": 5.0738605,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 151,
+          "mask": null,
+          "ms": 58.0073,
+          "points": 21,
+          "runs": 76
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.989946365356445,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.99302101135254,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.96266746520996,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.5399169921875,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.02438735961914,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.83352594189165,
+      "fps": 29.83352594189165,
+      "p95_ms": 46.9812,
+      "preview_fps": 29.83352594189165,
+      "requested_fps": 0.0,
+      "timestamp": 6.0794406,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 181,
+          "mask": null,
+          "ms": 39.0547,
+          "points": 21,
+          "runs": 91
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.949687957763672,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.995737075805664,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.03384780883789,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.957958221435547,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.006528854370117,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.930817329518412,
+      "fps": 29.930817329518412,
+      "p95_ms": 38.3083,
+      "preview_fps": 29.930817329518412,
+      "requested_fps": 0.0,
+      "timestamp": 7.1151624,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 213,
+          "mask": null,
+          "ms": 34.2941,
+          "points": 21,
+          "runs": 107
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.031635284423828,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 28.238765716552734,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 24.583816528320312,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 27.86709213256836,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 28.75251844796285,
+      "fps": 26.76958614120679,
+      "p95_ms": 69.9361,
+      "preview_fps": 26.76958614120679,
+      "requested_fps": 0.0,
+      "timestamp": 8.1237697,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 243,
+          "mask": null,
+          "ms": 53.2947,
+          "points": 21,
+          "runs": 122
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 25.108476638793945,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.95760154724121,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.954750061035156,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.0744571685791,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.992734909057617,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 31.433505366288745,
+      "fps": 30.451208323592223,
+      "p95_ms": 34.3564,
+      "preview_fps": 30.451208323592223,
+      "requested_fps": 0.0,
+      "timestamp": 9.1417917,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 275,
+          "mask": null,
+          "ms": 22.148899999999998,
+          "points": 21,
+          "runs": 138
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.98758888244629,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.98387336730957,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.98758888244629,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.965551376342773,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.982945700485566,
+      "fps": 29.982945700485566,
+      "p95_ms": 37.8189,
+      "preview_fps": 29.982945700485566,
+      "requested_fps": 0.0,
+      "timestamp": 10.1423605,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 305,
+          "mask": null,
+          "ms": 20.943900000000003,
+          "points": 21,
+          "runs": 153
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.031513214111328,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.032127380371094,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.020580291748047,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.984729766845703,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.976444244384766,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 30.015974307875204,
+      "fps": 30.015974307875204,
+      "p95_ms": 35.282000000000004,
+      "preview_fps": 30.015974307875204,
+      "requested_fps": 0.0,
+      "timestamp": 11.1751439,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 335,
+          "mask": null,
+          "ms": 21.1804,
+          "points": 21,
+          "runs": 168
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.010515213012695,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.966163635253906,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.99959945678711,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.03200340270996,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.99988555908203,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.97716938779426,
+      "fps": 29.97716938779426,
+      "p95_ms": 34.8663,
+      "preview_fps": 29.97716938779426,
+      "requested_fps": 0.0,
+      "timestamp": 12.1759055,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 365,
+          "mask": null,
+          "ms": 20.7621,
+          "points": 21,
+          "runs": 183
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.97815704345703,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.99187660217285,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.048725128173828,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.887441635131836,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.89128155205562,
+      "fps": 29.89128155205562,
+      "p95_ms": 38.851,
+      "preview_fps": 29.89128155205562,
+      "requested_fps": 0.0,
+      "timestamp": 13.2129972,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 395,
+          "mask": null,
+          "ms": 22.065,
+          "points": 21,
+          "runs": 198
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.090606689453125,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.99673843383789,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.012601852416992,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 24.452590942382812,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 28.463876724243164,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.453068862510133,
+      "fps": 27.552870871380446,
+      "p95_ms": 70.8249,
+      "preview_fps": 27.552870871380446,
+      "requested_fps": 0.0,
+      "timestamp": 14.2655191,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 427,
+          "mask": null,
+          "ms": 38.5516,
+          "points": 21,
+          "runs": 214
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.435226440429688,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.0083065032959,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.98387336730957,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.99506378173828,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.966163635253906,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 30.747827839539582,
+      "fps": 30.747827839539582,
+      "p95_ms": 40.548,
+      "preview_fps": 30.747827839539582,
+      "requested_fps": 0.0,
+      "timestamp": 15.2737204,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 457,
+          "mask": null,
+          "ms": 58.882400000000004,
+          "points": 21,
+          "runs": 229
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.046756744384766,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.02524757385254,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.981096267700195,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.61270523071289,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.822161504301402,
+      "fps": 29.822161504301402,
+      "p95_ms": 55.1753,
+      "preview_fps": 29.822161504301402,
+      "requested_fps": 0.0,
+      "timestamp": 16.2796837,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 487,
+          "mask": null,
+          "ms": 53.043600000000005,
+          "points": 21,
+          "runs": 244
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.714523315429688,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.9881591796875,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.979015350341797,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.020336151123047,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.973751068115234,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.906756713917346,
+      "fps": 29.906756713917346,
+      "p95_ms": 53.0435,
+      "preview_fps": 29.906756713917346,
+      "requested_fps": 0.0,
+      "timestamp": 17.2828015,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 517,
+          "mask": null,
+          "ms": 46.391799999999996,
+          "points": 21,
+          "runs": 259
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.999231338500977,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.029178619384766,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.98991584777832,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.00413703918457,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 30.137436431883074,
+      "fps": 30.137436431883074,
+      "p95_ms": 39.6018,
+      "preview_fps": 30.137436431883074,
+      "requested_fps": 0.0,
+      "timestamp": 18.3114225,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 549,
+          "mask": null,
+          "ms": 48.8589,
+          "points": 21,
+          "runs": 275
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.0083065032959,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.002174377441406,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.95760154724121,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.041223526000977,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.01223373413086,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 30.17026932123512,
+      "fps": 30.17026932123512,
+      "p95_ms": 37.6663,
+      "preview_fps": 30.17026932123512,
+      "requested_fps": 0.0,
+      "timestamp": 19.3389241,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 581,
+          "mask": null,
+          "ms": 21.7509,
+          "points": 21,
+          "runs": 291
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.02647590637207,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.939640045166016,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.013460159301758,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.018861770629883,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.99898003467882,
+      "fps": 29.99898003467882,
+      "p95_ms": 34.195,
+      "preview_fps": 29.99898003467882,
+      "requested_fps": 0.0,
+      "timestamp": 20.3389581,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 611,
+          "mask": null,
+          "ms": 19.4188,
+          "points": 21,
+          "runs": 306
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.001928329467773,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.998987197875977,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.96730613708496,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.979381561279297,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.045894622802734,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.83048825051644,
+      "fps": 29.83048825051644,
+      "p95_ms": 37.6818,
+      "preview_fps": 29.83048825051644,
+      "requested_fps": 0.0,
+      "timestamp": 21.3446406,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 639,
+          "mask": null,
+          "ms": 30.927400000000002,
+          "points": 21,
+          "runs": 320
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.89610481262207,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.076427459716797,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.049339294433594,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.94590950012207,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.02205467224121,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 30.157730768901505,
+      "fps": 30.157730768901505,
+      "p95_ms": 35.2617,
+      "preview_fps": 30.157730768901505,
+      "requested_fps": 0.0,
+      "timestamp": 22.3725694,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 671,
+          "mask": null,
+          "ms": 22.1538,
+          "points": 21,
+          "runs": 336
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.937929153442383,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.997760772705078,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.013460159301758,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.055246353149414,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 29.8518363804927,
+      "fps": 29.8518363804927,
+      "p95_ms": 35.4814,
+      "preview_fps": 29.8518363804927,
+      "requested_fps": 0.0,
+      "timestamp": 23.3775327,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 701,
+          "mask": null,
+          "ms": 38.1943,
+          "points": 21,
+          "runs": 351
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.907190322875977,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 30.030160903930664,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.97758674621582,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 28.33708381652832,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.985015869140625,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 30.73682820324103,
+      "fps": 29.745317616039706,
+      "p95_ms": 60.9904,
+      "preview_fps": 29.745317616039706,
+      "requested_fps": 0.0,
+      "timestamp": 24.3860948,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 731,
+          "mask": null,
+          "ms": 38.0528,
+          "points": 21,
+          "runs": 366
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.954750061035156,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.36392593383789,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 27.758708953857422,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 28.254619598388672,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 28.276206970214844,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "capture_fps": 28.86436059668406,
+      "fps": 27.90221524346126,
+      "p95_ms": 69.8681,
+      "preview_fps": 27.90221524346126,
+      "requested_fps": 0.0,
+      "timestamp": 25.4254388,
+      "tracking": {
+        "fog_mirror": {
+          "audioLevel": 0,
+          "canUndo": false,
+          "fogHands": 0,
+          "hands": 2,
+          "height": 1080.0,
+          "micReady": false,
+          "width": 1920.0
+        },
+        "hands": {
+          "count": 2,
+          "id": 761,
+          "mask": null,
+          "ms": 46.737899999999996,
+          "points": 21,
+          "runs": 381
+        }
+      },
+      "type": "telemetry"
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.5126895904541,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.98615837097168,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    },
+    {
+      "audioLevel": 0,
+      "canUndo": false,
+      "fogHands": 0,
+      "fps": 29.992856979370117,
+      "hands": 2,
+      "height": 1080.0,
+      "micReady": false,
+      "session": "13532-1797316879161568600",
+      "type": "telemetry",
+      "width": 1920.0
+    }
+  ]
+}

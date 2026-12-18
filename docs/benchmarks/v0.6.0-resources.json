@@ -1,0 +1,653 @@
+{
+  "version": "0.6.0",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16,
+    "system_ram_mib": 16111,
+    "psutil_version": "7.2.2"
+  },
+  "binaries": {
+    "ui_exe": "dist-native\\Mirra_Native_Portable\\Mirra.exe",
+    "ui_sha256": "38c1a68a993dfcd8d0ade33ff37864e9420bb8860fa9b1a05e3b40e9a49009ec",
+    "core_exe": "dist-native\\Mirra_Native_Portable\\MirraCore\\mirra-core.exe",
+    "core_sha256": "f1192a8efc0b22f3e2a384f966234c337ef86dc63d90e1a2ac4f0701a82390c3"
+  },
+  "ui_idle_runs": [
+    {
+      "run": 1,
+      "samples": [
+        {
+          "cpu_pct": 0.098,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.042,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.191,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": 0
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.193,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": 0
+        },
+        {
+          "cpu_pct": 0.168,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.387,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": 0
+        },
+        {
+          "cpu_pct": 0.058,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.096,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": 0
+        },
+        {
+          "cpu_pct": 0.178,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 384.96,
+          "private_mib": 409.43,
+          "uss_mib": 253.93,
+          "handles": 766,
+          "gpu_pct": null
+        }
+      ],
+      "summary": {
+        "cpu_pct": {
+          "n": 15,
+          "p50": 0.058,
+          "p95": 0.387
+        },
+        "cpu_mean_pct": 0.094,
+        "rss_mib": {
+          "n": 15,
+          "p50": 384.96,
+          "p95": 384.96
+        },
+        "private_mib": {
+          "n": 15,
+          "p50": 409.43,
+          "p95": 409.43
+        },
+        "uss_mib": {
+          "n": 15,
+          "p50": 253.93,
+          "p95": 253.93
+        },
+        "peak_rss_mib": 384.96,
+        "peak_private_mib": 409.43,
+        "peak_uss_mib": 253.93,
+        "handles_end": 766,
+        "gpu_pct": {
+          "n": 4,
+          "p50": 0.0,
+          "p95": 0
+        }
+      }
+    },
+    {
+      "run": 2,
+      "samples": [
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 386.71,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": 0
+        },
+        {
+          "cpu_pct": 0.177,
+          "rss_mib": 386.71,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 386.71,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 386.71,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": 0
+        },
+        {
+          "cpu_pct": 0.16,
+          "rss_mib": 386.73,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.097,
+          "rss_mib": 386.73,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.193,
+          "rss_mib": 386.73,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": 0
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 386.73,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 386.73,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 386.73,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": 0
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 386.73,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 386.73,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 386.73,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": 0
+        },
+        {
+          "cpu_pct": 0.265,
+          "rss_mib": 386.73,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": null
+        },
+        {
+          "cpu_pct": 0.0,
+          "rss_mib": 386.73,
+          "private_mib": 409.71,
+          "uss_mib": 255.68,
+          "handles": 766,
+          "gpu_pct": null
+        }
+      ],
+      "summary": {
+        "cpu_pct": {
+          "n": 15,
+          "p50": 0.0,
+          "p95": 0.265
+        },
+        "cpu_mean_pct": 0.059,
+        "rss_mib": {
+          "n": 15,
+          "p50": 386.73,
+          "p95": 386.73
+        },
+        "private_mib": {
+          "n": 15,
+          "p50": 409.71,
+          "p95": 409.71
+        },
+        "uss_mib": {
+          "n": 15,
+          "p50": 255.68,
+          "p95": 255.68
+        },
+        "peak_rss_mib": 386.73,
+        "peak_private_mib": 409.71,
+        "peak_uss_mib": 255.68,
+        "handles_end": 766,
+        "gpu_pct": {
+          "n": 5,
+          "p50": 0,
+          "p95": 0
+        }
+      }
+    }
+  ],
+  "core_preview_720p": {
+    "reaction": {
+      "host": {
+        "os": "Windows-11-10.0.26300-SP0",
+        "logical_cpus": 16
+      },
+      "exe_sha256": "f1192a8efc0b22f3e2a384f966234c337ef86dc63d90e1a2ac4f0701a82390c3",
+      "worker": {
+        "device": "preview",
+        "gpu": "Intel(R) UHD Graphics",
+        "height": 720,
+        "pixel_aspect": [
+          1,
+          1
+        ],
+        "type": "running_preview",
+        "version": "0.6.0",
+        "vivid": false,
+        "width": 1280
+      },
+      "size": "1280x720",
+      "mode": "reaction",
+      "tracking": "hands,pose,face",
+      "source": "image",
+      "image_sha256": "2bf7d498db5a0ef59759a8c3c697a35f4d3a214e11638317411b4932dba5cfe8",
+      "warmup_s": 5,
+      "duration_s": 15,
+      "fps": 30.0,
+      "preview_fps": 30.0,
+      "unity_requests_fps": 0.0,
+      "preview_continuous": true,
+      "interval_ms": {
+        "n": 450,
+        "p50": 33.3214,
+        "p95": 36.3425
+      },
+      "capture_to_submit_ms": {
+        "n": 450,
+        "p50": 10.6312,
+        "p95": 13.085799999999999
+      },
+      "readback_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "capture_to_send_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "unity_request_interval_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "minute_samples": [
+        {
+          "start_s": 0,
+          "n": 60,
+          "working_mib": 638.66,
+          "private_mib": 617.68,
+          "handles": 629
+        }
+      ],
+      "peak_private_mib": 631.5234375,
+      "max_interval_ms": 37.8709,
+      "interruptions": 0,
+      "cpu_percent_of_host": {
+        "n": 59,
+        "p50": 5.837998584723398,
+        "p95": 8.559692695455315
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 6,
+        "p50": 4.0,
+        "p95": 5
+      },
+      "peak_working_mib": 644.9609375,
+      "frames_over_50ms": 0
+    },
+    "fog_mirror": {
+      "host": {
+        "os": "Windows-11-10.0.26300-SP0",
+        "logical_cpus": 16
+      },
+      "exe_sha256": "f1192a8efc0b22f3e2a384f966234c337ef86dc63d90e1a2ac4f0701a82390c3",
+      "worker": {
+        "device": "preview",
+        "gpu": "Intel(R) UHD Graphics",
+        "height": 720,
+        "pixel_aspect": [
+          1,
+          1
+        ],
+        "type": "running_preview",
+        "version": "0.6.0",
+        "vivid": false,
+        "width": 1280
+      },
+      "size": "1280x720",
+      "mode": "fog_mirror",
+      "tracking": "hands",
+      "source": "image",
+      "image_sha256": "4b5134daa4cb60465535239535f9f74c2842aba3aa5fd30bf04ef5678f93d87f",
+      "warmup_s": 5,
+      "duration_s": 15,
+      "fps": 30.0,
+      "preview_fps": 30.0,
+      "unity_requests_fps": 0.0,
+      "preview_continuous": true,
+      "interval_ms": {
+        "n": 450,
+        "p50": 33.32285,
+        "p95": 34.793200000000006
+      },
+      "capture_to_submit_ms": {
+        "n": 450,
+        "p50": 5.1822,
+        "p95": 6.8246
+      },
+      "readback_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "capture_to_send_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "unity_request_interval_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "minute_samples": [
+        {
+          "start_s": 0,
+          "n": 60,
+          "working_mib": 521.11,
+          "private_mib": 506.62,
+          "handles": 545
+        }
+      ],
+      "peak_private_mib": 521.14453125,
+      "max_interval_ms": 37.1813,
+      "interruptions": 0,
+      "cpu_percent_of_host": {
+        "n": 59,
+        "p50": 3.1156741638102483,
+        "p95": 4.666571360576401
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 6,
+        "p50": 3.5,
+        "p95": 4
+      },
+      "peak_working_mib": 527.3984375,
+      "frames_over_50ms": 0
+    },
+    "christmas_tree": {
+      "host": {
+        "os": "Windows-11-10.0.26300-SP0",
+        "logical_cpus": 16
+      },
+      "exe_sha256": "f1192a8efc0b22f3e2a384f966234c337ef86dc63d90e1a2ac4f0701a82390c3",
+      "worker": {
+        "device": "preview",
+        "gpu": "Intel(R) UHD Graphics",
+        "height": 720,
+        "pixel_aspect": [
+          1,
+          1
+        ],
+        "type": "running_preview",
+        "version": "0.6.0",
+        "vivid": false,
+        "width": 1280
+      },
+      "size": "1280x720",
+      "mode": "christmas_tree",
+      "tracking": "hands,pose,mask",
+      "source": "image",
+      "image_sha256": "c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b",
+      "warmup_s": 5,
+      "duration_s": 15,
+      "fps": 30.0,
+      "preview_fps": 30.0,
+      "unity_requests_fps": 0.0,
+      "preview_continuous": true,
+      "interval_ms": {
+        "n": 450,
+        "p50": 33.34264999999999,
+        "p95": 36.9733
+      },
+      "capture_to_submit_ms": {
+        "n": 450,
+        "p50": 15.6527,
+        "p95": 20.345399999999998
+      },
+      "readback_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "capture_to_send_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "unity_request_interval_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "minute_samples": [
+        {
+          "start_s": 0,
+          "n": 60,
+          "working_mib": 611.7,
+          "private_mib": 596.48,
+          "handles": 622
+        }
+      ],
+      "peak_private_mib": 610.02734375,
+      "max_interval_ms": 42.268,
+      "interruptions": 0,
+      "cpu_percent_of_host": {
+        "n": 59,
+        "p50": 5.849047921341186,
+        "p95": 8.950791630416612
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 6,
+        "p50": 9.0,
+        "p95": 10
+      },
+      "peak_working_mib": 617.14453125,
+      "frames_over_50ms": 0
+    },
+    "snowman": {
+      "host": {
+        "os": "Windows-11-10.0.26300-SP0",
+        "logical_cpus": 16
+      },
+      "exe_sha256": "f1192a8efc0b22f3e2a384f966234c337ef86dc63d90e1a2ac4f0701a82390c3",
+      "worker": {
+        "device": "preview",
+        "gpu": "Intel(R) UHD Graphics",
+        "height": 720,
+        "pixel_aspect": [
+          1,
+          1
+        ],
+        "type": "running_preview",
+        "version": "0.6.0",
+        "vivid": false,
+        "width": 1280
+      },
+      "size": "1280x720",
+      "mode": "snowman",
+      "tracking": "hands,pose,face",
+      "source": "image",
+      "image_sha256": "2bf7d498db5a0ef59759a8c3c697a35f4d3a214e11638317411b4932dba5cfe8",
+      "warmup_s": 5,
+      "duration_s": 15,
+      "fps": 28.933333333333334,
+      "preview_fps": 28.933333333333334,
+      "unity_requests_fps": 0.0,
+      "preview_continuous": true,
+      "interval_ms": {
+        "n": 434,
+        "p50": 33.48915,
+        "p95": 43.8471
+      },
+      "capture_to_submit_ms": {
+        "n": 434,
+        "p50": 28.189999999999998,
+        "p95": 38.0221
+      },
+      "readback_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "capture_to_send_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "unity_request_interval_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "minute_samples": [
+        {
+          "start_s": 0,
+          "n": 60,
+          "working_mib": 634.89,
+          "private_mib": 618.64,
+          "handles": 630
+        }
+      ],
+      "peak_private_mib": 633.09375,
+      "max_interval_ms": 163.5441,
+      "interruptions": 0,
+      "cpu_percent_of_host": {
+        "n": 59,
+        "p50": 11.647962998590359,
+        "p95": 17.846246227424153
+      },
+      "gpu_busiest_engine_percent": {
+        "n": 5,
+        "p50": 24,
+        "p95": 34
+      },
+      "peak_working_mib": 640.1015625,
+      "frames_over_50ms": 17
+    }
+  }
+}

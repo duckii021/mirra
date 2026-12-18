@@ -9,6 +9,7 @@ from PySide6.QtCore import QObject, Property, QProcess, QTimer, QUrl, Signal, Sl
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 
 from mirra import __version__
+from mirra.core.native_worker import probe_native_cameras, probe_native_formats
 from mirra.core.paths import get_app_dir, get_bundle_dir, resolve_mode_assets_dir
 from mirra.modes import DEFAULT_MODE_ID, MODE_REGISTRY, ModeSpec
 from mirra.platform.windows import detect_virtual_camera_driver, get_driver_scripts, run_elevated_batch
@@ -16,10 +17,48 @@ from mirra.ui.worker import build_worker_cmd
 from .mode_controls import ModeControls
 
 
+def _preferred_camera_size(formats: list) -> tuple[int, int] | None:
+    valid: list[tuple[int, int]] = []
+    for entry in formats:
+        if isinstance(entry, (list, tuple)) and len(entry) >= 2:
+            try:
+                w, h = int(entry[0]), int(entry[1])
+            except (TypeError, ValueError):
+                continue
+            if w > 0 and h > 0:
+                valid.append((w, h))
+    if not valid:
+        return None
+    if (1280, 720) in valid:
+        return (1280, 720)
+    return max(valid, key=lambda wh: wh[0] * wh[1])
+
+
 def probe_cameras() -> list[tuple[int, int, int]]:
+    native = []
+    for cam in probe_native_cameras():
+        if cam.get("error"):
+            continue
+        size = _preferred_camera_size(cam.get("formats") or [])
+        if size is not None and isinstance(cam.get("index"), int):
+            native.append((cam["index"], size[0], size[1]))
+    if native:
+        return native
+
     from mirra.core.camera import probe_cameras as probe
 
     return probe()
+
+
+def probe_camera_formats(index: int) -> list[str]:
+    native = probe_native_formats(index)
+    if native:
+        return native
+
+    from mirra.core.camera import CameraFormat, probe_camera_formats as probe
+
+    candidates = [CameraFormat(w, h) for w, h in [(640, 480), (1280, 720), (1920, 1080), (2560, 1440), (3840, 2160)]]
+    return [f"{mode.width}x{mode.height}" for mode in probe(index, candidates)]
 
 
 class QtController(QObject):
@@ -290,9 +329,7 @@ class QtController(QObject):
         self.stateChanged.emit()
         def probe():
             try:
-                from mirra.core.camera import CameraFormat, probe_camera_formats
-                candidates = [CameraFormat(w, h) for w, h in [(640, 480), (1280, 720), (1920, 1080), (2560, 1440), (3840, 2160)]]
-                found = [f'{mode.width}x{mode.height}' for mode in probe_camera_formats(index, candidates)]
+                found = probe_camera_formats(index)
                 error = ''
             except Exception as exception:
                 found, error = [], str(exception)

@@ -1,5 +1,7 @@
 # Đo hiệu năng Mirra
 
+[Tài nguyên CPU, RAM & GPU trên bản thuần Rust v0.6.0 (Idle + 4 mode 720p)](v0.6.0-resources.md)
+
 [Soak test Preview liên tục 10 phút trên Rust Core v0.5.0](v0.5.0-soak.md)
 
 [Reaction trên Rust Core v0.5.0](v0.5.0-reaction.md) · [Fog Mirror trên Rust Core v0.5.0](v0.5.0-fog.md)
