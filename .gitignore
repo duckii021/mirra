@@ -1,25 +1,8 @@
-# Local Python environments
-.venv/
-.venv-*/
-venv/
-
-# Python and test caches
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-
-# Generated portable builds
-/build/
+# Build outputs and fetched runtime binaries
 /dist/
-/_pyi_tmp/
-
-# Local diagnostics and agent working notes
-/11.png
-/docs/superpowers/
+/dist-native/
+/native/target/
+/third_party/mediapipe/libmediapipe.dll
 
 # Personal calibration and local configuration
 /calibration*.json
@@ -34,10 +17,3 @@ htmlcov/
 .DS_Store
 Thumbs.db
 Desktop.ini
-
-# Local reference pages and performance captures
-/ChristmasTree/
-/Snowman/
-/FPS.png
-/native/target/
-/dist-native/

@@ -8,7 +8,7 @@ const CALIBRATION_FILE: &str = "calibration_reaction.json";
 const FOG_CONFIG_FILE: &str = "fog_mirror_config.json";
 const FOG_SCHEMA_VERSION: u64 = 1;
 
-/// Return calibration summary matching Python `load_calibration_info`.
+/// Return calibration summary metadata from `calibration_reaction.json`.
 pub fn calibration_info(app_dir: &Path) -> Value {
     let path = app_dir.join(CALIBRATION_FILE);
     let baseline = Baseline::read(&path);

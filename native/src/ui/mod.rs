@@ -14,12 +14,19 @@ use crate::app::{
 use eframe::egui::{self, ColorImage, CornerRadius, Key, Stroke, TextureHandle, TextureOptions};
 use serde_json::json;
 use state::{ActiveTab, MirraUiState};
-use std::{path::PathBuf, time::Duration};
+use std::{
+    path::PathBuf,
+    sync::{
+        atomic::{AtomicBool, Ordering},
+        Arc, Mutex,
+    },
+};
 
 pub struct MirraDesktopApp {
     state: MirraUiState,
     logo_tex: Option<TextureHandle>,
     pose_cache: poses_panel::PoseAssetsCache,
+    minimized: Arc<AtomicBool>,
 }
 
 fn expand_card_bottom(ui: &mut egui::Ui, top_y: f32, target_h: f32) {
@@ -35,7 +42,13 @@ fn expand_card_bottom(ui: &mut egui::Ui, top_y: f32, target_h: f32) {
 impl MirraDesktopApp {
     pub fn new(cc: &eframe::CreationContext<'_>, app_dir: PathBuf, initial_mode: &str) -> Self {
         theme::configure_style_and_fonts(&cc.egui_ctx);
-        let state = MirraUiState::new(app_dir, initial_mode);
+        let mut state = MirraUiState::new(app_dir, initial_mode);
+        let minimized = Arc::new(AtomicBool::new(false));
+        let ctx_wake = cc.egui_ctx.clone();
+        state.set_ui_hooks(
+            Arc::new(move || ctx_wake.request_repaint()),
+            minimized.clone(),
+        );
 
         let logo_tex = theme::load_logo_rgba().map(|(w, h, rgba)| {
             let image = ColorImage::from_rgba_unmultiplied([w as usize, h as usize], &rgba);
@@ -43,13 +56,11 @@ impl MirraDesktopApp {
                 .load_texture("mirra-logo", image, TextureOptions::LINEAR)
         });
 
-        let mut pose_cache = poses_panel::PoseAssetsCache::default();
-        pose_cache.ensure_loading(&state, &cc.egui_ctx);
-
         Self {
             state,
             logo_tex,
-            pose_cache,
+            pose_cache: poses_panel::PoseAssetsCache::default(),
+            minimized,
         }
     }
 
@@ -1390,8 +1401,14 @@ impl MirraDesktopApp {
 
 impl eframe::App for MirraDesktopApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        let minimized = ctx.input(|i| i.viewport().minimized == Some(true));
+        self.minimized.store(minimized, Ordering::Relaxed);
         self.state.poll_background_and_worker();
-        self.pose_cache.poll_loaded(ctx);
+        if self.state.supports_poses() {
+            self.pose_cache.poll_loaded(ctx);
+        } else {
+            self.pose_cache.clear();
+        }
 
         if !ctx.input(|i| i.focused) && self.state.fog_hold_active {
             self.state.fog_hold_active = false;
@@ -1444,36 +1461,127 @@ impl eframe::App for MirraDesktopApp {
         self.handle_shortcuts(ctx, search_focused);
         self.render_modals(ctx, palette);
 
-        if self.state.needs_active_repaint() {
-            ctx.request_repaint_after(Duration::from_millis(50));
+        if let Some(delay) = self.state.next_repaint_delay(minimized) {
+            ctx.request_repaint_after(delay);
         }
     }
 
-    fn on_exit(&mut self) {
+    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
         self.state.shutdown();
     }
 }
 
-/// Launch the standalone Rust desktop window backed by `eframe` + `wgpu` DX12.
-pub fn run_gui(app_dir: PathBuf, initial_mode: &str) -> anyhow::Result<()> {
+fn build_viewport() -> egui::ViewportBuilder {
     let mut viewport = egui::ViewportBuilder::default()
         .with_inner_size([1200.0_f32, 800.0_f32])
         .with_min_inner_size([1020.0_f32, 680.0_f32])
         .with_title("Mirra");
     if let Some(icon) = theme::load_window_icon() {
-        viewport = viewport.with_icon(std::sync::Arc::new(icon));
+        viewport = viewport.with_icon(Arc::new(icon));
     }
+    viewport
+}
+
+fn run_wgpu_gui(app_dir: PathBuf, initial_mode: String) -> anyhow::Result<()> {
+    let shared_wgpu: Arc<Mutex<Option<(eframe::wgpu::Device, eframe::wgpu::Queue)>>> =
+        Arc::new(Mutex::new(None));
+    let shared_on_err = shared_wgpu.clone();
+    let shared_init = shared_wgpu;
+
+    let wgpu_options = eframe::egui_wgpu::WgpuConfiguration {
+        present_mode: eframe::wgpu::PresentMode::AutoVsync,
+        desired_maximum_frame_latency: Some(1),
+        wgpu_setup: eframe::egui_wgpu::WgpuSetup::CreateNew(
+            eframe::egui_wgpu::WgpuSetupCreateNew {
+                instance_descriptor: eframe::wgpu::InstanceDescriptor {
+                    backends: eframe::wgpu::Backends::DX12,
+                    ..Default::default()
+                },
+                power_preference: eframe::wgpu::PowerPreference::LowPower,
+                device_descriptor: Arc::new(|_adapter| eframe::wgpu::DeviceDescriptor {
+                    label: Some("Mirra UI wgpu device"),
+                    required_features: eframe::wgpu::Features::default(),
+                    required_limits: eframe::wgpu::Limits {
+                        max_texture_dimension_2d: 8192,
+                        ..eframe::wgpu::Limits::default()
+                    },
+                    memory_hints: eframe::wgpu::MemoryHints::MemoryUsage,
+                }),
+                ..Default::default()
+            },
+        ),
+        on_surface_error: Arc::new(move |err| {
+            // Flush pending_writes staging buffers in wgpu-core 24 / egui-wgpu 0.31.1
+            // when get_current_texture() fails while minimized (fixes emilk/egui#7434).
+            if let Ok(guard) = shared_on_err.lock() {
+                if let Some((device, queue)) = guard.as_ref() {
+                    queue.submit(std::iter::empty());
+                    let _ = device.poll(eframe::wgpu::Maintain::Poll);
+                }
+            }
+            if err == eframe::wgpu::SurfaceError::Outdated {
+                eframe::egui_wgpu::SurfaceErrorAction::SkipFrame
+            } else {
+                eframe::egui_wgpu::SurfaceErrorAction::RecreateSurface
+            }
+        }),
+    };
 
     let options = eframe::NativeOptions {
-        viewport,
+        viewport: build_viewport(),
         renderer: eframe::Renderer::Wgpu,
+        wgpu_options,
+        run_and_return: true,
         ..Default::default()
     };
-    let initial = initial_mode.to_owned();
     eframe::run_native(
         "Mirra",
         options,
-        Box::new(move |cc| Ok(Box::new(MirraDesktopApp::new(cc, app_dir, &initial)))),
+        Box::new(move |cc| {
+            if let Some(rs) = &cc.wgpu_render_state {
+                if let Ok(mut guard) = shared_init.lock() {
+                    *guard = Some((rs.device.clone(), rs.queue.clone()));
+                }
+            }
+            Ok(Box::new(MirraDesktopApp::new(cc, app_dir, &initial_mode)))
+        }),
     )
-    .map_err(|e| anyhow::anyhow!("Failed to launch Mirra GUI: {e}"))
+    .map_err(|e| anyhow::anyhow!("Failed to launch Mirra GUI (wgpu): {e}"))
+}
+
+/// Launch the standalone Rust desktop window (Glow/OpenGL primary with DX12 `wgpu` fallback).
+pub fn run_gui(app_dir: PathBuf, initial_mode: &str) -> anyhow::Result<()> {
+    let initial = initial_mode.to_owned();
+    let force_wgpu = std::env::var("MIRRA_UI_RENDERER")
+        .ok()
+        .is_some_and(|v| v.trim().eq_ignore_ascii_case("wgpu"));
+    if force_wgpu {
+        return run_wgpu_gui(app_dir, initial);
+    }
+
+    let glow_app_dir = app_dir.clone();
+    let glow_initial = initial.clone();
+    let options = eframe::NativeOptions {
+        viewport: build_viewport(),
+        renderer: eframe::Renderer::Glow,
+        run_and_return: true,
+        ..Default::default()
+    };
+    match eframe::run_native(
+        "Mirra",
+        options,
+        Box::new(move |cc| {
+            Ok(Box::new(MirraDesktopApp::new(
+                cc,
+                glow_app_dir,
+                &glow_initial,
+            )))
+        }),
+    ) {
+        Ok(()) => Ok(()),
+        Err(glow_err) => {
+            eprintln!("Glow UI renderer unavailable ({glow_err}); falling back to wgpu DX12.");
+            run_wgpu_gui(app_dir, initial)
+        }
+    }
 }

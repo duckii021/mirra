@@ -147,10 +147,19 @@ impl Runtime {
             .to_owned();
         let (root, path) =
             if dir == dev.join("native/target/release") || dir == dev.join("native/target/debug") {
-                (
-                    dev.clone(),
-                    dev.join(".venv/Lib/site-packages/mediapipe/tasks/c/libmediapipe.dll"),
-                )
+                let candidate = std::env::var_os("MIRRA_MEDIAPIPE_DLL")
+                    .map(PathBuf::from)
+                    .filter(|p| p.is_file())
+                    .or_else(|| {
+                        [
+                            dev.join("third_party/mediapipe/libmediapipe.dll"),
+                            dev.join("dist-native/MirraCore/libmediapipe.dll"),
+                        ]
+                        .into_iter()
+                        .find(|p| p.is_file())
+                    })
+                    .unwrap_or_else(|| dev.join("third_party/mediapipe/libmediapipe.dll"));
+                (dev.clone(), candidate)
             } else {
                 (dir.clone(), dir.join("libmediapipe.dll"))
             };

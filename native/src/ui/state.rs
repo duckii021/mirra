@@ -5,13 +5,19 @@ use crate::app::{
     driver::{self, DriverStatus},
     models,
     registry::{self, ModeMeta, PoseMeta, MODES, POSE_CATALOG},
-    worker::{ModeSession, WorkerAction, WorkerEvent, WorkerHandle, WorkerLaunchSpec},
+    worker::{
+        ModeSession, WakeCallback, WorkerAction, WorkerEvent, WorkerHandle, WorkerLaunchSpec,
+    },
 };
 use serde_json::{json, Value};
 use std::{
     collections::HashSet,
     path::{Path, PathBuf},
-    sync::mpsc::{self, Receiver},
+    sync::{
+        atomic::{AtomicBool, Ordering},
+        mpsc::{self, Receiver},
+        Arc,
+    },
     thread,
     time::{Duration, Instant},
 };
@@ -86,6 +92,8 @@ pub struct MirraUiState {
     pub driver_busy: bool,
     pub cached_missing_runtime: Option<String>,
     bg_rx: Option<Receiver<BgJobResult>>,
+    ui_wake: Option<WakeCallback>,
+    ui_minimized: Arc<AtomicBool>,
 
     pub pending_calibration_action: Option<WorkerAction>,
     pub error_modal: Option<String>,
@@ -201,6 +209,8 @@ impl MirraUiState {
             driver_busy: false,
             cached_missing_runtime: None,
             bg_rx: None,
+            ui_wake: None,
+            ui_minimized: Arc::new(AtomicBool::new(false)),
             pending_calibration_action: None,
             error_modal: None,
         };
@@ -280,6 +290,11 @@ impl MirraUiState {
 
     pub fn refresh_runtime_readiness(&mut self) {
         self.cached_missing_runtime = self.missing_runtime_reason();
+    }
+
+    pub fn set_ui_hooks(&mut self, wake: WakeCallback, minimized: Arc<AtomicBool>) {
+        self.ui_wake = Some(wake);
+        self.ui_minimized = minimized;
     }
 
     pub fn set_logs_open(&mut self, open: bool) {
@@ -383,7 +398,8 @@ impl MirraUiState {
             mirror: self.mirror,
             app_dir: self.app_dir.clone(),
         };
-        match WorkerHandle::spawn(&spec) {
+        match WorkerHandle::spawn_with_hooks(&spec, self.ui_wake.clone(), self.ui_minimized.clone())
+        {
             Ok(handle) => {
                 self.worker = Some(handle);
                 self.active_action = Some(action);
@@ -698,7 +714,9 @@ impl MirraUiState {
         if self.fog_patch_due.is_some_and(|t| now >= t) {
             self.flush_fog_patch();
         }
-        if self.fog_dirty_since.is_some_and(|t| now >= t) {
+        if self.fog_dirty_since.is_some_and(|t| now >= t)
+            || (self.ui_minimized.load(Ordering::Relaxed) && self.fog_dirty_since.is_some())
+        {
             self.flush_fog_save();
         }
         if self.fog_hold_active
@@ -802,6 +820,7 @@ impl MirraUiState {
         self.probe_busy = true;
         let (tx, rx) = mpsc::channel();
         self.bg_rx = Some(rx);
+        let wake = self.ui_wake.clone();
         thread::spawn(move || {
             let result = (|| -> Result<(Vec<CameraChoice>, Option<String>), String> {
                 let session = crate::camera::Session::start().map_err(|e| e.to_string())?;
@@ -834,6 +853,9 @@ impl MirraUiState {
                 Err(err) => BgJobResult::Cameras(Vec::new(), Some(err)),
             };
             let _ = tx.send(msg);
+            if let Some(w) = wake {
+                w();
+            }
         });
     }
 
@@ -845,6 +867,7 @@ impl MirraUiState {
         self.probe_busy = true;
         let (tx, rx) = mpsc::channel();
         self.bg_rx = Some(rx);
+        let wake = self.ui_wake.clone();
         thread::spawn(move || {
             let result = (|| -> Result<Vec<String>, String> {
                 let session = crate::camera::Session::start().map_err(|e| e.to_string())?;
@@ -860,6 +883,9 @@ impl MirraUiState {
                 Err(err) => BgJobResult::Formats(target_index, Vec::new(), Some(err)),
             };
             let _ = tx.send(msg);
+            if let Some(w) = wake {
+                w();
+            }
         });
     }
 
@@ -871,9 +897,13 @@ impl MirraUiState {
         let app_dir = self.app_dir.clone();
         let (tx, rx) = mpsc::channel();
         self.bg_rx = Some(rx);
+        let wake = self.ui_wake.clone();
         thread::spawn(move || {
             let (ok, message, status) = driver::change_driver(&app_dir, install);
             let _ = tx.send(BgJobResult::DriverChanged(ok, message, status));
+            if let Some(w) = wake {
+                w();
+            }
         });
     }
 
@@ -923,6 +953,33 @@ impl MirraUiState {
             || self.fog_patch_due.is_some()
             || self.fog_dirty_since.is_some()
             || self.fog_hold_active
+    }
+
+    pub fn next_repaint_delay(&self, minimized: bool) -> Option<Duration> {
+        if minimized {
+            return None;
+        }
+        if self.fog_hold_active {
+            return Some(Duration::from_millis(120));
+        }
+        let earliest = match (self.fog_patch_due, self.fog_dirty_since) {
+            (Some(a), Some(b)) => Some(a.min(b)),
+            (a, b) => a.or(b),
+        };
+        if let Some(deadline) = earliest {
+            return Some(
+                deadline
+                    .saturating_duration_since(Instant::now())
+                    .max(Duration::from_millis(16)),
+            );
+        }
+        if self.probe_busy || self.driver_busy {
+            return Some(Duration::from_millis(400));
+        }
+        if self.is_running() {
+            return Some(Duration::from_millis(1000));
+        }
+        None
     }
 
     pub fn shutdown(&mut self) {
@@ -1055,6 +1112,39 @@ mod tests {
 
         state.reset_fog_defaults();
         assert_eq!(state.fog_num("density"), 0.55);
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn next_repaint_delay_stops_when_minimized_or_idle() {
+        let dir = scratch_dir("repaint");
+        let mut state = MirraUiState::new(dir.clone(), "fog_mirror");
+        assert_eq!(state.next_repaint_delay(false), None);
+        assert_eq!(state.next_repaint_delay(true), None);
+
+        state.probe_busy = true;
+        assert_eq!(
+            state.next_repaint_delay(false),
+            Some(Duration::from_millis(400))
+        );
+        assert_eq!(state.next_repaint_delay(true), None);
+
+        state.probe_busy = false;
+        state.driver_busy = true;
+        assert_eq!(
+            state.next_repaint_delay(false),
+            Some(Duration::from_millis(400))
+        );
+        assert_eq!(state.next_repaint_delay(true), None);
+
+        state.driver_busy = false;
+        state.fog_hold_active = true;
+        assert_eq!(
+            state.next_repaint_delay(false),
+            Some(Duration::from_millis(120))
+        );
+        assert_eq!(state.next_repaint_delay(true), None);
 
         let _ = std::fs::remove_dir_all(&dir);
     }

@@ -69,7 +69,15 @@ Giữ toàn bộ dữ liệu [v0.3.1](docs/benchmarks/v0.3.1.md) để so sánh.
 - [x] Đóng gói độc lập hoàn toàn không cần Python/Qt qua `build_native_portable.ps1 -CreateZip` (`Mirra_Native_Portable`: `132.8 MB` giải nén, `71.50 MB` ZIP).
 - [x] Đo tài nguyên bản thuần Rust v0.6.0 ([v0.6.0-resources.md](docs/benchmarks/v0.6.0-resources.md)): `Mirra.exe` rảnh `0.06–0.09%` CPU, `~255 MiB` USS (`~386 MiB` RSS), `0%` GPU; cả 4 mode `720p` Preview trên `MirraCore v0.6.0`.
 - [x] Người dùng kiểm thử thực tế bản `v0.6.0` (4 mode trên webcam thật & Camera Ảo trong ứng dụng họp) và xác nhận sửa xong các lỗi phát sinh trước khi phát hành tag `v0.6.0`.
-- [ ] Kiểm thử bổ sung DPI đa màn hình và máy Windows 10 x64 sạch trước khi rút hẳn gói Python/Qt cũ (`mirra/`).
+
+## v1.0.0 · Full Rust Native
+
+- [x] Vá triệt để lỗi tràn 3.7 GB RAM trên `Mirra.exe` khi thu nhỏ cửa sổ: chuyển renderer UI chính sang `eframe` `Glow` (OpenGL) kèm fallback `wgpu` DX12 xả `pending_writes` trong `on_surface_error` (`max_texture_dimension_2d: 8192` cho High-DPI), thay poll 20 FPS bằng wake hook theo sự kiện, gom `telemetry` 1 slot, ngừng repaint khi thu nhỏ và nạp thumbnail `Biểu cảm` theo nhu cầu (`60.18 MiB` Private / `164.65 MiB` RSS khi rảnh, phẳng ở `78.73 MiB` Private khi thu nhỏ).
+- [x] Tách nguồn `libmediapipe.dll` (1.3.0) + `LICENSE`/`NOTICE` sang `third_party/mediapipe/` và script thuần PowerShell `scripts/fetch_mediapipe.ps1` (zero Python).
+- [x] Gỡ sạch toàn bộ mã nguồn, test và môi trường Python/Qt cũ (`app.py`, `mirra/`, `tests/`, `tools/`, `Mirra.spec`, `build_portable.ps1`, `requirements*.txt`, `.python-version`, `build_assets/qt_hooks/`, `build_assets/make_icon.py`, `.venv/`, `.pytest_cache/`).
+- [x] Tối ưu overdraw GPU cho `Snowman` (`render.wgsl` discard góc tròn + `t*t*sqrt(t)`, giảm tuyết `352 → 220`, thu halo) đưa `Snowman` từ `28.93 → 29.80 FPS`, khung `> 50 ms` từ `17 → 3`.
+- [x] Bổ sung test `mirra_app_check_ui_succeeds_for_all_modes`, đo benchmark thuần PowerShell ([v1.0.0-resources.md](docs/benchmarks/v1.0.0-resources.md)) và đóng gói `Mirra_Native_Portable-1.0.0-windows-x64.zip` (`133.2 MB` / `71.66 MB` ZIP).
+- [ ] Kiểm thử bổ sung gói ZIP `v1.0.0` trên máy Windows 10 x64 sạch, DPI đa màn hình, `1080p` và rút/cắm nóng webcam USB thật.
 - [ ] Đánh giá backend cho nền tảng khác (macOS/Linux) sau khi Windows đạt mọi kiểm thử thực tế.
 
 ## Nhịp bàn giao

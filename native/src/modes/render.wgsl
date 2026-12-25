@@ -46,10 +46,14 @@ struct Vertex {
         let texel = clamp(v.uv * v.screen,vec2f(0.5),v.screen - 0.5);
         rgba *= textureSampleLevel(atlas,linear,texel / vec2f(textureDimensions(atlas)),0.0);
     } else if v.tile == -2.0 {
+        if r >= 1.0 { discard; }
         rgba.a *= 1.0 - smoothstep(0.84,1.0,r);
     } else if v.tile == -3.0 {
-        rgba.a *= pow(max(1.0-r,0.0), 2.5);
+        if r >= 1.0 { discard; }
+        let t = 1.0 - r;
+        rgba.a *= t * t * sqrt(t);
     } else if v.tile == -4.0 {
+        if r >= 1.0 { discard; }
         rgba.a *= 1.0 - smoothstep(0.045,0.11,abs(r-0.88));
     } else if v.tile == -6.0 {
         // Reveal camera detail through the night shade, strongest on the subject.

@@ -1,1 +1,0 @@
-"""mirra.platform package."""

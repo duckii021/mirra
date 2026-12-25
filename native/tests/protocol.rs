@@ -166,3 +166,19 @@ fn driver_install_missing_script_reports_clean_event() {
 
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn mirra_app_check_ui_succeeds_for_all_modes() {
+    for mode in ["reaction", "fog_mirror", "christmas_tree", "snowman"] {
+        let res = Command::new(env!("CARGO_BIN_EXE_mirra-app"))
+            .args(["--mode", mode, "--check-ui"])
+            .output()
+            .unwrap();
+        assert!(
+            res.status.success(),
+            "check-ui failed for {mode}: {}",
+            String::from_utf8_lossy(&res.stderr)
+        );
+        assert_eq!(String::from_utf8(res.stdout).unwrap().trim(), "OK");
+    }
+}

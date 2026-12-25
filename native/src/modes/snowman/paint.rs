@@ -5,7 +5,7 @@ fn flakes(s: &mut Scene, time: f32, front: bool, alpha: f32) {
     if alpha <= 0. {
         return;
     }
-    for i in 0..352 {
+    for i in 0..220 {
         if (i % 4 == 0) != front {
             continue;
         }
@@ -115,7 +115,7 @@ fn snow(
         s.sprite(
             GLOW,
             Point::new(b.p.x, b.p.y + b.ry * 0.16),
-            (b.rx * 3.4, b.ry * 3.5),
+            (b.rx * 2.6, b.ry * 2.7),
             b.angle,
             [0.07, 0.22, 0.42, alpha * 0.76],
             true,

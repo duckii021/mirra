@@ -1,5 +1,0 @@
--r requirements.txt
-# Qt Shader Baker (qsb.exe) for tools/build_fog_shaders.py (build-time only).
-PySide6-Addons==6.12.1
-pytest==9.2.0
-pyinstaller==6.22.3

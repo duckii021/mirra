@@ -29,11 +29,22 @@ pub fn mode_readiness(core_root: &Path, app_dir: &Path, required: &[&str]) -> (b
 }
 
 fn find_mediapipe_dll(core_root: &Path, app_dir: &Path) -> Option<PathBuf> {
-    let dev_dll = core_root.join(".venv/Lib/site-packages/mediapipe/tasks/c/libmediapipe.dll");
+    if let Some(env_path) = std::env::var_os("MIRRA_MEDIAPIPE_DLL").map(PathBuf::from) {
+        if env_path.is_file() {
+            return Some(env_path);
+        }
+    }
     [
         core_root.join("libmediapipe.dll"),
         app_dir.join("MirraCore").join("libmediapipe.dll"),
-        dev_dll,
+        app_dir
+            .join("third_party")
+            .join("mediapipe")
+            .join("libmediapipe.dll"),
+        core_root
+            .join("third_party")
+            .join("mediapipe")
+            .join("libmediapipe.dll"),
     ]
     .into_iter()
     .find(|path| path.is_file())

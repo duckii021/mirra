@@ -1,17 +1,15 @@
-# Mirra Core & Desktop App v0.6.0
+# Mirra Core & Desktop App v1.0.0
 
-Ứng dụng desktop & worker xử lý thuần Rust trên Windows 10/11 x64 (`wgpu` DirectX 12 + MediaPipe C, không phụ thuộc Python hay Qt lúc chạy). Cả hai binary (`mirra-app.exe` đóng gói thành `Mirra.exe` và `mirra-core.exe`) đều nhúng icon Win32 từ [app.ico](../build_assets/app.ico) qua [build.rs](build.rs).
+Ứng dụng desktop & worker xử lý **100% thuần Rust** trên Windows 10/11 x64 (`eframe` `Glow`/OpenGL với fallback `wgpu` DX12 cho UI, `wgpu` DX12 + MediaPipe C cho xử lý video, không phụ thuộc Python hay Qt). Cả hai binary (`mirra-app.exe` đóng gói thành `Mirra.exe` và `mirra-core.exe`) đều nhúng icon Win32 từ [app.ico](../build_assets/app.ico) qua [build.rs](build.rs).
 
-- `mirra-app` ([src/bin/mirra_app.rs](src/bin/mirra_app.rs), [src/ui/](src/ui/mod.rs), [src/app/](src/app/mod.rs)): giao diện desktop `eframe` / `wgpu` DX12 phong cách Studio Console (Carbon + Pine Emerald), quản lý webcam, cấu hình `calibration_reaction.json` & `fog_mirror_config.json`, cài/gỡ driver UnityCapture và tiến trình worker. Hỗ trợ `--check-ui` để smoke test UI không mở cửa sổ.
-- `mirra-core` ([src/main.rs](src/main.rs), [src/lib.rs](src/lib.rs), [src/modes/](src/modes/mod.rs)): worker camera, MediaPipe C, dựng hình GPU DX12, cửa sổ Preview `winit` (gắn icon titlebar & taskbar) và xuất sang `Unity Video Capture`.
+- `mirra-app` ([src/bin/mirra_app.rs](src/bin/mirra_app.rs), [src/ui/](src/ui/mod.rs), [src/app/](src/app/mod.rs)): giao diện desktop Studio Console (Carbon + Pine Emerald), mặc định dùng renderer `Glow` để tối ưu RAM (`~60 MiB` Private khi rảnh, phẳng khi thu nhỏ) và tự fallback sang `wgpu` DX12 nếu máy không hỗ trợ OpenGL (hoặc ép bằng `MIRRA_UI_RENDERER=wgpu`). Hỗ trợ `--check-ui` để smoke test UI không mở cửa sổ.
+- `mirra-core` ([src/main.rs](src/main.rs), [src/lib.rs](src/lib.rs), [src/modes/](src/modes/mod.rs)): worker camera, MediaPipe C, dựng hình GPU DX12, cửa sổ Preview `winit` (gắn icon titlebar 32×32 & taskbar 64×64) và xuất sang `Unity Video Capture`.
 
-Nếu tải bản standalone `Mirra_Native_Portable-0.6.0-windows-x64.zip`, giải nén rồi chạy trực tiếp `Mirra.exe`. Nếu tải riêng gói worker `MirraCore`, chạy `.\mirra-core.exe --tracking all --vcam` trong PowerShell.
+Nếu tải bản standalone `Mirra_Native_Portable-1.0.0-windows-x64.zip`, giải nén rồi chạy trực tiếp `Mirra.exe`. Nếu tải riêng gói worker `MirraCore`, chạy `.\mirra-core.exe --tracking all --vcam` trong PowerShell.
 
 ## Build và chạy
 
-Từ thư mục gốc dùng PowerShell, Rust stable MSVC x64, Visual Studio C++
-Build Tools và Windows SDK. Đóng gói cần `.venv` theo `requirements.txt`
-để lấy DLL MediaPipe 1.3.0 và cần bốn model có sẵn trong dự án.
+Từ thư mục gốc dùng PowerShell, Rust stable MSVC x64, Visual Studio C++ Build Tools và Windows SDK. Các script tự động tải và kiểm tra SHA-256 của `libmediapipe.dll` (1.3.0) qua [scripts/fetch_mediapipe.ps1](../scripts/fetch_mediapipe.ps1) — không cần Python hay `.venv`.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build_core.ps1
@@ -28,7 +26,7 @@ $core = ".\dist-native\MirraCore\mirra-core.exe"
 & $core --camera 0 --size 1280x720 --tracking hands,pose,mask --vcam
 ```
 
-`build_native_portable.ps1 -CreateZip` đóng gói bộ ứng dụng thuần Rust **không cần Python/Qt** (`Mirra.exe` từ `mirra-app` + `MirraCore/` + `driver/` + `assets/reaction/`) tại `dist-native/Mirra_Native_Portable` (**132.8 MB** giải nén, **71.50 MB** ZIP). Bản nguồn Qt Quick + Python dự phòng (`app.py`, `mirra/`) vẫn được giữ trong repo để đối chiếu; khi cần build kèm Qt, chạy `powershell -NoProfile -ExecutionPolicy Bypass -File .\build_portable.ps1 -WithCore`.
+`build_native_portable.ps1 -CreateZip` đóng gói bộ ứng dụng **100% thuần Rust** (`Mirra.exe` + `MirraCore/` + `driver/` + `assets/reaction/` + `licenses/mediapipe/`) tại `dist-native/Mirra_Native_Portable` (**133.2 MB** giải nén, **71.66 MB** ZIP).
 
 ## Reaction
 

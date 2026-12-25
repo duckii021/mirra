@@ -9,7 +9,11 @@ use std::{
     os::windows::process::CommandExt,
     path::PathBuf,
     process::{Child, ChildStdin, Command, ExitStatus, Stdio},
-    sync::mpsc::{self, Receiver},
+    sync::{
+        atomic::{AtomicBool, Ordering},
+        mpsc::{self, Receiver},
+        Arc, Mutex,
+    },
     thread::{self, JoinHandle},
     time::{Duration, Instant},
 };
@@ -36,7 +40,7 @@ pub struct WorkerLaunchSpec {
 }
 
 impl WorkerLaunchSpec {
-    /// Validate launch settings and build worker CLI arguments matching `QtController.worker_command`.
+    /// Validate launch settings and build `mirra-core --worker` CLI arguments.
     pub fn build_args(&self) -> Result<Vec<String>> {
         let meta = MODES
             .iter()
@@ -143,7 +147,7 @@ pub fn parse_event_line(line: &str) -> WorkerEvent {
     }
 }
 
-/// Small session/revision state machine matching Python `mirra.ui.mode_session.ModeSession`.
+/// Session and revision state machine for atomic live configuration updates.
 #[derive(Debug, Default)]
 pub struct ModeSession {
     pub session: String,
@@ -231,11 +235,29 @@ impl ModeSession {
     }
 }
 
+/// Optional callback invoked from background worker threads to wake the UI event loop.
+pub type WakeCallback = Arc<dyn Fn() + Send + Sync>;
+
+fn merge_telemetry_slot(slot: &Mutex<Option<Value>>, val: Value) {
+    let mut guard = slot.lock().unwrap();
+    match (&mut *guard, val) {
+        (Some(Value::Object(dst)), Value::Object(src)) => {
+            for (k, v) in src {
+                dst.insert(k, v);
+            }
+        }
+        (_, next) => {
+            *guard = Some(next);
+        }
+    }
+}
+
 /// Asynchronous worker subprocess handle with background stdout/stderr event collection.
 pub struct WorkerHandle {
     child: Child,
     stdin: Option<ChildStdin>,
     events: Receiver<WorkerEvent>,
+    latest_telemetry: Arc<Mutex<Option<Value>>>,
     reader: Option<JoinHandle<()>>,
     stderr_reader: Option<JoinHandle<()>>,
 }
@@ -252,6 +274,15 @@ fn is_noisy_core_stderr(trimmed: &str) -> bool {
 impl WorkerHandle {
     /// Spawn `spec.exe` with `CREATE_NO_WINDOW`, piped stdin/stdout/stderr, and stream events over a channel.
     pub fn spawn(spec: &WorkerLaunchSpec) -> Result<Self> {
+        Self::spawn_with_hooks(spec, None, Arc::new(AtomicBool::new(false)))
+    }
+
+    /// Spawn `spec.exe` with coalesced telemetry storage and optional UI wake hooks.
+    pub fn spawn_with_hooks(
+        spec: &WorkerLaunchSpec,
+        wake: Option<WakeCallback>,
+        minimized: Arc<AtomicBool>,
+    ) -> Result<Self> {
         let args = spec.build_args()?;
         let mut child = Command::new(&spec.exe)
             .args(&args)
@@ -268,14 +299,53 @@ impl WorkerHandle {
         let stderr = child.stderr.take();
         let (tx, rx) = mpsc::channel();
         let tx_err = tx.clone();
+        let latest_telemetry = Arc::new(Mutex::new(None));
+        let latest_slot = latest_telemetry.clone();
+        let wake_out = wake.clone();
+        let min_out = minimized.clone();
         let reader = thread::spawn(move || {
+            let mut last_telemetry_wake = Instant::now() - Duration::from_secs(1);
             for line in BufReader::new(stdout).lines().map_while(Result::ok) {
-                if tx.send(parse_event_line(&line)).is_err() {
-                    break;
+                let ev = parse_event_line(&line);
+                let should_wake = match ev {
+                    WorkerEvent::Telemetry(val) => {
+                        merge_telemetry_slot(&latest_slot, val);
+                        if !min_out.load(Ordering::Relaxed)
+                            && last_telemetry_wake.elapsed() >= Duration::from_millis(250)
+                        {
+                            last_telemetry_wake = Instant::now();
+                            true
+                        } else {
+                            false
+                        }
+                    }
+                    WorkerEvent::Other(_) => {
+                        let min = min_out.load(Ordering::Relaxed);
+                        if tx.send(ev).is_err() {
+                            break;
+                        }
+                        !min
+                    }
+                    _ => {
+                        if tx.send(ev).is_err() {
+                            break;
+                        }
+                        true
+                    }
+                };
+                if should_wake {
+                    if let Some(w) = &wake_out {
+                        w();
+                    }
                 }
+            }
+            if let Some(w) = &wake_out {
+                w();
             }
         });
         let stderr_reader = stderr.map(|pipe| {
+            let wake_err = wake;
+            let min_err = minimized;
             thread::spawn(move || {
                 for line in BufReader::new(pipe).lines().map_while(Result::ok) {
                     let trimmed = line.trim();
@@ -288,6 +358,11 @@ impl WorkerHandle {
                     {
                         break;
                     }
+                    if !min_err.load(Ordering::Relaxed) {
+                        if let Some(w) = &wake_err {
+                            w();
+                        }
+                    }
                 }
             })
         });
@@ -296,6 +371,7 @@ impl WorkerHandle {
             child,
             stdin,
             events: rx,
+            latest_telemetry,
             reader: Some(reader),
             stderr_reader,
         })
@@ -324,6 +400,7 @@ impl WorkerHandle {
             child,
             stdin,
             events: rx,
+            latest_telemetry: Arc::new(Mutex::new(None)),
             reader: Some(reader),
             stderr_reader: None,
         })
@@ -337,13 +414,22 @@ impl WorkerHandle {
     }
 
     pub fn try_recv(&self) -> Option<WorkerEvent> {
-        self.events.try_recv().ok()
+        self.events.try_recv().ok().or_else(|| {
+            self.latest_telemetry
+                .lock()
+                .unwrap()
+                .take()
+                .map(WorkerEvent::Telemetry)
+        })
     }
 
     pub fn drain_events(&self) -> Vec<WorkerEvent> {
         let mut items = Vec::new();
         while let Ok(ev) = self.events.try_recv() {
             items.push(ev);
+        }
+        if let Some(val) = self.latest_telemetry.lock().unwrap().take() {
+            items.push(WorkerEvent::Telemetry(val));
         }
         items
     }
@@ -557,5 +643,17 @@ mod tests {
         let events = handle.drain_events();
         assert!(events.contains(&WorkerEvent::OpeningCamera));
         assert!(events.contains(&WorkerEvent::Stopped("exited".into())));
+    }
+
+    #[test]
+    fn merge_telemetry_slot_coalesces_keys_in_place() {
+        let slot = Mutex::new(None);
+        merge_telemetry_slot(&slot, json!({"canUndo": true, "hands": 1}));
+        merge_telemetry_slot(&slot, json!({"fps": 30.0, "hands": 2}));
+        let merged = slot.lock().unwrap().take().unwrap();
+        assert_eq!(merged["canUndo"], true);
+        assert_eq!(merged["hands"], 2);
+        assert_eq!(merged["fps"], 30.0);
+        assert!(slot.lock().unwrap().is_none());
     }
 }

@@ -27,8 +27,8 @@ fn motion_energy(energy: f32, prev: &[Point], palms: &[Point], fw: f32, elapsed:
         .filter(|v| *v < fw * elapsed)
         .fold(0., f32::max)
         / fw;
-    // Python thresholds are in face widths per camera frame, while
-    // the native tracker typically skips one or more capture frames.
+    // Motion thresholds are expressed in face widths per reference frame, while
+    // the tracker typically skips one or more capture frames.
     let decay = 0.8f32.powf(elapsed);
     decay * energy + (1. - decay) * speed / elapsed
 }

@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.0 - 2026-12-25
+
+### Breaking / Cleanup
+- **100% Pure-Rust Repository (Zero Python / Qt)**: Remove all legacy Python/Qt source files, packaging scripts, and tests (`app.py`, `mirra/`, `tests/`, `tools/`, `Mirra.spec`, `build_portable.ps1`, `requirements*.txt`, `.python-version`, `build_assets/qt_hooks/`, `build_assets/make_icon.py`). Historical benchmark reports (`docs/benchmarks/v0.3.1`–`v0.6.0`) and `build_assets/app.ico` / `logo.png` are preserved.
+- **Standalone MediaPipe Provisioning**: Add pure-PowerShell `scripts/fetch_mediapipe.ps1` and `third_party/mediapipe/{LICENSE,NOTICE}` so `build_core.ps1`, `build_native_portable.ps1`, and Rust dev runs fetch and verify pinned `libmediapipe.dll` (`1.3.0`, SHA-256 checked) without requiring Python or `.venv`.
+
+### Fixed
+- **3.7 GB `Mirra.exe` Memory Leak When Minimized**: Switch the desktop UI primary renderer from `wgpu` to `eframe` `Glow` (OpenGL) with automatic `wgpu` DX12 fallback (`MIRRA_UI_RENDERER=wgpu`), keeping `max_texture_dimension_2d: 8192` for High-DPI displays and flushing `queue.submit(empty)` + `device.poll` inside `on_surface_error` to neutralize the `egui-wgpu 0.31.1` minimized `SurfaceError::Outdated` `pending_writes` leak (`emilk/egui#7434`).
+- **Idle Polling & Telemetry Backpressure**: Replace unconditional 20 FPS (`50 ms`) worker polling with event-driven wake hooks, coalesce `telemetry` into a single slot (`merge_telemetry_slot`), stop timed repaints completely while minimized (`next_repaint_delay(true) == None`), and lazy-load/release the 14 Reaction pose thumbnails on demand.
+
+### Improved
+- **Memory Footprint**: `Mirra.exe` idle usage drops from `~409 MiB` Private / `~386 MiB` RSS (`766` handles) on `v0.6.0` to **`60.18 MiB` Private / `164.65 MiB` RSS** (`358` handles, `0.019%` avg CPU) on `v1.0.0`, staying completely flat at `78.73 MiB` Private / `135.93 MiB` RSS when minimized (`15s`).
+- **Snowman GPU Performance (`render.wgsl`, `paint.rs`)**: Discard transparent circular sprite corners before mask fetches, replace `pow(..., 2.5)` with `t * t * sqrt(t)`, reduce snow particles (`352 → 220`), and tighten snowball glow halos (`3.4/3.5 → 2.6/2.7`). On `Intel(R) UHD Graphics` (`720p` Preview), Snowman improves from `28.93 → 29.80 FPS`, `p95` `43.85 → 38.71 ms`, frames `> 50 ms` `17 → 3`, and CPU `p50` `11.65% → 9.90%`.
+- **Packaging & Tests**: Add `mirra_app_check_ui_succeeds_for_all_modes` integration test (`77` lib + `5` integration tests passing, `0` clippy warnings). Package `Mirra_Native_Portable-1.0.0-windows-x64.zip` (`133.2 MB` extracted / `71.66 MB` ZIP).
+- **Benchmark Report**: Add [docs/benchmarks/v1.0.0-resources.md](docs/benchmarks/v1.0.0-resources.md) and `.json`.
+
 ## 0.6.0 - 2026-12-18
 
 ### Added

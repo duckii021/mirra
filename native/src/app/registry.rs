@@ -1,4 +1,4 @@
-//! Native mode registry and Reaction pose catalog parity with Python metadata.
+//! Mode registry and Reaction 14-pose catalog metadata.
 
 use super::models;
 use serde_json::{json, Value};

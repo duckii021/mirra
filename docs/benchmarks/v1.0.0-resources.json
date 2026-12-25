@@ -1,0 +1,111 @@
+﻿{
+    "version":  "1.0.0",
+    "measured_at":  "2026-12-25T13:01:26+07:00",
+    "os":  "Microsoft Windows 11 Home 10.0.26300",
+    "cpu_name":  "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "logical_cpus":  16,
+    "total_ram_mib":  16111,
+    "mirra_exe_sha256":  "e961383a9e6ec9caeccba21e7bc821bddf9c8789029bf180d3dbec461bf08623",
+    "mirra_core_sha256":  "62e82f8819c4accd965455d885faeb3f84be40e4e381df22b888a4bbb88a148c",
+    "idle_ui_glow":  {
+                         "cpu_avg_pct":  0.019,
+                         "ws_peak_mib":  164.65,
+                         "private_peak_mib":  60.18,
+                         "handles":  358,
+                         "minimized_hwnds":  2,
+                         "minimized_samples":  [
+                                                   {
+                                                       "sec":  3,
+                                                       "ws_mib":  140.82,
+                                                       "private_mib":  83.73,
+                                                       "handles":  361
+                                                   },
+                                                   {
+                                                       "sec":  6,
+                                                       "ws_mib":  135.93,
+                                                       "private_mib":  78.73,
+                                                       "handles":  361
+                                                   },
+                                                   {
+                                                       "sec":  9,
+                                                       "ws_mib":  135.93,
+                                                       "private_mib":  78.73,
+                                                       "handles":  361
+                                                   },
+                                                   {
+                                                       "sec":  12,
+                                                       "ws_mib":  135.93,
+                                                       "private_mib":  78.73,
+                                                       "handles":  361
+                                                   },
+                                                   {
+                                                       "sec":  15,
+                                                       "ws_mib":  135.93,
+                                                       "private_mib":  78.73,
+                                                       "handles":  361
+                                                   }
+                                               ]
+                     },
+    "modes_720p_preview":  [
+                               {
+                                   "mode":  "fog_mirror",
+                                   "gpu":  "Intel(R) UHD Graphics",
+                                   "frames":  449,
+                                   "fps":  29.93,
+                                   "interval_p50_ms":  33.32,
+                                   "interval_p95_ms":  35.32,
+                                   "interval_max_ms":  101.68,
+                                   "over_50ms":  1,
+                                   "cpu_p50_pct":  3.19,
+                                   "cpu_p95_pct":  7.31,
+                                   "ws_peak_mib":  539.79,
+                                   "private_peak_mib":  524.23,
+                                   "handles":  608
+                               },
+                               {
+                                   "mode":  "christmas_tree",
+                                   "gpu":  "Intel(R) UHD Graphics",
+                                   "frames":  447,
+                                   "fps":  29.8,
+                                   "interval_p50_ms":  33.33,
+                                   "interval_p95_ms":  34.53,
+                                   "interval_max_ms":  150.71,
+                                   "over_50ms":  1,
+                                   "cpu_p50_pct":  5.79,
+                                   "cpu_p95_pct":  7.47,
+                                   "ws_peak_mib":  618.79,
+                                   "private_peak_mib":  610.89,
+                                   "handles":  618
+                               },
+                               {
+                                   "mode":  "reaction",
+                                   "gpu":  "Intel(R) UHD Graphics",
+                                   "frames":  450,
+                                   "fps":  30,
+                                   "interval_p50_ms":  33.38,
+                                   "interval_p95_ms":  34.14,
+                                   "interval_max_ms":  35.24,
+                                   "over_50ms":  0,
+                                   "cpu_p50_pct":  4.81,
+                                   "cpu_p95_pct":  6.41,
+                                   "ws_peak_mib":  632.79,
+                                   "private_peak_mib":  627.68,
+                                   "handles":  665
+                               },
+                               {
+                                   "mode":  "snowman",
+                                   "gpu":  "Intel(R) UHD Graphics",
+                                   "frames":  447,
+                                   "fps":  29.8,
+                                   "interval_p50_ms":  33.26,
+                                   "interval_p95_ms":  38.71,
+                                   "interval_max_ms":  114.98,
+                                   "over_50ms":  3,
+                                   "cpu_p50_pct":  9.9,
+                                   "cpu_p95_pct":  16.16,
+                                   "ws_peak_mib":  638.66,
+                                   "private_peak_mib":  630.17,
+                                   "handles":  640
+                               }
+                           ]
+}

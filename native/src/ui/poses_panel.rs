@@ -89,6 +89,12 @@ impl PoseAssetsCache {
     fn get_loaded(&self, pose_id: &str) -> Option<&TextureHandle> {
         self.textures.get(pose_id).and_then(Option::as_ref)
     }
+
+    pub fn clear(&mut self) {
+        self.textures.clear();
+        self.loading_epoch = None;
+        self.rx = None;
+    }
 }
 
 /// Render Reaction's 14 poses tab and return `true` if the search input currently has focus.

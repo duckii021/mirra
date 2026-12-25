@@ -1,1 +1,0 @@
-"""mirra.modes.reaction package."""

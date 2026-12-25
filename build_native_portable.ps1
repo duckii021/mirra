@@ -43,13 +43,19 @@ function Copy-PortableTree {
     }
 }
 
-$dll = Join-Path $root ".venv\Lib\site-packages\mediapipe\tasks\c\libmediapipe.dll"
 $expectedDllHash = "18987559ca8c666e379bba11cb769c2ef37d1eea29bf5dbf2b48808598a9de0b"
-if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) {
-    throw "Thieu libmediapipe.dll tai $dll"
+$dllCandidates = @(
+    $env:MIRRA_MEDIAPIPE_DLL,
+    (Join-Path $root "third_party\mediapipe\libmediapipe.dll"),
+    (Join-Path $distRoot "MirraCore\libmediapipe.dll")
+) | Where-Object { $_ }
+$dll = $dllCandidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+if (-not $dll) {
+    & (Join-Path $root "scripts\fetch_mediapipe.ps1")
+    $dll = Join-Path $root "third_party\mediapipe\libmediapipe.dll"
 }
 if ((Get-FileHash -LiteralPath $dll -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expectedDllHash) {
-    throw "Expected mediapipe 1.3.0 for Windows x64 in .venv"
+    throw "Expected pinned MediaPipe 1.3.0 Windows x64 DLL (got mismatch at $dll)"
 }
 
 Write-Host "[1/3] Build mirra-core & mirra-app (release, locked)..."
@@ -100,7 +106,7 @@ try {
     }
 
     Copy-Item -LiteralPath (Join-Path $root "LICENSE") -Destination (Join-Path $stagedPortable "LICENSE") -Force
-    $mpLicenseSrc = Join-Path $root ".venv\Lib\site-packages\mediapipe-1.3.0.dist-info\licenses"
+    $mpLicenseSrc = Join-Path $root "third_party\mediapipe"
     $mpLicenseDst = Join-Path $stagedPortable "licenses\mediapipe"
     New-Item -ItemType Directory -Force -Path $mpLicenseDst | Out-Null
     Copy-Item -LiteralPath (Join-Path $mpLicenseSrc "LICENSE"), (Join-Path $mpLicenseSrc "NOTICE") -Destination $mpLicenseDst -Force
@@ -109,14 +115,14 @@ try {
 MIRRA NATIVE PORTABLE v$version - HUONG DAN NHANH
 =================================================
 
-Ban dong goi thuan Rust + DirectX 12 (khong can Python/Qt).
+Ban dong goi thuan Rust (UI OpenGL/Glow voi fallback DX12, xu ly video wgpu/DirectX 12, khong can Python/Qt).
 
 1. CAI DRIVER CAMERA AO (chi lam 1 lan khi dung tren may moi):
    - Chay "driver\install_driver.bat" bang quyen Administrator (hoac bam "Cai Driver" trong app).
    - Khong di chuyen hoac xoa thu muc sau khi cai driver neu chua chay "driver\uninstall_driver.bat".
 
 2. CHAY UNG DUNG:
-   - Nhap dup "Mirra.exe" de mo giao dien Mirra (wgpu / DirectX 12).
+   - Nhap dup "Mirra.exe" de mo giao dien Mirra (Studio Console).
    - Chon che do o thanh ben trai: Reaction, Fog Mirror, Christmas Tree hoac Snowman.
    - Bam Preview de xem truoc hoac Camera Ao -> chon "Unity Video Capture" trong Zoom / Meet / Discord.
    - Trong Christmas Tree & Snowman: bam D xem HUD/FPS, bam L (hoac Khoa (L)) de khoa trang thai, bam T de bat/tat den hoac lam tan.
